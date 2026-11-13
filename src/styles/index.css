@@ -31,9 +31,11 @@
   --font-voice: var(--voice);
 }
 
-html { scroll-behavior: auto; }
-body { margin: 0; background: var(--ink); }
-a { color: inherit; text-decoration: none; }
+/* En @layer base para que las utilidades (text-ink, text-paper...) le ganen a los links. */
+@layer base {
+  body { margin: 0; background: var(--ink); }
+  a { color: inherit; text-decoration: none; }
+}
 
 .page {
   background: var(--ink);
