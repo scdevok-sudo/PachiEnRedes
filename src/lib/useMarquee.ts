@@ -1,9 +1,11 @@
 import { useEffect, type RefObject } from 'react'
 
 const CYCLE_S = 38 // vuelta completa a velocidad base, igual que la maqueta
+const RETURN_MS = 1200 // sin scrollear hacia arriba durante este tiempo, vuelve a la dirección normal
 
 /* Marquee con velocidad atada al scroll:
    - corre lento, acelera con la velocidad de scroll y cambia de dirección al subir;
+   - tras 1,2 s sin scrollear hacia arriba vuelve solo a la dirección normal;
    - pausa (con rampa suave) con hover de mouse o foco dentro;
    - solo corre el rAF mientras la franja está en pantalla;
    - mueve únicamente `transform` en el track. */
@@ -45,6 +47,7 @@ export function useMarquee(root: RefObject<HTMLElement | null>, track: RefObject
     let lastY = window.scrollY
     let vel = 0 // velocidad de scroll suavizada, px/s
     let dirTarget = 1
+    let lastMoveAt = 0 // último instante con scroll apreciable
     let dir = 1
     let run = 1 // 1 corriendo, 0 pausado (rampa)
 
@@ -57,7 +60,12 @@ export function useMarquee(root: RefObject<HTMLElement | null>, track: RefObject
       const v = dt > 0 ? (y - lastY) / dt : 0
       lastY = y
       vel += (Math.abs(v) - vel) * (1 - Math.exp(-dt / 0.12))
-      if (Math.abs(v) > 40) dirTarget = Math.sign(v) // bajar = izquierda, subir = derecha
+      if (Math.abs(v) > 40) {
+        dirTarget = Math.sign(v) // bajar = izquierda, subir = derecha
+        lastMoveAt = now
+      } else if (dirTarget < 0 && now - lastMoveAt > RETURN_MS) {
+        dirTarget = 1 // dejó de subir: vuelve solo a la dirección normal
+      }
       dir += (dirTarget - dir) * (1 - Math.exp(-dt / 0.25))
       run += ((paused ? 0 : 1) - run) * (1 - Math.exp(-dt / 0.2))
       const boost = 1 + Math.min(vel / 250, 5)
