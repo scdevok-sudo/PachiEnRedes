@@ -9,3 +9,4 @@ dist
 **/*[cC][lL][aA][uU][dD][eE]*
 
 dist-ssr
+docs/checkpoint-*/
