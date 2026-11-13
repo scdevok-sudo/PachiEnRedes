@@ -7,3 +7,5 @@ dist
 # Todo archivo o carpeta con "claude" en el nombre (cualquier mayúscula/minúscula)
 *[cC][lL][aA][uU][dD][eE]*
 **/*[cC][lL][aA][uU][dD][eE]*
+
+dist-ssr
