@@ -16,7 +16,7 @@ export function Header() {
         <a className="navlink" href="#trabajos">Trabajos</a>
         <a className="navlink" href="#sobre-mi">Sobre mí</a>
         <a
-          className="btn btn-accent inline-flex min-h-11 items-center rounded-full bg-accent px-5 font-bold text-ink"
+          className="btn btn-ghost inline-flex min-h-11 items-center rounded-full border-[1.5px] border-line px-5 font-bold text-paper"
           href="#contacto"
         >
           Pedir una propuesta
