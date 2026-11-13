@@ -6,6 +6,7 @@ import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
+import { ScrollProgress } from './components/ScrollProgress'
 import { Services } from './components/Services'
 import { ServicesStrip } from './components/ServicesStrip'
 import { Works } from './components/Works'
@@ -19,6 +20,7 @@ export default function App() {
   return (
     <div id="inicio" className="page">
       <a className="skip" href="#servicios">Saltar al contenido</a>
+      <ScrollProgress />
       <Header />
       <main>
         <Hero />

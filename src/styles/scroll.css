@@ -69,3 +69,21 @@
     }
   }
 }
+
+/* ---- P1 · F. Progreso de scroll ---- */
+.scroll-progress {
+  position: fixed; inset: 0 0 auto 0; z-index: 40;
+  height: 3px; background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%;
+  pointer-events: none;
+}
+@keyframes progressGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress { animation: progressGrow linear both; animation-timeline: scroll(root block); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+}
