@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { services } from '../data/services'
 import { ServiceIconView } from './Icons'
 import { KTitle } from './KTitle'
@@ -20,6 +21,8 @@ export function Services() {
             return (
               <article
                 key={s.id}
+                data-reveal
+                style={{ '--i': i } as CSSProperties}
                 className={
                   'card flex min-h-[300px] flex-col justify-between gap-10 rounded-[20px] border p-7 ' +
                   (featured ? 'border-ink bg-ink text-paper' : 'border-paper-line')
