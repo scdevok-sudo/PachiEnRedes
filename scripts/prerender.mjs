@@ -1,13 +1,43 @@
-// Prerender estático: toma el HTML renderizado por el bundle SSR y lo inyecta en dist/index.html.
-import { readFileSync, writeFileSync, rmSync } from 'node:fs'
+// Prerender estático: inyecta el HTML renderizado por el bundle SSR en dist/index.html
+// y completa el <head> de SEO a partir de VITE_SITE_URL (canonical, og:url, sitemap, robots).
+import { readFileSync, writeFileSync, rmSync, readdirSync, existsSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
+import { loadEnv } from 'vite'
 
-const ssrEntry = resolve('dist-ssr/entry-server.js')
-const { render } = await import(pathToFileURL(ssrEntry).href)
+const env = loadEnv('production', process.cwd(), 'VITE_')
+const siteUrl = (env.VITE_SITE_URL || '').replace(/\/+$/, '')
+const { render, buildJsonLd } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
 
-const html = readFileSync('dist/index.html', 'utf8')
+let html = readFileSync('dist/index.html', 'utf8')
 if (!html.includes('<div id="root"></div>')) throw new Error('prerender: no encontré <div id="root"></div> en dist/index.html')
-writeFileSync('dist/index.html', html.replace('<div id="root"></div>', `<div id="root">${render()}</div>`))
+html = html.replace('<div id="root"></div>', `<div id="root">${render()}</div>`)
+
+const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? ''
+const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ''
+const ogFile = existsSync('public') ? readdirSync('public').find((f) => /^og-image\.(png|jpe?g|webp)$/i.test(f)) : undefined
+
+const tags = [
+  `<meta property="og:type" content="website" />`,
+  `<meta property="og:locale" content="es" />`,
+  `<meta property="og:title" content="${attr(title)}" />`,
+  `<meta property="og:description" content="${attr(description)}" />`,
+]
+if (siteUrl) {
+  tags.push(`<link rel="canonical" href="${attr(siteUrl)}/" />`, `<meta property="og:url" content="${attr(siteUrl)}/" />`)
+  if (ogFile) tags.push(`<meta property="og:image" content="${attr(siteUrl)}/${ogFile}" />`, `<meta name="twitter:card" content="summary_large_image" />`)
+}
+tags.push(`<script type="application/ld+json">${buildJsonLd(siteUrl || undefined).replace(/</g, '\u003c')}</script>`)
+html = html.replace('</head>', `    ${tags.join('\n    ')}\n  </head>`)
+writeFileSync('dist/index.html', html)
+
+if (siteUrl) {
+  writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${siteUrl}/</loc></url>\n</urlset>\n`)
+  const robots = readFileSync('dist/robots.txt', 'utf8').trimEnd()
+  writeFileSync('dist/robots.txt', `${robots}\nSitemap: ${siteUrl}/sitemap.xml\n`)
+} else {
+  console.warn('prerender: falta VITE_SITE_URL, no se generan canonical, og:url ni sitemap.xml')
+}
 rmSync('dist-ssr', { recursive: true, force: true })
 console.log('prerender: dist/index.html listo')

@@ -6,6 +6,7 @@
 //   node scripts/check-placeholders.mjs --warn   -> revisa src/ y solo avisa (para desarrollo)
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs'
 import { join, extname } from 'node:path'
+import { loadEnv } from 'vite'
 
 const warnOnly = process.argv.includes('--warn')
 const root = warnOnly ? 'src' : 'dist'
@@ -40,6 +41,14 @@ for (const file of walk(root)) {
 {
   const site = readFileSync('src/data/site.ts', 'utf8')
   if (/whatsappNumber:\s*''/.test(site)) found.push({ file: 'src/data/site.ts', kind: 'wa.me sin número', value: "whatsappNumber: ''" })
+}
+
+// SEO que depende de datos del cliente o del deploy.
+{
+  const env = loadEnv('production', process.cwd(), 'VITE_')
+  if (!env.VITE_SITE_URL) found.push({ file: '.env', kind: 'SEO', value: 'falta VITE_SITE_URL (canonical, og:url y sitemap.xml)' })
+  const hasOg = existsSync('public') && readdirSync('public').some((f) => /^og-image.(png|jpe?g|webp)$/i.test(f))
+  if (!hasOg) found.push({ file: 'public/', kind: 'SEO', value: 'falta og-image (png, jpg o webp) para og:image' })
 }
 
 const unique = [...new Map(found.map((f) => [`${f.file}|${f.value}`, f])).values()]
