@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { initAnalytics } from './lib/analytics'
+import { useScrollFallback } from './lib/useScrollFallback'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
@@ -10,6 +11,7 @@ import { ServicesStrip } from './components/ServicesStrip'
 import { Works } from './components/Works'
 
 export default function App() {
+  useScrollFallback()
   useEffect(() => {
     initAnalytics()
   }, [])

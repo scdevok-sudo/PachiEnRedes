@@ -1,14 +1,15 @@
 import { services } from '../data/services'
 import { ServiceIconView } from './Icons'
+import { KTitle } from './KTitle'
 
 export function Services() {
   return (
     <section id="servicios" className="bg-paper text-ink">
       <div className="mx-auto box-border flex max-w-[1320px] flex-col gap-12 px-[clamp(16px,4vw,56px)] py-[clamp(56px,8vw,104px)]">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-          <h2 className="m-0 max-w-[640px] font-display text-[clamp(36px,5vw,68px)] leading-none font-extrabold tracking-[-0.03em] text-balance">
+          <KTitle className="m-0 max-w-[640px] font-display text-[clamp(36px,5vw,68px)] leading-none font-extrabold tracking-[-0.03em] text-balance">
             Lo que puedo hacer por tu marca
-          </h2>
+          </KTitle>
           <p className="m-0 max-w-[380px] text-muted-ink">
             Cada marca habla distinto. Empiezo por escuchar la tuya y armo el trabajo a medida.
           </p>

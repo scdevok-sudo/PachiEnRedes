@@ -1,4 +1,5 @@
 import { placeholders } from '../data/site'
+import { KTitle } from './KTitle'
 
 export function About() {
   return (
@@ -8,7 +9,7 @@ export function About() {
           <span className="text-[13px] tracking-[0.06em] text-muted-ink uppercase">{placeholders.aboutPhoto}</span>
         </div>
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-[22px]">
-          <h2 className="m-0 font-display text-[clamp(36px,5vw,68px)] leading-none font-extrabold tracking-[-0.03em]">Hola, soy Paz.</h2>
+          <KTitle className="m-0 font-display text-[clamp(36px,5vw,68px)] leading-none font-extrabold tracking-[-0.03em]">Hola, soy Paz.</KTitle>
           <p className="m-0 max-w-[560px] text-[19px]">{placeholders.bio}</p>
           <p className="m-0 font-voice text-[clamp(32px,4vw,52px)] leading-[1.05] text-ink italic">Todavía estás a tiempo.</p>
         </div>

@@ -1,0 +1,36 @@
+/* Movimiento atado al scroll, en CSS puro. Por defecto con animation-timeline dentro de @supports;
+   si el navegador no lo soporta, useScrollFallback marca <html data-io> y un IntersectionObserver
+   agrega data-in a cada [data-reveal] al entrar. Sin JS y con prefers-reduced-motion todo queda
+   en su estado final, sin nada oculto. */
+
+/* ---- P1 · B. Títulos cinéticos ---- */
+.kinetic { display: grid; }
+.kinetic::after {
+  content: attr(data-text);
+  grid-area: 1 / 1;
+  visibility: hidden;
+  font-variation-settings: 'wght' 800;
+  user-select: none;
+  pointer-events: none;
+}
+.kinetic > .k-live { grid-area: 1 / 1; }
+
+@keyframes kineticWeight {
+  from { font-variation-settings: 'wght' 300; }
+  to { font-variation-settings: 'wght' 800; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .kinetic > .k-live {
+      animation: kineticWeight linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 85%;
+    }
+  }
+  html[data-io] .kinetic > .k-live { font-variation-settings: 'wght' 300; }
+  html[data-io] .kinetic[data-in] > .k-live {
+    font-variation-settings: 'wght' 800;
+    transition: font-variation-settings .9s var(--ease-out);
+  }
+}

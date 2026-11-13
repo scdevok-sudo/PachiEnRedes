@@ -1,13 +1,14 @@
 import { track } from '../lib/analytics'
+import { KTitle } from './KTitle'
 import { instagramHref, site, whatsappHref } from '../data/site'
 
 export function Contact() {
   return (
     <section id="contacto" className="on-accent bg-accent text-ink">
       <div className="mx-auto box-border flex max-w-[1320px] flex-col items-start gap-8 px-[clamp(16px,4vw,56px)] py-[clamp(64px,9vw,120px)]">
-        <h2 className="m-0 max-w-[960px] font-display text-[clamp(44px,8vw,120px)] leading-[0.95] font-extrabold tracking-[-0.04em] text-balance">
+        <KTitle className="m-0 max-w-[960px] font-display text-[clamp(44px,8vw,120px)] leading-[0.95] font-extrabold tracking-[-0.04em] text-balance">
           Contame sobre tu marca.
-        </h2>
+        </KTitle>
         <p className="m-0 max-w-[480px] text-[19px]">Escribime y vemos por dónde empezar.</p>
         <div className="flex flex-wrap gap-3">
           <a

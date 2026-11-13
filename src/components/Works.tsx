@@ -3,6 +3,7 @@ import { AnimatePresence, LazyMotion, m, type Transition, type Variants } from '
 import { works, type Work } from '../data/works'
 import { track } from '../lib/analytics'
 import { useMedia } from '../lib/useMedia'
+import { KTitle } from './KTitle'
 import { WorksCursor } from './WorksCursor'
 
 // `layout` está en domMax. El chunk se pide recién al hidratar y no bloquea el primer paint.
@@ -195,7 +196,7 @@ export function Works() {
       <section id="trabajos" className="bg-ink text-paper">
         <div className="mx-auto box-border flex max-w-[1320px] flex-col gap-10 px-[clamp(16px,4vw,56px)] py-[clamp(56px,8vw,104px)]">
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-            <h2 className="m-0 font-display text-[clamp(36px,5vw,68px)] leading-none font-extrabold tracking-[-0.03em]">Trabajos</h2>
+            <KTitle className="m-0 font-display text-[clamp(36px,5vw,68px)] leading-none font-extrabold tracking-[-0.03em]">Trabajos</KTitle>
             <p className="m-0 max-w-[380px] text-muted">Abrí cada ventana para ver cómo se pensó y qué resultó.</p>
           </div>
           <div ref={list} className="flex flex-col gap-3" onKeyDown={onListKeyDown}>
