@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './fonts.css';
+@import './hero.css';
 
 /* Tokens de la maqueta. --accent es el único punto de cambio del acento. */
 :root {

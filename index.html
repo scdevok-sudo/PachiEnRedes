@@ -7,6 +7,14 @@
     <title>Paz, Marketing y Comunicación Digital</title>
     <meta name="description" content="Gestión de redes, contenidos y estrategia de comunicación digital, pensados para conectar con tu audiencia ideal." />
     <link rel="icon" href="data:," />
+    <script>
+      /* Entrada del hero: solo en la primera carga de la sesión y sin prefers-reduced-motion.
+         Sin JS el atributo no existe y todo se ve en su estado final. */
+      try {
+        if (!sessionStorage.getItem('paz-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+          document.documentElement.dataset.intro = '1'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
