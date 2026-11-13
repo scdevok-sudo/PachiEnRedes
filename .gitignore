@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.DS_Store
+*.log
+
+# Todo archivo o carpeta con "claude" en el nombre (cualquier mayúscula/minúscula)
+*[cC][lL][aA][uU][dD][eE]*
+**/*[cC][lL][aA][uU][dD][eE]*
