@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+@import './fonts.css';
+
+/* Tokens de la maqueta. --accent es el único punto de cambio del acento. */
+:root {
+  --ink: #111214;
+  --graphite: #1B1D21;
+  --line: #2C2F35;
+  --paper: #EDEDEA;
+  --paper-line: #CFCDC7;
+  --muted: #A3A6AD;
+  --muted-ink: #55575C;
+  --accent: #FF5A1F;
+
+  --display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --voice: 'Instrument Serif', Georgia, serif;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-paper-line: var(--paper-line);
+  --color-muted: var(--muted);
+  --color-muted-ink: var(--muted-ink);
+  --color-accent: var(--accent);
+  --font-display: var(--display);
+  --font-body: var(--body);
+  --font-voice: var(--voice);
+}
+
+html { scroll-behavior: auto; }
+body { margin: 0; background: var(--ink); }
+a { color: inherit; text-decoration: none; }
+
+.page {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* Foco visible en todo. Sobre naranja, el aro va en tinta. */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.on-accent a:focus-visible, .on-accent button:focus-visible { outline-color: var(--ink); }
+
+.skip {
+  position: absolute; left: 16px; top: -60px; z-index: 10;
+  background: var(--accent); color: var(--ink);
+  padding: 12px 18px; border-radius: 10px; font-weight: 700;
+}
+.skip:focus { top: 12px; }
+
+/* Selección y caret con la paleta */
+::selection { background: var(--accent); color: var(--ink); }
+
+/* Hovers solo con puntero fino (en táctil se disparan al tocar) */
+.navlink {
+  display: inline-flex; align-items: center; min-height: 44px;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat; background-size: 0% 2px; background-position: 0 70%;
+  transition: background-size .3s ease;
+}
+.btn { transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
+.btn:active { transform: scale(.97); }
+.card { transition: transform .25s ease, border-color .25s ease; }
+.kw { display: inline-block; transition: transform .25s ease, color .25s ease; }
+.win-toggle { transition: background-color .2s ease, transform .2s ease; }
+.win-toggle:active { transform: scale(.94); }
+
+@media (hover: hover) and (pointer: fine) {
+  .navlink:hover { background-size: 100% 2px; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-accent:hover { background-color: #FF7440; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-ink:hover { background-color: #000; }
+  .card:hover { transform: translateY(-2px); border-color: var(--ink); }
+  .kw:hover { transform: translateY(-4px); color: var(--accent); }
+  .win-toggle:hover { background-color: var(--accent); color: var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .card, .kw, .win-toggle, .navlink { transition: none; }
+}
