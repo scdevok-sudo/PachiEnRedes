@@ -18,8 +18,9 @@
 
 @keyframes lineIn { from { transform: translateY(110%); } to { transform: translateY(0); } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes notifIn { from { opacity: 0; transform: translateY(36px) scale(.97); } to { opacity: 1; transform: none; } }
-@keyframes textIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes notifIn { from { clip-path: inset(100% 0 0 0 round 18px); transform: translateY(36px) scale(.97); } to { clip-path: inset(0 0 0 0 round 18px); transform: none; } }
+/* El mensaje se revela con clip-path (sin opacity) y llega con un leve desplazamiento */
+@keyframes textIn { from { clip-path: inset(0 100% 0 0); transform: translateY(4px); } to { clip-path: inset(0 -1px 0 0); transform: none; } }
 @keyframes typingBox { 0% { opacity: 0; } 15%, 85% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes dot { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-3px); opacity: 1; } }
 @keyframes settle { from { transform: scale(1.05); } to { transform: scale(1); } }
