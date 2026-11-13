@@ -24,6 +24,32 @@ const rowV: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] } },
 }
 
+/** Contenido de una ventana. Se usa animado (abierta) y dentro de <noscript> (cerrada, para quien no tiene JS). */
+function WindowContent({ work, animated }: { work: Work; animated: boolean }) {
+  const Box = animated ? m.div : 'div'
+  const Row = animated ? m.div : 'div'
+  const rows: [string, string][] = [
+    ['El desafío', work.challenge],
+    ['Lo que hice', work.whatIDid],
+    ['El resultado', work.result],
+  ]
+  return (
+    <div className="box-border flex flex-wrap gap-x-10 gap-y-7 px-5 pt-2 pb-7">
+      <Box {...(animated ? { variants: imageV } : {})} className="box-border aspect-[4/5] max-w-[360px] flex-[1_1_260px] rounded-[14px] border border-line bg-ink p-3.5">
+        <span className="text-[13px] tracking-[0.06em] text-muted uppercase">{work.piecePlaceholder}</span>
+      </Box>
+      <dl className="m-0 flex flex-[1_1_320px] flex-col gap-[22px] self-center">
+        {rows.map(([term, text]) => (
+          <Row key={term} {...(animated ? { variants: rowV } : {})}>
+            <dt className="mb-1.5 text-[13px] tracking-[0.06em] text-accent uppercase">{term}</dt>
+            <dd className="m-0 max-w-[520px] text-muted">{text}</dd>
+          </Row>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
 interface WindowProps {
   work: Work
   open: boolean
@@ -48,11 +74,6 @@ function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProp
 
   // Sin animación (primer render, reduced motion, chunk sin cargar) los props quedan en su estado final.
   const initial = anim ? 'hidden' : false
-  const rows: [string, string][] = [
-    ['El desafío', work.challenge],
-    ['Lo que hice', work.whatIDid],
-    ['El resultado', work.result],
-  ]
 
   return (
     <m.article
@@ -102,22 +123,18 @@ function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProp
             animate="visible"
             exit={anim ? 'exit' : undefined}
           >
-            <div className="box-border flex flex-wrap gap-x-10 gap-y-7 px-5 pt-2 pb-7">
-              <m.div variants={imageV} className="box-border aspect-[4/5] max-w-[360px] flex-[1_1_260px] rounded-[14px] border border-line bg-ink p-3.5">
-                <span className="text-[13px] tracking-[0.06em] text-muted uppercase">{work.piecePlaceholder}</span>
-              </m.div>
-              <dl className="m-0 flex flex-[1_1_320px] flex-col gap-[22px] self-center">
-                {rows.map(([term, text]) => (
-                  <m.div key={term} variants={rowV}>
-                    <dt className="mb-1.5 text-[13px] tracking-[0.06em] text-accent uppercase">{term}</dt>
-                    <dd className="m-0 max-w-[520px] text-muted">{text}</dd>
-                  </m.div>
-                ))}
-              </dl>
-            </div>
+            <WindowContent work={work} animated />
           </m.div>
         )}
       </AnimatePresence>
+      {/* Sin JS no hay forma de abrir la ventana: el HTML trae su contenido dentro de <noscript>. */}
+      {!open && (
+        <noscript>
+          <div id={bodyId} role="region" aria-labelledby={titleId}>
+            <WindowContent work={work} animated={false} />
+          </div>
+        </noscript>
+      )}
     </m.article>
   )
 }
