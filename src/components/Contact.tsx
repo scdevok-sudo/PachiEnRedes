@@ -1,3 +1,4 @@
+import { track } from '../lib/analytics'
 import { instagramHref, site, whatsappHref } from '../data/site'
 
 export function Contact() {
@@ -12,6 +13,7 @@ export function Contact() {
           <a
             className="btn btn-ink inline-flex min-h-14 items-center rounded-full bg-ink px-8 text-[18px] font-bold text-paper"
             href={whatsappHref}
+            onClick={() => track('whatsapp_click', { location: 'contacto' })}
           >
             Escribir por WhatsApp
           </a>

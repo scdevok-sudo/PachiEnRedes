@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { initAnalytics } from './lib/analytics'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
@@ -8,6 +10,10 @@ import { ServicesStrip } from './components/ServicesStrip'
 import { Works } from './components/Works'
 
 export default function App() {
+  useEffect(() => {
+    initAnalytics()
+  }, [])
+
   return (
     <div id="inicio" className="page">
       <a className="skip" href="#servicios">Saltar al contenido</a>

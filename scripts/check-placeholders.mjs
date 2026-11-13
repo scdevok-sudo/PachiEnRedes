@@ -47,7 +47,7 @@ for (const file of walk(root)) {
 {
   const env = loadEnv('production', process.cwd(), 'VITE_')
   if (!env.VITE_SITE_URL) found.push({ file: '.env', kind: 'SEO', value: 'falta VITE_SITE_URL (canonical, og:url y sitemap.xml)' })
-  const hasOg = existsSync('public') && readdirSync('public').some((f) => /^og-image.(png|jpe?g|webp)$/i.test(f))
+  const hasOg = existsSync('public') && readdirSync('public').some((f) => /^og-image\.(png|jpe?g|webp)$/i.test(f))
   if (!hasOg) found.push({ file: 'public/', kind: 'SEO', value: 'falta og-image (png, jpg o webp) para og:image' })
 }
 

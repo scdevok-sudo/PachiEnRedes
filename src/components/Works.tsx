@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { track } from '../lib/analytics'
 import { works, type Work } from '../data/works'
 
 function WorkWindow({ work, open, onToggle }: { work: Work; open: boolean; onToggle: () => void }) {
@@ -60,7 +61,10 @@ export function Works() {
         </div>
         <div className="flex flex-col gap-3">
           {works.map((w) => (
-            <WorkWindow key={w.id} work={w} open={!!open[w.id]} onToggle={() => setOpen((o) => ({ ...o, [w.id]: !o[w.id] }))} />
+            <WorkWindow key={w.id} work={w} open={!!open[w.id]} onToggle={() => {
+                if (!open[w.id]) track('work_open', { work: w.id })
+                setOpen((o) => ({ ...o, [w.id]: !o[w.id] }))
+              }} />
           ))}
         </div>
       </div>
