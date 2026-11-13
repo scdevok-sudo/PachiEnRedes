@@ -13,7 +13,7 @@ export function Services() {
             Cada marca habla distinto. Empiezo por escuchar la tuya y armo el trabajo a medida.
           </p>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {services.map((s, i) => {
             const featured = i === 0
             return (
