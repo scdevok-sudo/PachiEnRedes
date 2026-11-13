@@ -1,0 +1,31 @@
+/* P1 · D. Cursor y vista previa de Trabajos: solo puntero fino, solo hover real. */
+.works-cursor-pos, .works-preview-pos { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .works-cursor-pos, .works-preview-pos {
+    display: block; position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none;
+    will-change: transform;
+  }
+  .works-cursor {
+    position: absolute; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--accent); color: var(--ink); font-weight: 700; font-size: 14px; letter-spacing: .01em;
+    transform: scale(.6); opacity: 0;
+    transition: transform .2s var(--ease-out), opacity .15s ease-out;
+  }
+  .works-cursor[data-on='true'] { transform: scale(1); opacity: 1; }
+  .works-preview {
+    width: 200px; aspect-ratio: 4 / 5; box-sizing: border-box; padding: 14px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: var(--graphite); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .55);
+    color: var(--muted); font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+    transform: scale(.95); opacity: 0;
+    transition: transform .25s var(--ease-out), opacity .2s ease-out;
+  }
+  .works-preview strong { font-family: var(--display); font-size: 18px; letter-spacing: -.01em; text-transform: none; color: var(--paper); }
+  .works-preview[data-on='true'] { transform: scale(1); opacity: 1; }
+  /* El cursor del sistema se oculta solo sobre las barras cerradas */
+  .win-bar { cursor: pointer; }
+  .win-bar[data-closed='true'], .win-bar[data-closed='true'] .win-toggle { cursor: none; }
+}
