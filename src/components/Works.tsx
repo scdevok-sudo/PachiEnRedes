@@ -1,13 +1,23 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { AnimatePresence, LazyMotion, m, type Transition, type Variants } from 'motion/react'
+import { AnimatePresence, LazyMotion, m, type FeatureBundle, type Transition, type Variants } from 'motion/react'
 import { works, type Work } from '../data/works'
 import { track } from '../lib/analytics'
 import { useMedia } from '../lib/useMedia'
 import { KTitle } from './KTitle'
 import { WorksCursor } from './WorksCursor'
 
-// `layout` está en domMax. El chunk se pide recién al hidratar y no bloquea el primer paint.
-const loadFeatures = () => import('../lib/motionFeatures').then((mod) => mod.default)
+// `layout` está en domMax. El chunk de Motion no se pide al cargar: se pide cuando la sección
+// Trabajos se acerca al viewport o ante el primer toque dentro de ella. Hasta entonces (y si el chunk
+// no llega) las ventanas funcionan igual, solo que sin animación.
+let openGate: (bundle: Promise<FeatureBundle>) => void
+const gate = new Promise<FeatureBundle>((resolve) => { openGate = resolve })
+let requested = false
+const requestFeatures = () => {
+  if (requested) return
+  requested = true
+  openGate(import('../lib/motionFeatures').then((mod) => mod.default))
+}
+const loadFeatures = () => gate
 
 const spring: Transition = { type: 'spring', stiffness: 420, damping: 42, mass: 0.9 }
 
@@ -151,10 +161,30 @@ export function Works() {
   const [hoverId, setHoverId] = useState<string | null>(null)
   const list = useRef<HTMLDivElement>(null)
 
+  const section = useRef<HTMLElement>(null)
+
   useEffect(() => {
     let alive = true
-    loadFeatures().then(() => alive && setReady(true)).catch(() => {})
-    return () => { alive = false }
+    gate.then(() => alive && setReady(true)).catch(() => {})
+    const el = section.current
+    // Proximidad medida con scroll real (no con IntersectionObserver, que también salta cuando
+    // algo agranda el viewport). Pide el chunk cuando Trabajos está a menos de 900 px.
+    let ticking = false
+    const check = () => {
+      ticking = false
+      if (el && el.getBoundingClientRect().top < window.innerHeight + 900) {
+        requestFeatures()
+        window.removeEventListener('scroll', onScroll)
+      }
+    }
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(check)
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { alive = false; window.removeEventListener('scroll', onScroll) }
   }, [])
 
   // Al pasar a mobile con varias abiertas se deja solo la primera.
@@ -193,7 +223,7 @@ export function Works() {
 
   return (
     <LazyMotion features={loadFeatures}>
-      <section id="trabajos" className="bg-ink text-paper">
+      <section ref={section} id="trabajos" className="bg-ink text-paper" onPointerDown={requestFeatures} onFocus={requestFeatures}>
         <div className="mx-auto box-border flex max-w-[1320px] flex-col gap-10 px-[clamp(16px,4vw,56px)] py-[clamp(56px,8vw,104px)]">
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
             <KTitle className="m-0 font-display text-[clamp(36px,5vw,68px)] leading-none font-extrabold tracking-[-0.03em]">Trabajos</KTitle>
