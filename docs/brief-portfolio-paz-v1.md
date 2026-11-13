@@ -106,16 +106,16 @@ Es la pieza central y la que Paz pidió, así que acá se gasta el movimiento.
 ## 5. Herramientas permitidas
 
 - **CSS scroll-driven animations** como opción por defecto (`animation-timeline: view()` / `scroll()` en `@supports`), con fallback de `IntersectionObserver`.
-- **Motion** (`motion/react`) con `LazyMotion` + `domAnimation`, para las ventanas, el chat y el diálogo. Cargado lazy.
-- **GSAP + ScrollTrigger** solo para el timeline del hero y la velocidad del marquee, en un chunk aparte.
-- **Lenis** opcional, solo desktop con puntero fino y apagado con `prefers-reduced-motion`. Si lo usás, lo conectás a ScrollTrigger y lo justificás en la entrega.
+- **Motion** (`motion/react`) con `LazyMotion` + `domMax` (el `layout` que mueve las ventanas vive en `domMax`, no en `domAnimation`), para las ventanas, el chat y el diálogo. Cargado lazy.
+- **GSAP, ScrollTrigger y Lenis quedan fuera del proyecto** (decisión del checkpoint 1). El hero es CSS, el marquee es `requestAnimationFrame` directo y el resto del movimiento P1 es CSS puro.
 - Nada más. Si necesitás otra dependencia, la proponés en el checkpoint antes de instalarla.
 
 ## 6. Performance y accesibilidad (bloquea la entrega)
 
 Metas con **todo el movimiento puesto**, medidas en `vite build` + `vite preview`, Lighthouse mobile con throttling por defecto, mediana de 5 corridas:
 - Performance ≥ 90, Accesibilidad ≥ 95, SEO ≥ 95, CLS = 0, LCP < 2,5 s.
-- JS inicial ≤ 110 KB gzip. El código de movimiento extra va en chunks lazy, ≤ 35 KB gzip entre todos.
+- JS inicial ≤ 110 KB gzip. El código de movimiento extra va en chunks lazy, ≤ 35 KB gzip entre todos (si el chat de P2 lo necesita, el tope sube a 45 KB, siempre que el JS inicial siga ≤ 110 KB y Performance ≥ 95 con Plausible activo).
+- TBT ≤ 200 ms.
 - Imágenes con `sharp`: WebP, dimensiones explícitas, `srcset`, la del hero con `fetchpriority="high"` y preload, el resto `loading="lazy"` y `decoding="async"`.
 - Skip link primero, foco visible en todo, targets táctiles de 44 px, contraste 4,5:1, un solo `h1`, `alt` en imágenes, `lang="es"`.
 - Antes de entregar, pasá el checklist de `references/performance-accessibility.md` de la skill `scdev-motion-design`.
@@ -138,7 +138,8 @@ Agregá `npm run check:placeholders`: falla si queda algún texto entre corchete
 
 - `title`, `description`, Open Graph con imagen, `canonical`, `sitemap.xml`, `robots.txt`.
 - Schema.org `ProfessionalService` con `Person` (sin apellido hasta confirmarlo).
-- Analytics liviano (propongo Plausible o GA4, decidilo en el checkpoint) con eventos: clic en WhatsApp, apertura de ventana de trabajo y chip elegido en el chat.
+- Analytics: **Plausible** (decidido en el checkpoint 1; GA4 se descartó porque con el script activo Performance bajaba de 90). El script se carga con `defer` después del evento `load`, solo si existe `VITE_PLAUSIBLE_DOMAIN` o, en su defecto, `VITE_SITE_URL` (se usa su host). Sin ninguna de las dos no se carga nada. `track()` encola los eventos hasta que el script esté listo.
+- Eventos: `whatsapp_click`, `work_open` y `chat_chip` (este último se conecta en P2).
 
 ## 9. Reglas de trabajo
 

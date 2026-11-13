@@ -1,59 +1,59 @@
-// GA4 liviano. Solo existe si hay VITE_GA_ID. El script de gtag.js se carga recién en la
-// primera interacción o, si no hay ninguna, en un momento ocioso. Los eventos se encolan
-// en dataLayer mientras tanto.
-type Gtag = (...args: unknown[]) => void
+// Plausible. Solo existe si hay dominio: VITE_PLAUSIBLE_DOMAIN o, si no, el host de VITE_SITE_URL.
+// Sin ninguno de los dos no se carga nada. El script va con defer y se agrega después del evento
+// load, así que nunca compite con el render. Los eventos se encolan hasta que el script esté listo.
+type Props = Record<string, string>
+type Plausible = (name: string, opts?: { props: Props }) => void
 declare global {
   interface Window {
-    dataLayer?: unknown[]
-    gtag?: Gtag
+    plausible?: Plausible
   }
 }
 
-const GA_ID = import.meta.env.VITE_GA_ID
+export type AnalyticsEvent = 'whatsapp_click' | 'work_open' | 'chat_chip'
+
+function resolveDomain(): string | undefined {
+  const explicit = import.meta.env.VITE_PLAUSIBLE_DOMAIN?.trim()
+  if (explicit) return explicit
+  const url = import.meta.env.VITE_SITE_URL?.trim()
+  if (!url) return undefined
+  try {
+    return new URL(url).host
+  } catch {
+    return undefined
+  }
+}
+
+const DOMAIN = resolveDomain()
+const queue: [AnalyticsEvent, Props | undefined][] = []
+let ready = false
 let started = false
 
-function ensureQueue() {
-  if (window.gtag) return
-  window.dataLayer = window.dataLayer || []
-  window.gtag = function gtag() {
-    // gtag.js espera objetos Arguments en dataLayer, no arrays
-    // eslint-disable-next-line prefer-rest-params
-    window.dataLayer!.push(arguments)
-  }
-  window.gtag('js', new Date())
-  window.gtag('config', GA_ID)
-}
-
-function loadScript() {
-  const s = document.createElement('script')
-  s.async = true
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID!)}`
-  document.head.appendChild(s)
+function send(name: AnalyticsEvent, props?: Props) {
+  window.plausible?.(name, props ? { props } : undefined)
 }
 
 /** Llamar una vez, después de hidratar. */
 export function initAnalytics() {
-  if (!GA_ID || started || typeof window === 'undefined') return
+  if (!DOMAIN || started || typeof window === 'undefined') return
   started = true
-  ensureQueue()
-  let loaded = false
-  const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const
-  const go = () => {
-    if (loaded) return
-    loaded = true
-    events.forEach((e) => window.removeEventListener(e, go))
-    loadScript()
+  const load = () => {
+    const s = document.createElement('script')
+    s.defer = true
+    s.dataset.domain = DOMAIN
+    s.src = 'https://plausible.io/js/script.js'
+    s.onload = () => {
+      ready = true
+      queue.splice(0).forEach(([n, p]) => send(n, p))
+    }
+    document.head.appendChild(s)
   }
-  events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }))
-  const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
-  if (idle) idle(go, { timeout: 5000 })
-  else setTimeout(go, 3000)
+  if (document.readyState === 'complete') load()
+  else window.addEventListener('load', load, { once: true })
 }
 
-export type AnalyticsEvent = 'whatsapp_click' | 'work_open' | 'chat_chip_select'
-
-export function track(name: AnalyticsEvent, params?: Record<string, string>) {
-  if (!GA_ID || typeof window === 'undefined') return
-  ensureQueue()
-  window.gtag!('event', name, params)
+/** Registra un evento. Antes de que cargue el script queda en cola; sin dominio no hace nada. */
+export function track(name: AnalyticsEvent, props?: Props) {
+  if (!DOMAIN || typeof window === 'undefined') return
+  if (ready) send(name, props)
+  else queue.push([name, props])
 }
