@@ -10,3 +10,6 @@ dist
 
 dist-ssr
 docs/checkpoint-*/
+
+# Originales pesados (> 1 MB): no se commitean. Quedan en el disco de Santi para P2 (reveal a color).
+src/assets/originals/

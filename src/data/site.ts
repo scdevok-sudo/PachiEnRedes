@@ -17,6 +17,5 @@ export const instagramHref = `https://instagram.com/${site.instagramHandle}`
 // Placeholders del cliente: se muestran tal cual, entre corchetes.
 export const placeholders = {
   bio: '[Bio breve: tu recorrido, con qué tipo de marcas trabajás y cómo es tu forma de comunicar.]',
-  heroPhoto: 'Foto de Paz · retrato en blanco y negro',
   aboutPhoto: 'Foto de Paz · trabajando',
 } as const

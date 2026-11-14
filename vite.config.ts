@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { heroImage } from './src/data/hero-image'
 
 // Precarga las fuentes que pintan el primer viewport (título y texto).
 // Vite hashea los archivos, así que se buscan en el bundle por nombre.
@@ -25,7 +26,31 @@ function preloadFonts(): Plugin {
   }
 }
 
+// Precarga el retrato del hero (es el LCP): AVIF con srcset y sizes idénticos a los del <picture>.
+// Los navegadores sin AVIF ignoran el preload por el `type` y piden el WebP desde el <picture>.
+function preloadHeroImage(): Plugin {
+  return {
+    name: 'preload-hero-image',
+    apply: 'build',
+    transformIndexHtml(_html, ctx) {
+      const files = Object.keys(ctx.bundle ?? {})
+      const set = heroImage.widths.flatMap((w) => {
+        const f = files.find((n) => new RegExp(`paz-hero-${w}-.*\\.avif$`).test(n))
+        return f ? [`/${f} ${w}w`] : []
+      })
+      if (set.length === 0) return []
+      return [
+        {
+          tag: 'link',
+          injectTo: 'head-prepend' as const,
+          attrs: { rel: 'preload', as: 'image', type: 'image/avif', imagesrcset: set.join(', '), imagesizes: heroImage.sizes, fetchpriority: 'high' },
+        },
+      ]
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), preloadFonts()],
+  plugins: [react(), tailwindcss(), preloadFonts(), preloadHeroImage()],
   build: { target: 'es2022' },
 })

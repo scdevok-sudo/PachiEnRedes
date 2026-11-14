@@ -11,7 +11,8 @@
     "check:placeholders": "node scripts/check-placeholders.mjs",
     "check:placeholders:dev": "node scripts/check-placeholders.mjs --warn",
     "build:staging": "node scripts/build-staging.mjs",
-    "check:placeholders:staging": "node scripts/check-placeholders.mjs --staging"
+    "check:placeholders:staging": "node scripts/check-placeholders.mjs --staging",
+    "images": "node scripts/build-images.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
@@ -26,6 +27,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"

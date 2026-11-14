@@ -8,12 +8,12 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 
 | Qué | Detalle | Dónde se carga | Hoy |
 |---|---|---|---|
-| Retrato en blanco y negro | Es la imagen principal de la portada. Vertical, proporción 4:5. Buena resolución (mínimo 1200 px de ancho). | Hero (`src/components/Hero.tsx`) | Recuadro "Foto de Paz · retrato en blanco y negro" |
+| ~~Retrato en blanco y negro~~ | **Recibido.** Llegó un retrato a color, vertical (1792 × 2392 px) y con fondo transparente. El blanco y negro del hero se genera desde ese archivo (`npm run images`), no hace falta que lo mande de nuevo. | Hero (`src/components/Hero.tsx`) | Listo |
 | Foto trabajando | Cuadrada, 1:1. Para "Hola, soy Paz.". | Sobre mí (`src/components/About.tsx`) | Recuadro "Foto de Paz · trabajando" |
 | Piezas de cada caso | Capturas de reels, carruseles o publicaciones. Vertical 4:5 sirve mejor. Si son videos, un póster y el archivo. | `pieces` de cada caso en `src/data/works.ts` | Recuadro "Captura del contenido" |
 | Imagen para compartir en redes | 1200 × 630 px. Es la que se ve al pegar el link en WhatsApp o Instagram. | `public/og-image.png` (o `.jpg`/`.webp`) | Falta. `check:placeholders` la pide |
 | Logo | Pendiente de identidad. Mientras tanto se usa "Paz" con punto naranja. | Header y footer | Provisorio, no bloquea |
-| Retrato a color | Solo si se hace el efecto de revelado de color sobre la foto de portada (P2). Si no lo entrega, se omite. | Hero | Opcional |
+| Retrato a color | **Solo si Paz quiere el efecto de revelado de color (P2).** Ya está el original a color recibido (queda guardado fuera de git, en `src/assets/originals/`), así que el efecto se podría hacer con esa misma foto. Si no se hace P2, no hace falta nada más. | Hero | Opcional, sin pendiente |
 
 ## Casos
 
