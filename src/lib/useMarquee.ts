@@ -26,8 +26,8 @@ export function useMarquee(root: RefObject<HTMLElement | null>, track: RefObject
     ro.observe(firstSet)
 
     let visible = true
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting
+    const io = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting
       if (visible) start()
     })
     io.observe(el)
