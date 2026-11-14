@@ -6,7 +6,12 @@
 .consulta-nojs { margin: 0; color: var(--ink); font-weight: 600; }
 
 /* Todas las capas comparten la celda: el alto lo marca la más alta, nunca cambia al avanzar */
-.consulta-stage { display: grid; }
+.consulta-stage { display: grid; min-height: 805px; }
+/* El HTML prerenderizado solo trae el paso 1: estos mínimos reservan el alto del paso más alto (medido
+   a 320-1920 px) para que al activarse el formulario la sección no se mueva. */
+@media (min-width: 360px) { .consulta-stage { min-height: 787px; } }
+@media (min-width: 560px) { .consulta-stage { min-height: 698px; } }
+@media (min-width: 1024px) { .consulta-stage { min-height: 726px; } }
 /* Cada capa dibuja su propio panel (graphite con borde line) y se alinea arriba: el panel se ajusta a su
    contenido, pero la celda reserva el alto del paso más alto y la sección no cambia al avanzar. */
 .consulta-step {
@@ -95,3 +100,4 @@
   .consulta-step, .chip span, .input { transition: none; }
   .consulta-step[data-pos='before'], .consulta-step[data-pos='after'] { transform: none; }
 }
+

@@ -181,6 +181,10 @@ export function ConsultaForm() {
           </fieldset>
           </div>
 
+          {/* Pasos 2, 3 y confirmación: solo en el cliente. El HTML prerenderizado lleva el paso 1 y la
+              isla lo reemplaza al activarse (ver ConsultaIsland). Menos DOM al cargar = menos estilo/layout. */}
+          {!import.meta.env.SSR && (
+            <>
           {/* Paso 2 */}
           <div className="consulta-step" data-pos={pos(2)} inert={pos(2) !== 'active'}>
           <fieldset className="consulta-fs">
@@ -288,6 +292,8 @@ export function ConsultaForm() {
               </a>
             </div>
           </div>
+            </>
+          )}
         </div>
 
         <p className="sr-only" role="status" aria-live="polite">{live}</p>

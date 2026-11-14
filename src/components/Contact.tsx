@@ -1,6 +1,6 @@
 import { track } from '../lib/analytics'
 import { whatsappLink } from '../lib/consulta'
-import { ConsultaForm } from './ConsultaForm'
+import { ConsultaIsland } from './ConsultaIsland'
 import { KTitle } from './KTitle'
 import { instagramHref, site } from '../data/site'
 
@@ -32,7 +32,7 @@ export function Contact() {
               </a>
             </div>
           </div>
-          <ConsultaForm />
+          <ConsultaIsland />
         </div>
       </div>
     </section>
