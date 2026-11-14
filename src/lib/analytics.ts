@@ -9,7 +9,7 @@ declare global {
   }
 }
 
-export type AnalyticsEvent = 'whatsapp_click' | 'work_open' | 'chat_chip'
+export type AnalyticsEvent = 'whatsapp_click' | 'work_open' | 'chat_chip' | 'form_start' | 'form_step' | 'form_submit'
 
 function resolveDomain(): string | undefined {
   if (import.meta.env.VITE_STAGING) return undefined // build:staging nunca carga analytics

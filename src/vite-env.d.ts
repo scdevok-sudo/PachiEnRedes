@@ -7,4 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_STAGING?: string
   /** URL pública del sitio (https://dominio.com). Genera canonical, og:url y sitemap en el build. */
   readonly VITE_SITE_URL?: string
+  /** Número de WhatsApp en formato internacional (sin + ni espacios). Obligatorio en producción. */
+  readonly VITE_WHATSAPP_NUMBER?: string
+  /** URL de la Web App de Apps Script que guarda las consultas. Obligatoria en producción. */
+  readonly VITE_FORM_ENDPOINT?: string
 }

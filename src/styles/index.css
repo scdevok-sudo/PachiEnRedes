@@ -6,6 +6,7 @@
 @import './marquee.css';
 @import './scroll.css';
 @import './totop.css';
+@import './consulta.css';
 
 /* Tokens de la maqueta. --accent es el único punto de cambio del acento. */
 :root {

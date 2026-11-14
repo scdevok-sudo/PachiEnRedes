@@ -1,6 +1,8 @@
 import { track } from '../lib/analytics'
+import { whatsappLink } from '../lib/consulta'
+import { ConsultaForm } from './ConsultaForm'
 import { KTitle } from './KTitle'
-import { instagramHref, site, whatsappHref } from '../data/site'
+import { instagramHref, site } from '../data/site'
 
 export function Contact() {
   return (
@@ -9,21 +11,28 @@ export function Contact() {
         <KTitle className="m-0 max-w-[960px] font-display text-[clamp(44px,8vw,120px)] leading-[0.95] font-extrabold tracking-[-0.04em] text-balance">
           Contame sobre tu marca.
         </KTitle>
-        <p className="m-0 max-w-[480px] text-[19px]">Escribime y vemos por dónde empezar.</p>
-        <div className="flex flex-wrap gap-3">
-          <a
-            className="btn btn-ink inline-flex min-h-14 items-center rounded-full bg-ink px-8 text-[18px] font-bold text-paper"
-            href={whatsappHref}
-            onClick={() => track('whatsapp_click', { location: 'contacto' })}
-          >
-            Escribir por WhatsApp
-          </a>
-          <a
-            className="btn inline-flex min-h-14 items-center rounded-full border-2 border-ink px-8 text-[18px] font-bold"
-            href={instagramHref}
-          >
-            @{site.instagramHandle}
-          </a>
+        <div className="grid w-full items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+          <div className="flex flex-col items-start gap-8">
+            <p className="m-0 max-w-[480px] text-[19px]">Armá tu consulta en tres pasos o escribime directo, y vemos por dónde empezar.</p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                className="btn btn-ink inline-flex min-h-14 items-center rounded-full bg-ink px-8 text-[18px] font-bold text-paper"
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener"
+                onClick={() => track('whatsapp_click', { location: 'contacto' })}
+              >
+                Escribir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+              <a
+                className="btn inline-flex min-h-14 items-center rounded-full border-2 border-ink px-8 text-[18px] font-bold"
+                href={instagramHref}
+              >
+                @{site.instagramHandle}
+              </a>
+            </div>
+          </div>
+          <ConsultaForm />
         </div>
       </div>
     </section>

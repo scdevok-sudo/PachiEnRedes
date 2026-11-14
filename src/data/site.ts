@@ -4,8 +4,8 @@ export const site = {
   givenName: 'María Paz',
   familyName: 'Frisenberg',
   descriptor: 'Marketing y Comunicación Digital',
-  /** Número de WhatsApp en formato internacional sin "+" ni espacios. Pendiente del cliente. */
-  whatsappNumber: '',
+  /** Número de WhatsApp en formato internacional, sin "+" ni espacios. Sale de VITE_WHATSAPP_NUMBER (pendiente del cliente). */
+  whatsappNumber: (import.meta.env?.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
   instagramHandle: 'pachionline',
   heroNotifications: [
     'Tu marca y tu audiencia todavía no hablan el mismo idioma.',
@@ -16,11 +16,11 @@ export const site = {
 
 export const fullName = `${site.givenName} ${site.familyName}`
 
-export const whatsappHref = `https://wa.me/${site.whatsappNumber}`
 export const instagramHref = `https://instagram.com/${site.instagramHandle}`
 
 // Placeholders del cliente: se muestran tal cual, entre corchetes.
 export const placeholders = {
   bio: '[Bio breve: tu recorrido, con qué tipo de marcas trabajás y cómo es tu forma de comunicar.]',
   aboutPhoto: 'Foto de Paz · trabajando',
+  privacy: '[Enlace a la política de privacidad: pendiente]',
 } as const
