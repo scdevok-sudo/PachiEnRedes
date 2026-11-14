@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { initAnalytics } from './lib/analytics'
 import { useScrollFallback } from './lib/useScrollFallback'
+import { BackToTop } from './components/BackToTop'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
@@ -31,6 +32,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   )
 }
