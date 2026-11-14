@@ -12,6 +12,7 @@ declare global {
 export type AnalyticsEvent = 'whatsapp_click' | 'work_open' | 'chat_chip'
 
 function resolveDomain(): string | undefined {
+  if (import.meta.env.VITE_STAGING) return undefined // build:staging nunca carga analytics
   const explicit = import.meta.env.VITE_PLAUSIBLE_DOMAIN?.trim()
   if (explicit) return explicit
   const url = import.meta.env.VITE_SITE_URL?.trim()

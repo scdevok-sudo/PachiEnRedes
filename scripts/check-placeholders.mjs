@@ -1,14 +1,20 @@
-// Falla si el build de producción conserva placeholders del cliente:
+// Revisa lo que el cliente todavía no entregó.
 //  - textos entre corchetes, por ejemplo "[Cliente 1]" o "[Bio breve: ...]"
 //  - el href https://wa.me/ sin número
+//  - SEO que depende del deploy o del cliente: VITE_SITE_URL y og-image
 // Uso:
-//   node scripts/check-placeholders.mjs          -> revisa dist/ y sale con código 1 si hay pendientes
-//   node scripts/check-placeholders.mjs --warn   -> revisa src/ y solo avisa (para desarrollo)
+//   node scripts/check-placeholders.mjs            -> revisa dist/ (producción). Sale con 1 si hay pendientes
+//                                                     o si el build lleva protecciones de staging (noindex).
+//   node scripts/check-placeholders.mjs --staging  -> revisa dist/ de build:staging. Lista lo pendiente SIN fallar
+//                                                     por eso, pero falla si el build NO está protegido
+//                                                     (falta noindex, robots Disallow: / o trae Plausible).
+//   node scripts/check-placeholders.mjs --warn     -> revisa src/ y solo avisa (para desarrollo)
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs'
 import { join, extname } from 'node:path'
 import { loadEnv } from 'vite'
 
 const warnOnly = process.argv.includes('--warn')
+const staging = process.argv.includes('--staging')
 const root = warnOnly ? 'src' : 'dist'
 const exts = new Set(['.html', '.js', '.css', '.ts', '.tsx', '.json', '.xml', '.txt'])
 
@@ -51,13 +57,43 @@ for (const file of walk(root)) {
   if (!hasOg) found.push({ file: 'public/', kind: 'SEO', value: 'falta og-image (png, jpg o webp) para og:image' })
 }
 
-const unique = [...new Map(found.map((f) => [`${f.file}|${f.value}`, f])).values()]
-if (unique.length === 0) {
+// Protecciones de staging: un staging indexable es un error, y un staging en producción también.
+const problems = []
+if (!warnOnly && existsSync('dist/index.html')) {
+  const html = readFileSync('dist/index.html', 'utf8')
+  const robots = existsSync('dist/robots.txt') ? readFileSync('dist/robots.txt', 'utf8') : ''
+  const hasNoindex = /<meta name="robots" content="noindex/i.test(html)
+  const disallowAll = /^Disallow:\s*\/\s*$/m.test(robots)
+  const hasPlausible = walk('dist').some((f) => extname(f) === '.js' && readFileSync(f, 'utf8').includes('plausible.io'))
+  if (staging) {
+    if (!hasNoindex) problems.push('el HTML no tiene <meta name="robots" content="noindex, nofollow">')
+    if (!disallowAll) problems.push('robots.txt no tiene "Disallow: /"')
+    if (hasPlausible) problems.push('el build carga Plausible (debe estar desactivado en staging)')
+  } else {
+    if (hasNoindex) problems.push('el HTML de producción tiene noindex (¿se publicó un build de staging?)')
+    if (disallowAll) problems.push('robots.txt de producción tiene "Disallow: /" (¿se publicó un build de staging?)')
+  }
+}
+
+const unique = [...new Map(found.map((f) => [`${f.kind}|${f.value}`, f])).values()]
+const byKind = {}
+for (const f of unique) (byKind[f.kind] ||= []).push(f)
+
+if (unique.length === 0 && problems.length === 0) {
   console.log('check:placeholders: sin pendientes.')
   process.exit(0)
 }
 
-const label = warnOnly ? 'AVISO' : 'ERROR'
-console.log(`check:placeholders ${label}: ${unique.length} pendiente(s) del cliente`)
-for (const f of unique) console.log(`  [${f.kind}] ${f.file}: ${f.value}`)
-process.exit(warnOnly ? 0 : 1)
+const label = warnOnly ? 'AVISO' : staging ? 'STAGING (no bloquea)' : 'ERROR'
+if (unique.length) {
+  console.log(`check:placeholders ${label}: ${unique.length} pendiente(s) del cliente`)
+  for (const [kind, items] of Object.entries(byKind)) {
+    console.log(`  ${kind} (${items.length})`)
+    for (const f of items) console.log(`    - ${f.value}  [${f.file}]`)
+  }
+}
+if (problems.length) {
+  console.log(`check:placeholders ERROR: ${staging ? 'el build de staging NO está protegido' : 'el build de producción tiene protecciones de staging'}`)
+  for (const p of problems) console.log(`  - ${p}`)
+}
+process.exit(problems.length || (!warnOnly && !staging && unique.length) ? 1 : 0)
