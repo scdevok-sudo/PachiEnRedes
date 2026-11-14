@@ -1,6 +1,6 @@
 import { useEffect, type CSSProperties } from 'react'
 import { placeholders, site } from '../data/site'
-import { ChatIcon } from './Icons'
+import { NotificationStack } from './NotificationStack'
 
 const vars = (v: Record<string, number>) => v as unknown as CSSProperties
 
@@ -64,32 +64,7 @@ export function Hero() {
               <span className="text-[13px] tracking-[0.06em] text-muted uppercase">{placeholders.heroPhoto}</span>
             </div>
           </div>
-          <ul className="m-0 -mt-[72px] flex list-none flex-col gap-2.5 px-[clamp(8px,3vw,28px)] py-0">
-            {site.heroNotifications.map((text, n) => (
-              <li
-                key={text}
-                style={vars({ '--n': n })}
-                className="notif flex gap-3 rounded-[18px] border border-white/[.14] bg-[rgba(40,43,49,.82)] px-4 py-3.5 backdrop-blur-[14px]"
-              >
-                <div aria-hidden="true" className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-[10px] bg-accent text-ink">
-                  <ChatIcon />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex justify-between gap-2 text-xs tracking-[0.05em] text-muted uppercase">
-                    <span>Mensajes</span>
-                    <span>ahora</span>
-                  </div>
-                  <div className="text-[15px] font-bold">{site.brand}</div>
-                  <div className="notif-text text-[15px] leading-[1.4]">{text}</div>
-                </div>
-                <div aria-hidden="true" className="typing">
-                  <i style={vars({ '--k': 0 })} />
-                  <i style={vars({ '--k': 1 })} />
-                  <i style={vars({ '--k': 2 })} />
-                </div>
-              </li>
-            ))}
-          </ul>
+          <NotificationStack />
         </div>
       </div>
     </section>

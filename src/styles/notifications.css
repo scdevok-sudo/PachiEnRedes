@@ -1,0 +1,41 @@
+/* Notificaciones "Mensajes" del hero, en vivo.
+   Estado base (prerender, sin JS, reduced motion): la lista estática .notif-static con los 3 mensajes
+   visibles. Con JS, useLiveNotifications marca data-live="true": la lista estática se oculta con
+   visibility (sigue ocupando su lugar, así el alto es fijo y no hay layout shift) y una capa
+   absoluta .notif-live anima las tarjetas. Solo se animan transform y opacity. */
+.notif-stack { position: relative; --pad: clamp(8px, 3vw, 28px); margin-top: -72px; padding: 0 var(--pad); }
+.notif-static { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.notif-stack[data-live='true'] .notif-static { visibility: hidden; }
+
+.notif-live { position: absolute; top: 0; bottom: 0; left: var(--pad); right: var(--pad); pointer-events: none; }
+
+.live-card, .live-typing {
+  position: absolute; left: 0; top: 0;
+  transform: translate3d(0, var(--y), 0);
+  opacity: 1;
+  transition: transform .45s var(--ease-out), opacity .45s var(--ease-out);
+  will-change: transform, opacity;
+}
+.live-card { right: 0; }
+
+/* Entra desde abajo */
+.live-card[data-phase='pre'] { transform: translate3d(0, calc(var(--y) + 28px), 0); opacity: 0; }
+/* Sale por arriba (el stack ya lo empujó hacia arriba) */
+.live-card[data-phase='out'] { transform: translate3d(0, calc(var(--y) - 28px), 0); opacity: 0; }
+
+/* Indicador de "escribiendo": mismo vidrio que las tarjetas, en el lugar donde va a entrar el mensaje */
+.live-typing {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 17px 18px; border-radius: 18px; box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(40, 43, 49, .82);
+  backdrop-filter: blur(14px);
+}
+.live-typing[data-phase='pre'] { transform: translate3d(0, calc(var(--y) + 28px), 0); opacity: 0; }
+.live-typing[data-phase='out'] { opacity: 0; transition-duration: .2s; }
+.live-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: dot .6s ease-in-out infinite; animation-delay: calc(var(--k) * 110ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .notif-live { display: none; }
+  .notif-stack[data-live='true'] .notif-static { visibility: visible; }
+}

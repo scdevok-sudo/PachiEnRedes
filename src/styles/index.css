@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './fonts.css';
 @import './hero.css';
+@import './notifications.css';
 @import './works.css';
 @import './marquee.css';
 @import './scroll.css';

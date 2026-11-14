@@ -1,8 +1,9 @@
-/* P1 · A. Entrada orquestada del hero.
+/* P1 · A. Entrada orquestada del hero (título, subrayado y foto).
    Todo vive bajo html[data-intro], que pone un script inline solo en la primera carga de la
    sesión y sin prefers-reduced-motion. Sin ese atributo (sin JS, recarga, reduced motion) no hay
    estados iniciales ocultos: el hero se ve completo. Las animaciones son finitas y terminan
-   siempre en el estado visible. */
+   siempre en el estado visible.
+   Las notificaciones "Mensajes" tienen su propio bloque: ver notifications.css. */
 :root { --ease-out: cubic-bezier(.2, .8, .2, 1); }
 
 /* Título: máscara por línea */
@@ -11,18 +12,8 @@
 .underline-draw { position: absolute; left: 0; bottom: -.04em; width: 100%; height: .16em; overflow: visible; pointer-events: none; }
 .underline-draw path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 
-/* Notificaciones: el "escribiendo…" va encima del texto, que ya ocupa su lugar (sin CLS) */
-.notif { position: relative; }
-.typing { display: none; position: absolute; inset: 0; align-items: center; gap: 5px; padding-left: 66px; pointer-events: none; }
-.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
-
 @keyframes lineIn { from { transform: translateY(110%); } to { transform: translateY(0); } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes notifIn { from { clip-path: inset(100% 0 0 0 round 18px); transform: translateY(36px) scale(.97); } to { clip-path: inset(0 0 0 0 round 18px); transform: none; } }
-/* El mensaje se revela con clip-path (sin opacity) y llega con un leve desplazamiento */
-@keyframes textIn { from { clip-path: inset(0 100% 0 0); transform: translateY(4px); } to { clip-path: inset(0 -1px 0 0); transform: none; } }
-@keyframes typingBox { 0% { opacity: 0; } 15%, 85% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes dot { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-3px); opacity: 1; } }
 @keyframes settle { from { transform: scale(1.05); } to { transform: scale(1); } }
 
 .hero-photo-wrap { overflow: hidden; border-radius: 22px; }
@@ -30,26 +21,12 @@
 html[data-intro] .line-in { animation: lineIn .9s var(--ease-out) both; animation-delay: calc(80ms + var(--i) * 70ms); }
 html[data-intro] .underline-draw path { stroke-dashoffset: 1; animation: draw .7s var(--ease-out) both; animation-delay: 900ms; }
 
-html[data-intro] .notif {
-  --t: calc(700ms + var(--n) * 1100ms);
-  animation: notifIn .6s var(--ease-out) both;
-  animation-delay: var(--t);
-}
-html[data-intro] .typing { display: flex; animation: typingBox .7s linear both; animation-delay: calc(var(--t) + 200ms); }
-html[data-intro] .typing i { animation: dot .5s ease-in-out 2 both; animation-delay: calc(var(--t) + 200ms + var(--k) * 90ms); }
-html[data-intro] .notif-text { animation: textIn .35s var(--ease-out) both; animation-delay: calc(var(--t) + 850ms); }
-
 /* La foto se ve desde el primer paint (LCP): solo se asienta, no aparece. */
 html[data-intro] .hero-photo { animation: settle 1.8s var(--ease-out) both; }
 
 @media (prefers-reduced-motion: reduce) {
   html[data-intro] .line-in,
   html[data-intro] .underline-draw path,
-  html[data-intro] .notif,
-  html[data-intro] .typing,
-  html[data-intro] .typing i,
-  html[data-intro] .notif-text,
   html[data-intro] .hero-photo { animation: none; }
-  html[data-intro] .typing { display: none; }
   html[data-intro] .underline-draw path { stroke-dashoffset: 0; }
 }
