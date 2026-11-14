@@ -1,6 +1,6 @@
 // Revisa lo que el cliente todavía no entregó.
 //  - textos entre corchetes, por ejemplo "[Cliente 1]" o "[Bio breve: ...]"
-//  - el href https://wa.me/ sin número
+//  - el número de WhatsApp (VITE_WHATSAPP_NUMBER) y el endpoint del formulario (VITE_FORM_ENDPOINT)
 //  - recuadros de foto o captura que todavía no tienen imagen
 //  - SEO que depende del deploy o del cliente: VITE_SITE_URL y og-image
 // Uso:
@@ -47,10 +47,11 @@ for (const file of walk(root)) {
   if (extname(file) === '.html') for (const m of text.matchAll(imageRe)) found.push({ file, kind: 'imagen pendiente', value: m[0].trim() })
 }
 
-// El href de WhatsApp se arma en runtime con template string, así que el número se revisa en su fuente.
+// El número de WhatsApp y el endpoint del formulario salen de variables de build (VITE_*): se revisan en el entorno.
 {
-  const site = readFileSync('src/data/site.ts', 'utf8')
-  if (/whatsappNumber:\s*''/.test(site)) found.push({ file: 'src/data/site.ts', kind: 'wa.me sin número', value: "whatsappNumber: ''" })
+  const env = loadEnv('production', process.cwd(), 'VITE_')
+  if (!env.VITE_WHATSAPP_NUMBER?.replace(/D/g, '')) found.push({ file: '.env', kind: 'wa.me sin número', value: 'falta VITE_WHATSAPP_NUMBER (botones y mensaje de WhatsApp)' })
+  if (!env.VITE_FORM_ENDPOINT?.trim()) found.push({ file: '.env', kind: 'formulario', value: 'falta VITE_FORM_ENDPOINT (URL de la Web App de Apps Script; sin ella el formulario no guarda)' })
 }
 
 // SEO que depende de datos del cliente o del deploy.

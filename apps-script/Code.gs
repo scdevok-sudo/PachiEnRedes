@@ -1,0 +1,188 @@
+/**
+ * Backend del formulario "armá tu consulta" (portfolio de Paz).
+ * Web App de Google Apps Script: recibe un POST con JSON (text/plain), valida, agrega una fila a la
+ * hoja "Consultas" y avisa por correo. Instrucciones de despliegue: docs/formulario-setup.md
+ *
+ * Script Properties (Configuración del proyecto > Propiedades de la secuencia de comandos):
+ *   SPREADSHEET_ID  ID de la planilla (el tramo largo de la URL entre /d/ y /edit)
+ *   NOTIFY_EMAIL    correo de Paz donde llegan los avisos
+ * Nada de eso va en el código.
+ */
+
+var SHEET_NAME = 'Consultas';
+var HEADERS = [
+  'Fecha', 'Nombre', 'WhatsApp', 'Correo', 'Servicios', 'Marca',
+  'Instagram/web', 'Etapa', 'Plazo', 'Mensaje', 'Origen', 'Estado',
+];
+var TIMEZONE = 'America/Argentina/Buenos_Aires';
+var MAX_BODY = 8000; // caracteres; el formulario real manda menos de 2000
+
+// Mismos límites que src/lib/consulta.ts
+var LIMITS = { nombre: 80, whatsapp: 30, correo: 120, marca: 80, web: 120, etapa: 60, plazo: 60, mensaje: 600, origen: 200 };
+var SERVICIOS = [
+  'Gestión de redes', 'Creación de contenidos', 'Consultoría',
+  'Estrategia de comunicación digital', 'Todavía no sé',
+];
+
+/** Recibe la consulta. Siempre responde JSON: {ok: true} o {ok: false, error}. */
+function doPost(e) {
+  try {
+    var raw = e && e.postData && e.postData.contents ? String(e.postData.contents) : '';
+    if (!raw) return json_({ ok: false, error: 'Body vacío' });
+    if (raw.length > MAX_BODY) return json_({ ok: false, error: 'Body demasiado grande' });
+
+    var d;
+    try {
+      d = JSON.parse(raw);
+    } catch (parseErr) {
+      return json_({ ok: false, error: 'JSON inválido' });
+    }
+    if (!d || typeof d !== 'object' || Array.isArray(d)) return json_({ ok: false, error: 'JSON inválido' });
+
+    // Honeypot: si viene lleno es un bot. Se responde ok para no darle pistas y no se guarda nada.
+    if (d.hp || d.sitio_web) return json_({ ok: true });
+
+    var c = {
+      nombre: text_(d.nombre, LIMITS.nombre),
+      whatsapp: text_(d.whatsapp, LIMITS.whatsapp),
+      correo: text_(d.correo, LIMITS.correo),
+      servicios: servicios_(d.servicios),
+      marca: text_(d.marca, LIMITS.marca),
+      web: text_(d.web, LIMITS.web),
+      etapa: text_(d.etapa, LIMITS.etapa),
+      plazo: text_(d.plazo, LIMITS.plazo),
+      mensaje: text_(d.mensaje, LIMITS.mensaje),
+      origen: text_(d.origen, LIMITS.origen),
+    };
+
+    var error = validate_(c);
+    if (error) return json_({ ok: false, error: error });
+
+    var lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      var row = [
+        Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd HH:mm:ss'),
+        c.nombre, c.whatsapp, c.correo, c.servicios.join(', '), c.marca,
+        c.web, c.etapa, c.plazo, c.mensaje, c.origen, 'Nuevo',
+      ].map(safeCell_);
+      getSheet_(false).appendRow(row);
+    } finally {
+      lock.releaseLock();
+    }
+
+    // Si falla el correo, la consulta ya está guardada: no se le devuelve error a quien la mandó.
+    try {
+      notify_(c);
+    } catch (mailErr) {
+      console.error('No se pudo enviar el aviso por correo: ' + mailErr);
+    }
+    return json_({ ok: true });
+  } catch (err) {
+    console.error(err);
+    return json_({ ok: false, error: 'Error interno' });
+  }
+}
+
+/** Ping para comprobar que la Web App está desplegada. No devuelve datos. */
+function doGet() {
+  return json_({ ok: true, service: 'consultas' });
+}
+
+/** Ejecutar una vez a mano desde el editor: crea la hoja y los encabezados si no existen. */
+function setup() {
+  var sheet = getSheet_(true);
+  console.log('Hoja lista: "' + sheet.getName() + '" en ' + sheet.getParent().getUrl());
+  if (!PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL')) {
+    console.warn('Falta la propiedad NOTIFY_EMAIL: no se van a enviar avisos por correo.');
+  }
+}
+
+// ---- Internas -----------------------------------------------------------------------------
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** String recortado y sin caracteres de control (los saltos de línea se conservan). */
+function text_(v, max) {
+  if (v === null || v === undefined) return '';
+  var s = String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim();
+  return s.length > max ? s.substring(0, max) : s;
+}
+
+/** Solo se aceptan los servicios conocidos (sin duplicados). */
+function servicios_(v) {
+  if (!Array.isArray(v)) return [];
+  var out = [];
+  for (var i = 0; i < v.length && i < SERVICIOS.length; i++) {
+    var s = String(v[i]);
+    if (SERVICIOS.indexOf(s) !== -1 && out.indexOf(s) === -1) out.push(s);
+  }
+  return out;
+}
+
+function validate_(c) {
+  if (!c.nombre) return 'Falta el nombre';
+  if (!c.whatsapp && !c.correo) return 'Falta un medio de contacto (WhatsApp o correo)';
+  if (c.whatsapp) {
+    var digits = c.whatsapp.replace(/\D/g, '').length;
+    if (!/^\+?[\d\s().-]+$/.test(c.whatsapp) || digits < 8 || digits > 15) return 'WhatsApp inválido';
+  }
+  if (c.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.correo)) return 'Correo inválido';
+  if (c.servicios.length === 0) return 'Falta elegir un servicio';
+  if (!c.marca) return 'Falta la marca';
+  return '';
+}
+
+/** Evita que una celda que empieza con = + - @ se interprete como fórmula (se antepone un apóstrofo). */
+function safeCell_(v) {
+  var s = String(v);
+  return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+}
+
+/** Devuelve la hoja "Consultas". Con create=true la crea (y escribe los encabezados) si no existe. */
+function getSheet_(create) {
+  var id = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
+  if (!id) throw new Error('Falta la propiedad SPREADSHEET_ID');
+  var ss = SpreadsheetApp.openById(id);
+  var sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    if (!create) throw new Error('No existe la hoja "' + SHEET_NAME + '": ejecutá setup() una vez');
+    sheet = ss.insertSheet(SHEET_NAME);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function notify_(c) {
+  var to = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL');
+  if (!to) return;
+  var oneLine = function (s) { return String(s).replace(/[\r\n]+/g, ' '); };
+  var lines = [
+    'Nueva consulta desde el portfolio.',
+    '',
+    'Nombre: ' + c.nombre,
+    'WhatsApp: ' + (c.whatsapp || '-'),
+    'Correo: ' + (c.correo || '-'),
+    'Servicios: ' + c.servicios.join(', '),
+    'Marca: ' + c.marca,
+    'Instagram/web: ' + (c.web || '-'),
+    'Etapa: ' + (c.etapa || '-'),
+    'Plazo: ' + (c.plazo || '-'),
+    'Mensaje: ' + (c.mensaje || '-'),
+    '',
+    'Origen: ' + (c.origen || '-'),
+  ];
+  var opts = {
+    to: to,
+    subject: 'Nueva consulta: ' + oneLine(c.nombre) + ' (' + oneLine(c.marca) + ')',
+    body: lines.join('\n'),
+    name: 'Portfolio Paz',
+  };
+  if (c.correo) opts.replyTo = c.correo; // al responder el aviso, la respuesta va a quien consultó
+  MailApp.sendEmail(opts);
+}
