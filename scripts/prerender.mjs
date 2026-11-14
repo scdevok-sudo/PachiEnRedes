@@ -9,7 +9,7 @@ const env = loadEnv('production', process.cwd(), 'VITE_')
 // En staging no hay canonical, og:url ni sitemap: el sitio no debe indexarse.
 const staging = !!env.VITE_STAGING
 const siteUrl = staging ? '' : (env.VITE_SITE_URL || '').replace(/\/+$/, '')
-const { render, buildJsonLd } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
+const { render, buildJsonLd, fullName, site } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
 
 let html = readFileSync('dist/index.html', 'utf8')
 if (!html.includes('<div id="root"></div>')) throw new Error('prerender: no encontré <div id="root"></div> en dist/index.html')
@@ -23,13 +23,14 @@ const ogFile = existsSync('public') ? readdirSync('public').find((f) => /^og-ima
 const tags = [
   ...(staging ? ['<meta name="robots" content="noindex, nofollow" />'] : []),
   `<meta property="og:type" content="website" />`,
+  `<meta name="author" content="${attr(fullName)}" />`,
   `<meta property="og:locale" content="es" />`,
   `<meta property="og:title" content="${attr(title)}" />`,
   `<meta property="og:description" content="${attr(description)}" />`,
 ]
 if (siteUrl) {
   tags.push(`<link rel="canonical" href="${attr(siteUrl)}/" />`, `<meta property="og:url" content="${attr(siteUrl)}/" />`)
-  if (ogFile) tags.push(`<meta property="og:image" content="${attr(siteUrl)}/${ogFile}" />`, `<meta name="twitter:card" content="summary_large_image" />`)
+  if (ogFile) tags.push(`<meta property="og:image" content="${attr(siteUrl)}/${ogFile}" />`, `<meta property="og:image:alt" content="${attr(fullName + ", " + site.descriptor)}" />`, `<meta name="twitter:card" content="summary_large_image" />`)
 }
 tags.push(`<script type="application/ld+json">${buildJsonLd(siteUrl || undefined).replace(/</g, '\\u003c')}</script>`)
 html = html.replace('</head>', `    ${tags.join('\n    ')}\n  </head>`)

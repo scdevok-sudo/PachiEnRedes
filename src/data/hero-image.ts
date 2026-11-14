@@ -1,3 +1,5 @@
+import { fullName } from './site'
+
 // Retrato del hero. Lo usan el componente y el plugin de preload de vite.config.ts,
 // así `sizes` y las medidas no se pueden desincronizar.
 export const heroImage = {
@@ -10,5 +12,5 @@ export const heroImage = {
   sizes: '(min-width: 600px) 520px, calc(100vw - 32px)',
   /** El marco es 4:5 y la foto 3:4: recorta ~6 % de alto. Más desde abajo para cuidar la cabeza */
   objectPosition: '50% 20%',
-  alt: 'María Paz Frisenberg, de pelo largo y anteojos, mira su celular con una notebook en la mano',
+  alt: `${fullName}, de pelo largo y anteojos, mira su celular con una notebook en la mano`,
 } as const

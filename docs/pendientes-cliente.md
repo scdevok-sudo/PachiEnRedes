@@ -35,7 +35,7 @@ Se cargan en `src/data/works.ts`. Cada texto pendiente hoy es un placeholder ent
 ## Textos
 
 - **Bio breve** (`[Bio breve: tu recorrido, con qué tipo de marcas trabajás y cómo es tu forma de comunicar.]`): recorrido, con qué tipo de marcas trabaja y cómo es su forma de comunicar. Dos o tres frases. Va en "Hola, soy Paz." (`src/data/site.ts`).
-- **Apellido confirmado**: hasta tenerlo, no aparece en ningún texto ni en los datos de SEO.
+- ~~Apellido confirmado~~: **recibido, es Frisenberg.** Está en los datos de SEO (JSON-LD), en los metadatos y en el alt del retrato; en pantalla el sitio sigue diciendo "Paz".
 - **Testimonios**: solo si tiene. Con nombre y permiso de quien lo dio.
 - **Métricas o cifras de prueba**: solo datos que ella confirme (por ejemplo, años de trabajo o cantidad de marcas). Si no hay, no se muestra ninguna.
 

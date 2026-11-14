@@ -1,5 +1,8 @@
 export const site = {
   brand: 'Paz',
+  /** Nombre completo confirmado por el cliente. Para SEO, alt y metadatos; en pantalla se usa 'Paz'. */
+  givenName: 'María Paz',
+  familyName: 'Frisenberg',
   descriptor: 'Marketing y Comunicación Digital',
   /** Número de WhatsApp en formato internacional sin "+" ni espacios. Pendiente del cliente. */
   whatsappNumber: '',
@@ -10,6 +13,8 @@ export const site = {
     'Armemos la estrategia. ¿Hablamos?',
   ],
 } as const
+
+export const fullName = `${site.givenName} ${site.familyName}`
 
 export const whatsappHref = `https://wa.me/${site.whatsappNumber}`
 export const instagramHref = `https://instagram.com/${site.instagramHandle}`
