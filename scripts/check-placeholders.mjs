@@ -1,6 +1,7 @@
 // Revisa lo que el cliente todavía no entregó.
 //  - textos entre corchetes, por ejemplo "[Cliente 1]" o "[Bio breve: ...]"
 //  - el href https://wa.me/ sin número
+//  - recuadros de foto o captura que todavía no tienen imagen
 //  - SEO que depende del deploy o del cliente: VITE_SITE_URL y og-image
 // Uso:
 //   node scripts/check-placeholders.mjs            -> revisa dist/ (producción). Sale con 1 si hay pendientes
@@ -22,6 +23,8 @@ const exts = new Set(['.html', '.js', '.css', '.ts', '.tsx', '.json', '.xml', '.
 const bracketRe = /\[(?=[^\[\]]* )[A-ZÁÉÍÓÚÑ][^\[\]\n"'`<>{}]{3,}\]/g
 // wa.me sin número: termina en la barra o va seguido de ?text=
 const waRe = /https:\/\/wa\.me\/(?=["'`)\s?]|$)/g
+// Recuadros de imagen que esperan material del cliente (no llevan corchetes).
+const imageRe = /Foto de Paz ·[^<"'`]*|Captura del contenido/g
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -41,6 +44,7 @@ for (const file of walk(root)) {
   const text = readFileSync(file, 'utf8')
   for (const m of text.matchAll(bracketRe)) found.push({ file, kind: 'placeholder', value: m[0] })
   for (const m of text.matchAll(waRe)) found.push({ file, kind: 'wa.me sin número', value: m[0] })
+  if (extname(file) === '.html') for (const m of text.matchAll(imageRe)) found.push({ file, kind: 'imagen pendiente', value: m[0].trim() })
 }
 
 // El href de WhatsApp se arma en runtime con template string, así que el número se revisa en su fuente.
