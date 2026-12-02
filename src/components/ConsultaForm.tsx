@@ -173,7 +173,7 @@ export function ConsultaForm() {
             </div>
             <ErrorText id={id('serv-err')}>{errors.servicios}</ErrorText>
             <div className="consulta-actions">
-              <button type="button" className="btn btn-accent cbtn cbtn-primary" onClick={next}>Siguiente</button>
+              <button type="button" className="btn btn-lima cbtn cbtn-primary" onClick={next}>Siguiente</button>
             </div>
             <a className="consulta-wa" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
               Prefiero seguir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
@@ -206,7 +206,7 @@ export function ConsultaForm() {
             <Radios legend="¿Para cuándo?" name="plazo" options={PLAZOS.map((o) => o.value)} value={data.plazo} onChange={(v) => set('plazo', v)} />
             <div className="consulta-actions">
               <button type="button" className="btn btn-ghost cbtn cbtn-secondary" onClick={() => goTo(1)}>Atrás</button>
-              <button type="button" className="btn btn-accent cbtn cbtn-primary" onClick={next}>Siguiente</button>
+              <button type="button" className="btn btn-lima cbtn cbtn-primary" onClick={next}>Siguiente</button>
             </div>
             <a className="consulta-wa" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
               Prefiero seguir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
@@ -262,7 +262,7 @@ export function ConsultaForm() {
             )}
             <div className="consulta-actions consulta-actions-3">
               <button type="button" className="btn btn-ghost cbtn cbtn-secondary" onClick={() => goTo(2)} disabled={sending}>Atrás</button>
-              <button type="submit" className="btn btn-accent cbtn cbtn-primary" disabled={sending}>
+              <button type="submit" className="btn btn-lima cbtn cbtn-primary" disabled={sending}>
                 {sending && !viaWa ? 'Enviando' : 'Enviar consulta'}
               </button>
               <button type="button" className="btn btn-ghost cbtn cbtn-secondary" disabled={sending} onClick={() => void submit('save-wa')}>
@@ -287,7 +287,7 @@ export function ConsultaForm() {
                 : 'Ya quedó guardada. Te respondo por el medio que dejaste. Si preferís no esperar, seguí por WhatsApp con el mensaje ya armado.'}
             </p>
             <div className="consulta-actions">
-              <a className="btn btn-accent cbtn cbtn-primary" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
+              <a className="btn btn-lima cbtn cbtn-primary" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
                 Seguir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
             </div>

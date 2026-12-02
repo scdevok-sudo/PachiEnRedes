@@ -5,15 +5,15 @@
   position: fixed; z-index: 20;
   right: max(16px, calc(clamp(16px, 4vw, 56px))); bottom: max(16px, env(safe-area-inset-bottom));
   display: grid; place-items: center; width: 48px; height: 48px; padding: 0; cursor: pointer;
-  background: var(--graphite); color: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+  background: var(--ciruela-medio); color: var(--blanco-rosado); border: 1px solid var(--linea); border-radius: 999px;
   opacity: 0; transform: translateY(12px); visibility: hidden;
   transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s, border-color .2s ease;
 }
 .totop[data-shown] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
 .totop:active { transform: scale(.96); }
-.totop:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.totop:focus-visible { outline: 2px solid var(--blanco-rosado); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
-  .totop[data-shown]:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .totop[data-shown]:hover { transform: translateY(-2px); border-color: var(--blanco-rosado); }
   .totop[data-shown]:active { transform: scale(.96); }
 }
 @media (prefers-reduced-motion: reduce) {

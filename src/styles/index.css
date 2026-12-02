@@ -3,70 +3,80 @@
 @import './hero.css';
 @import './notifications.css';
 @import './works.css';
-@import './marquee.css';
 @import './scroll.css';
 @import './totop.css';
 @import './consulta.css';
 
-/* Tokens de la maqueta. --accent es el único punto de cambio del acento. */
+/* Paleta del manual de identidad. Este bloque es el único punto de cambio de color y tipografía. */
 :root {
-  --ink: #111214;
-  --graphite: #1B1D21;
-  --line: #2C2F35;
-  --paper: #EDEDEA;
-  --paper-line: #CFCDC7;
-  --muted: #A3A6AD;
-  --muted-ink: #55575C;
-  --accent: #FF5A1F;
+  --ciruela: #3D0031;
+  --ciruela-medio: #46172F;
+  --ciruela-noche: #210209;
+  --blanco-rosado: #F6F5F5;
+  --crema: #F8F2D8;
+  --lima: #E5EF94; /* un solo foco por pantalla: el botón principal */
+  --musgo: #9CA963; /* solo apoyo: líneas */
 
-  --display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
-  --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --voice: 'Instrument Serif', Georgia, serif;
+  /* Derivados */
+  --suave: #D4C9D2; /* texto secundario sobre ciruela */
+  --suave-ink: #6A3D61; /* texto secundario sobre claro */
+  --linea: rgb(246 245 245 / .18); /* divisores sobre oscuro */
+  --linea-fuerte: rgb(246 245 245 / .45); /* bordes de controles sobre oscuro */
+  --linea-clara: rgb(61 0 49 / .18); /* divisores sobre claro */
+  --foco: var(--blanco-rosado);
+
+  --display: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --body: 'Raleway', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @theme inline {
-  --color-ink: var(--ink);
-  --color-graphite: var(--graphite);
-  --color-line: var(--line);
-  --color-paper: var(--paper);
-  --color-paper-line: var(--paper-line);
-  --color-muted: var(--muted);
-  --color-muted-ink: var(--muted-ink);
-  --color-accent: var(--accent);
+  --color-ciruela: var(--ciruela);
+  --color-medio: var(--ciruela-medio);
+  --color-noche: var(--ciruela-noche);
+  --color-rosado: var(--blanco-rosado);
+  --color-crema: var(--crema);
+  --color-lima: var(--lima);
+  --color-suave: var(--suave);
+  --color-suave-ink: var(--suave-ink);
+  --color-linea: var(--linea);
+  --color-linea-fuerte: var(--linea-fuerte);
+  --color-linea-clara: var(--linea-clara);
   --font-display: var(--display);
   --font-body: var(--body);
-  --font-voice: var(--voice);
 }
 
-/* En @layer base para que las utilidades (text-ink, text-paper...) le ganen a los links. */
+/* En @layer base para que las utilidades (text-ciruela, text-rosado...) le ganen a los links. */
 @layer base {
-  body { margin: 0; background: var(--ink); }
+  body { margin: 0; background: var(--ciruela-noche); }
   a { color: inherit; text-decoration: none; }
 }
 
+/* Secciones claras: el aro de foco va en ciruela */
+.claro { --foco: var(--ciruela); }
+
 .page {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--ciruela);
+  color: var(--blanco-rosado);
   font-family: var(--body);
   font-size: 17px;
-  line-height: 1.55;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
   width: 100%;
   overflow-x: clip;
 }
 
-/* Foco visible en todo. Sobre naranja, el aro va en tinta. */
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.on-accent a:focus-visible, .on-accent button:focus-visible { outline-color: var(--ink); }
+/* Foco visible en todo */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
 
 .skip {
   position: absolute; left: 16px; top: -60px; z-index: 10;
-  background: var(--accent); color: var(--ink);
+  background: var(--blanco-rosado); color: var(--ciruela);
   padding: 12px 18px; border-radius: 10px; font-weight: 700;
 }
 .skip:focus { top: 12px; }
 
 /* Selección y caret con la paleta */
-::selection { background: var(--accent); color: var(--ink); }
+::selection { background: var(--blanco-rosado); color: var(--ciruela); }
 
 /* Hovers solo con puntero fino (en táctil se disparan al tocar) */
 .navlink {
@@ -78,21 +88,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .btn { transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
 .btn:active { transform: scale(.97); }
 .card { transition: transform .25s ease, border-color .25s ease; }
-.kw { display: inline-block; transition: transform .25s ease, color .25s ease; }
 .win-toggle { transition: background-color .2s ease, transform .2s ease; }
 .win-toggle:active { transform: scale(.94); }
 
 @media (hover: hover) and (pointer: fine) {
   .navlink:hover { background-size: 100% 2px; }
   .btn:hover { transform: translateY(-2px); }
-  .btn-accent:hover { background-color: #FF7440; }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-  .btn-ink:hover { background-color: #000; }
-  .card:hover { transform: translateY(-2px); border-color: var(--ink); }
-  .kw:hover { transform: translateY(-4px); color: var(--accent); }
-  .win-toggle:hover { background-color: var(--accent); color: var(--ink); }
+  .btn-lima:hover { background-color: var(--blanco-rosado); }
+  .btn-ghost:hover { border-color: var(--blanco-rosado); }
+  .btn-solid:hover { background-color: var(--crema); }
+  .card:hover { transform: translateY(-2px); border-color: var(--ciruela); }
+  .win-toggle:hover { background-color: var(--blanco-rosado); color: var(--ciruela); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn, .card, .kw, .win-toggle, .navlink { transition: none; }
+  .btn, .card, .win-toggle, .navlink { transition: none; }
 }

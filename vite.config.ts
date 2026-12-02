@@ -7,8 +7,9 @@ import { heroImage } from './src/data/hero-image'
 // Vite hashea los archivos, así que se buscan en el bundle por nombre.
 function preloadFonts(): Plugin {
   const wanted = [
-    /bricolage-grotesque-latin-opsz-normal.*\.woff2$/,
-    /dm-sans-latin-opsz-normal.*\.woff2$/,
+    /raleway-latin-wght-normal.*\.woff2$/,
+    /eb-garamond-latin-400-normal.*\.woff2$/,
+    /eb-garamond-latin-400-italic.*\.woff2$/,
   ]
   return {
     name: 'preload-fonts',

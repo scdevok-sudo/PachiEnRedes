@@ -1,9 +1,9 @@
-/* Formulario "armá tu consulta". Panel graphite sobre la sección naranja: inputs en tinta con borde line,
-   foco en accent, texto en paper. Transiciones solo con transform y opacity (+ visibility para el tab order). */
-.consulta { box-sizing: border-box; width: 100%; max-width: 640px; color: var(--paper); }
-.on-accent .consulta :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.on-accent .consulta a:focus-visible, .on-accent .consulta button:focus-visible { outline-color: var(--accent); }
-.consulta-nojs { margin: 0; color: var(--ink); font-weight: 600; }
+/* Formulario "armá tu consulta". Panel ciruela medio sobre la sección ciruela: inputs en ciruela noche,
+   foco y texto en blanco rosado; el lima queda solo en el botón principal. Transiciones solo con
+   transform y opacity (+ visibility para el tab order). */
+.consulta { box-sizing: border-box; width: 100%; max-width: 640px; color: var(--blanco-rosado); }
+.consulta :focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
+.consulta-nojs { margin: 0; color: var(--blanco-rosado); font-weight: 600; }
 
 /* Todas las capas comparten la celda: el alto lo marca la más alta, nunca cambia al avanzar */
 .consulta-stage { display: grid; min-height: 805px; }
@@ -12,11 +12,11 @@
 @media (min-width: 360px) { .consulta-stage { min-height: 787px; } }
 @media (min-width: 560px) { .consulta-stage { min-height: 698px; } }
 @media (min-width: 1024px) { .consulta-stage { min-height: 726px; } }
-/* Cada capa dibuja su propio panel (graphite con borde line) y se alinea arriba: el panel se ajusta a su
+/* Cada capa dibuja su propio panel (ciruela medio con borde) y se alinea arriba: el panel se ajusta a su
    contenido, pero la celda reserva el alto del paso más alto y la sección no cambia al avanzar. */
 .consulta-step {
   grid-area: 1 / 1; align-self: start; box-sizing: border-box; width: 100%; min-width: 0; margin: 0; border: 0;
-  padding: clamp(20px, 3vw, 36px); background: var(--graphite); box-shadow: inset 0 0 0 1px var(--line); border-radius: 22px;
+  padding: clamp(20px, 3vw, 36px); background: var(--ciruela-medio); box-shadow: inset 0 0 0 1px var(--linea); border-radius: 22px;
   display: flex; flex-direction: column; gap: 18px;
   transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
 }
@@ -27,14 +27,14 @@
 .consulta-fs { display: flex; flex-direction: column; gap: 18px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .consulta-title {
   display: block; margin: 0 0 10px; padding: 0; float: none; width: 100%;
-  font: 800 clamp(24px, 3vw, 30px)/1.1 var(--display); letter-spacing: -0.03em; color: var(--paper);
+  font: 400 clamp(26px, 3vw, 32px)/1.15 var(--display); color: var(--blanco-rosado);
 }
 .consulta-title:focus { outline: none; }
-.consulta-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+.consulta-title:focus-visible { outline: 2px solid var(--blanco-rosado); outline-offset: 6px; border-radius: 4px; }
 .consulta-step-count {
-  display: block; margin-bottom: 8px; font: 600 14px/1.2 var(--body); letter-spacing: .02em; color: var(--muted);
+  display: block; margin-bottom: 8px; font: 600 14px/1.2 var(--body); letter-spacing: .02em; color: var(--suave);
 }
-.consulta-lead { margin: 0; color: var(--muted); max-width: 46ch; }
+.consulta-lead { margin: 0; color: var(--suave); max-width: 46ch; }
 
 /* Chips (checkbox y radio reales, ocultos solo a la vista) */
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -42,33 +42,33 @@
 .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .chip span {
   display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; box-sizing: border-box;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--ink); color: var(--paper);
+  border: 1px solid var(--linea-fuerte); border-radius: 999px; background: var(--ciruela-noche); color: var(--blanco-rosado);
   font-size: 16px; line-height: 1.25; transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
-.chip input:checked + span { background: var(--paper); color: var(--ink); border-color: var(--paper); font-weight: 600; }
-.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
-.chip input[aria-invalid='true'] + span { border-color: var(--accent); }
+.chip input:checked + span { background: var(--blanco-rosado); color: var(--ciruela); border-color: var(--blanco-rosado); font-weight: 600; }
+.chip input:focus-visible + span { outline: 2px solid var(--blanco-rosado); outline-offset: 3px; }
+.chip input[aria-invalid='true'] + span { border: 2px dashed var(--blanco-rosado); }
 @media (hover: hover) and (pointer: fine) {
-  .chip input:not(:checked):hover + span { border-color: var(--accent); }
+  .chip input:not(:checked):hover + span { border-color: var(--blanco-rosado); }
 }
 
 /* Campos */
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.field > label, .group > legend { font-size: 15px; font-weight: 600; color: var(--paper); padding: 0; }
+.field > label, .group > legend { font-size: 15px; font-weight: 600; color: var(--blanco-rosado); padding: 0; }
 .group { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .group > legend { margin-bottom: 8px; float: none; }
-.opt { font-weight: 400; color: var(--muted); }
+.opt { font-weight: 400; color: var(--suave); }
 .input {
   box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 16px;
-  font: 400 17px/1.4 var(--body); color: var(--paper); background: var(--ink);
-  border: 1px solid var(--line); border-radius: 14px; transition: border-color .2s ease;
+  font: 400 17px/1.4 var(--body); color: var(--blanco-rosado); background: var(--ciruela-noche);
+  border: 1px solid var(--linea-fuerte); border-radius: 14px; transition: border-color .2s ease;
 }
 .input-area { min-height: 96px; resize: vertical; }
-.input::placeholder { color: var(--muted); opacity: 1; }
-.input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
-.input[aria-invalid='true'] { border-color: var(--accent); }
-.field-hint { margin: 0; font-size: 14px; color: var(--muted); }
-.field-error { margin: 0; font-size: 15px; font-weight: 600; color: var(--accent); }
+.input::placeholder { color: var(--suave); opacity: 1; }
+.input:focus-visible { outline: 2px solid var(--blanco-rosado); outline-offset: 2px; border-color: var(--blanco-rosado); }
+.input[aria-invalid='true'] { border: 2px dashed var(--blanco-rosado); }
+.field-hint { margin: 0; font-size: 14px; color: var(--suave); }
+.field-error { margin: 0; font-size: 15px; font-weight: 600; color: var(--blanco-rosado); }
 .consulta-pair { display: grid; gap: 18px; }
 @media (min-width: 560px) { .consulta-pair { grid-template-columns: 1fr 1fr; } }
 
@@ -78,20 +78,20 @@
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box;
   border-radius: 999px; font: 700 17px/1 var(--body); cursor: pointer; text-align: center;
 }
-.cbtn-primary { background: var(--accent); color: var(--ink); border: 1.5px solid var(--accent); }
-.cbtn-secondary { background: transparent; color: var(--paper); border: 1.5px solid var(--line); }
+.cbtn-primary { background: var(--lima); color: var(--ciruela); border: 1.5px solid var(--lima); }
+.cbtn-secondary { background: transparent; color: var(--blanco-rosado); border: 1.5px solid var(--linea-fuerte); }
 .cbtn:disabled { opacity: .6; cursor: progress; transform: none; }
 .consulta-actions-3 { margin-top: 2px; }
-.consulta-privacy { margin: 0; font-size: 14px; color: var(--muted); }
-.consulta-pending { color: var(--paper); }
-.consulta-error { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--accent); border-radius: 14px; }
+.consulta-privacy { margin: 0; font-size: 14px; color: var(--suave); }
+.consulta-pending { color: var(--blanco-rosado); }
+.consulta-error { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--blanco-rosado); border-radius: 14px; }
 .consulta-error p { margin: 0; }
 
 .consulta-wa {
-  align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: -4px; color: var(--muted);
-  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line);
+  align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: -4px; color: var(--suave);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--linea-fuerte);
 }
-@media (hover: hover) and (pointer: fine) { .consulta-wa:hover { color: var(--paper); text-decoration-color: var(--accent); } }
+@media (hover: hover) and (pointer: fine) { .consulta-wa:hover { color: var(--blanco-rosado); text-decoration-color: var(--blanco-rosado); } }
 
 /* Honeypot fuera de pantalla */
 .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }

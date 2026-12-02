@@ -3,38 +3,6 @@
    agrega data-in a cada [data-reveal] al entrar. Sin JS y con prefers-reduced-motion todo queda
    en su estado final, sin nada oculto. */
 
-/* ---- P1 · B. Títulos cinéticos ---- */
-.kinetic { display: grid; }
-.kinetic::after {
-  content: attr(data-text);
-  grid-area: 1 / 1;
-  visibility: hidden;
-  font-variation-settings: 'wght' 800;
-  user-select: none;
-  pointer-events: none;
-}
-.kinetic > .k-live { grid-area: 1 / 1; }
-
-@keyframes kineticWeight {
-  from { font-variation-settings: 'wght' 300; }
-  to { font-variation-settings: 'wght' 800; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .kinetic > .k-live {
-      animation: kineticWeight linear both;
-      animation-timeline: view();
-      animation-range: entry 5% entry 85%;
-    }
-  }
-  html[data-io] .kinetic > .k-live { font-variation-settings: 'wght' 300; }
-  html[data-io] .kinetic[data-in] > .k-live {
-    font-variation-settings: 'wght' 800;
-    transition: font-variation-settings .9s var(--ease-out);
-  }
-}
-
 /* ---- P1 · E. Íconos que dibujan su trazo y tarjetas de servicios ---- */
 .card .icon * { stroke-dasharray: 1; stroke-dashoffset: 0; }
 
@@ -73,8 +41,8 @@
 /* ---- P1 · F. Progreso de scroll ---- */
 .scroll-progress {
   position: fixed; inset: 0 0 auto 0; z-index: 40;
-  /* 3 px de naranja + 1 px de tinta abajo: se lee sobre secciones claras y sobre las naranjas */
-  height: 3px; background: var(--accent); border-bottom: 1px solid var(--ink);
+  /* 3 px de musgo + 1 px de ciruela noche abajo: se lee sobre secciones claras y oscuras, sin gastar el lima */
+  height: 3px; background: var(--musgo); border-bottom: 1px solid var(--ciruela-noche);
   transform: scaleX(0); transform-origin: 0 50%;
   pointer-events: none;
 }

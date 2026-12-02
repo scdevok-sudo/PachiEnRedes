@@ -11,11 +11,11 @@ const CARD =
 function Card({ text, when }: { text: string; when: string }) {
   return (
     <div className={CARD}>
-      <div aria-hidden="true" className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-[10px] bg-accent text-ink">
+      <div aria-hidden="true" className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-[10px] bg-lima text-ciruela">
         <ChatIcon />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="flex justify-between gap-2 text-xs tracking-[0.05em] text-muted uppercase">
+        <div className="flex justify-between gap-2 text-xs tracking-[0.05em] text-suave uppercase">
           <span>Mensajes</span>
           <span>{when}</span>
         </div>

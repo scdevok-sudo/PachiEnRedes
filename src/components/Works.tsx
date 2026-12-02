@@ -46,14 +46,14 @@ function WindowContent({ work, animated }: { work: Work; animated: boolean }) {
   ]
   return (
     <div className="box-border flex flex-wrap gap-x-10 gap-y-7 px-5 pt-2 pb-7">
-      <Box {...(animated ? { variants: imageV } : {})} className="box-border aspect-[4/5] max-w-[360px] flex-[1_1_260px] rounded-[14px] border border-line bg-ink p-3.5">
-        <span className="text-[13px] tracking-[0.06em] text-muted uppercase">{work.piecePlaceholder}</span>
+      <Box {...(animated ? { variants: imageV } : {})} className="box-border aspect-[4/5] max-w-[360px] flex-[1_1_260px] rounded-[14px] border border-linea bg-noche p-3.5">
+        <span className="text-[13px] tracking-[0.06em] text-suave uppercase">{work.piecePlaceholder}</span>
       </Box>
       <dl className="m-0 flex flex-[1_1_320px] flex-col gap-[22px] self-center">
         {rows.map(([term, text]) => (
           <Row key={term} {...(animated ? { variants: rowV } : {})}>
-            <dt className="mb-1.5 text-[13px] tracking-[0.06em] text-accent uppercase">{term}</dt>
-            <dd className="m-0 max-w-[520px] text-muted">{text}</dd>
+            <dt className="mb-1.5 text-[13px] tracking-[0.06em] font-semibold text-rosado uppercase">{term}</dt>
+            <dd className="m-0 max-w-[520px] text-suave">{text}</dd>
           </Row>
         ))}
       </dl>
@@ -91,7 +91,7 @@ function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProp
       layout={anim}
       transition={{ layout: spring }}
       style={{ borderRadius: 16 }}
-      className="overflow-hidden border border-line bg-graphite"
+      className="overflow-hidden border border-linea bg-medio"
       onKeyDown={onKeyDown}
     >
       <m.div
@@ -103,17 +103,17 @@ function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProp
         onPointerLeave={() => onHover(null)}
       >
         <div aria-hidden="true" className="flex gap-1.5">
-          <span className="h-[11px] w-[11px] rounded-full bg-accent" />
-          <span className="h-[11px] w-[11px] rounded-full bg-[#4A4D55]" />
-          <span className="h-[11px] w-[11px] rounded-full bg-[#4A4D55]" />
+          <span className="h-[11px] w-[11px] rounded-full bg-rosado" />
+          <span className="h-[11px] w-[11px] rounded-full bg-linea-fuerte" />
+          <span className="h-[11px] w-[11px] rounded-full bg-linea-fuerte" />
         </div>
-        <h3 id={titleId} className="m-0 font-display text-[22px] font-bold tracking-[-0.01em]">{work.name}</h3>
-        <span className="rounded-full border border-line px-3 py-1 text-sm text-muted">{work.format}</span>
+        <h3 id={titleId} className="m-0 font-display text-[24px] font-normal">{work.name}</h3>
+        <span className="rounded-full border border-linea px-3 py-1 text-sm text-suave">{work.format}</span>
         <button
           ref={btn}
           type="button"
           data-win-toggle
-          className="win-toggle ml-auto h-11 w-11 cursor-pointer rounded-full border-[1.5px] border-line bg-transparent text-2xl leading-none text-paper"
+          className="win-toggle ml-auto h-11 w-11 cursor-pointer rounded-full border-[1.5px] border-linea-fuerte bg-transparent text-2xl leading-none text-rosado"
           aria-expanded={open}
           aria-controls={bodyId}
           aria-labelledby={titleId}
@@ -223,11 +223,11 @@ export function Works() {
 
   return (
     <LazyMotion features={loadFeatures}>
-      <section ref={section} id="trabajos" className="bg-ink text-paper" onPointerDown={requestFeatures} onFocus={requestFeatures}>
+      <section ref={section} id="trabajos" className="bg-ciruela text-rosado" onPointerDown={requestFeatures} onFocus={requestFeatures}>
         <div className="mx-auto box-border flex max-w-[1320px] flex-col gap-10 px-[clamp(16px,4vw,56px)] py-[clamp(56px,8vw,104px)]">
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-            <KTitle className="m-0 font-display text-[clamp(36px,5vw,68px)] leading-none font-extrabold tracking-[-0.03em]">Trabajos</KTitle>
-            <p className="m-0 max-w-[380px] text-muted">Abrí cada ventana para ver cómo se pensó y qué resultó.</p>
+            <KTitle className="m-0 font-display text-[clamp(28px,3.6vw,36px)] leading-[1.1] font-normal">Casos</KTitle>
+            <p className="m-0 max-w-[380px] text-suave">Abrí cada ventana para ver cómo se pensó y qué resultó.</p>
           </div>
           <div ref={list} className="flex flex-col gap-3" onKeyDown={onListKeyDown}>
             {works.map((w) => (
