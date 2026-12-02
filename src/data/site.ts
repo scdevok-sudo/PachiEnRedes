@@ -3,6 +3,9 @@ export const site = {
   /** Nombre completo confirmado por el cliente. Para SEO, alt y metadatos; en pantalla se usa 'Paz'. */
   givenName: 'María Paz',
   familyName: 'Frisenberg',
+  /** Nombre y descriptor de la marca, como en el logo */
+  name: 'Paz Frisenberg',
+  role: 'Comunicadora estratégica',
   descriptor: 'Marketing y Comunicación Digital',
   /** Número de WhatsApp en formato internacional, sin "+" ni espacios. Sale de VITE_WHATSAPP_NUMBER (pendiente del cliente). */
   whatsappNumber: (import.meta.env?.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
