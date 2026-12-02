@@ -1,0 +1,21 @@
+Logos de Paz Frisenberg para src/assets/brand/
+
+Extraidos del Manual de identidad V1.0 (PDF de Canva). Son imagenes PNG con
+transparencia, no vectores. Calidad suficiente para un header de hasta ~240 px
+de ancho a 2x. Cuando Paz mande los archivos originales (SVG), reemplazar.
+
+Oficiales (tal cual el manual):
+- paz-logo-horizontal-color.png (600x138): sobre fondos claros.
+- paz-logo-horizontal-reversa.png (480x111): sobre ciruela u oscuros.
+- paz-logo-horizontal-mono-ciruela.png (480x111): una tinta, sobre claros.
+- paz-simbolo-color.png (231x311): sobre fondos claros.
+
+Derivados para el sitio (no estan en el manual como archivo suelto):
+- paz-simbolo-reversa.png: el simbolo oficial con el cuerpo en blanco rosado
+  #F6F5F5 y el punto lima intacto. Para fondos oscuros y mobile.
+- paz-icono-512.png, apple-touch-icon.png (180), favicon-32.png: simbolo reversa
+  sobre ciruela #3D0031 con esquinas de 20 %.
+
+Reglas del manual: el descriptor "Comunicadora estrategica" no se separa ni se
+reescribe. No deformar, rotar, recolorear, sombrear ni poner sobre fondos
+complejos. Area de seguridad de 2x. Sobre fondos oscuros usar siempre la reversa.

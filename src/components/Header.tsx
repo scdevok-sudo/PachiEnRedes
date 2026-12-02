@@ -23,10 +23,10 @@ export function Header() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-[25] flex justify-center px-3">
-      <div className="pointer-events-auto relative box-border flex w-full items-center justify-between gap-4 rounded-full border border-linea bg-noche py-1.5 pr-1.5 pl-4 md:w-auto md:gap-8 md:pl-6">
+      <div className="pointer-events-auto relative box-border flex w-full items-center justify-between gap-4 rounded-full border border-linea bg-noche py-2 pr-2 pl-4 md:w-auto md:gap-8 md:pl-6">
         <a href="#inicio" aria-label={`${site.name}, inicio`} className="inline-flex min-h-11 min-w-11 items-center" onClick={close}>
-          <Logo variant="simbolo" tone="reversa" className="h-8 w-8 md:hidden" />
-          <Logo variant="horizontal" tone="reversa" className="hidden h-10 w-[168px] md:flex" />
+          <Logo variant="simbolo" tone="reversa" className="h-8 md:hidden" />
+          <Logo variant="horizontal" tone="reversa" className="hidden h-9 md:block" />
         </a>
         <nav aria-label="Principal" className="hidden items-center gap-7 text-[15px] md:flex">
           {LINKS.map((l) => (

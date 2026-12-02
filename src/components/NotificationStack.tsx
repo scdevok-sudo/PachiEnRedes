@@ -11,7 +11,7 @@ function Card({ text, when }: { text: string; when: string }) {
   return (
     <>
       <div aria-hidden="true" className="flex h-12 w-12 flex-none items-center justify-center rounded-[20px] bg-ciruela">
-        <Logo variant="simbolo" tone="reversa" className="h-7 w-7" />
+        <Logo variant="simbolo" tone="reversa" className="h-7" />
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
