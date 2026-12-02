@@ -8,12 +8,11 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 
 | Qué | Detalle | Dónde se carga | Hoy |
 |---|---|---|---|
-| ~~Retrato en blanco y negro~~ | **Recibido.** Llegó un retrato a color, vertical (1792 × 2392 px) y con fondo transparente. El blanco y negro del hero se genera desde ese archivo (`npm run images`), no hace falta que lo mande de nuevo. | Hero (`src/components/Hero.tsx`) | Listo |
+| ~~Retrato del hero~~ | **Recibido.** Retrato vertical (1792 × 2392 px) con fondo transparente. El hero lo usa a color sobre un panel ciruela (`npm run images`). | Hero (`src/components/Hero.tsx`) | Listo |
 | Foto trabajando | Cuadrada, 1:1. Para "Hola, soy Paz.". | Sobre mí (`src/components/About.tsx`) | Recuadro "Foto de Paz · trabajando" |
 | Piezas de cada caso | Capturas de reels, carruseles o publicaciones. Vertical 4:5 sirve mejor. Si son videos, un póster y el archivo. | `pieces` de cada caso en `src/data/works.ts` | Recuadro "Captura del contenido" |
 | Imagen para compartir en redes | 1200 × 630 px. Es la que se ve al pegar el link en WhatsApp o Instagram. | `public/og-image.png` (o `.jpg`/`.webp`) | Falta. `check:placeholders` la pide |
-| Logo | Pendiente de identidad. Mientras tanto se usa "Paz" con punto naranja. | Header y footer | Provisorio, no bloquea |
-| Retrato a color | **Solo si Paz quiere el efecto de revelado de color (P2).** Ya está el original a color recibido (queda guardado fuera de git, en `src/assets/originals/`), así que el efecto se podría hacer con esa misma foto. Si no se hace P2, no hace falta nada más. | Hero | Opcional, sin pendiente |
+| Logo en SVG | Los originales en SVG: color, reversa y símbolo. Hoy se usan PNG de baja resolución extraídos del manual (alcanzan hasta unos 240 px de ancho a 2x). El símbolo reversa es un derivado nuestro: que Paz lo apruebe. | `src/assets/brand/` y `src/components/Logo.tsx` | PNG provisorios, no bloquea |
 
 ## Casos
 
@@ -35,11 +34,21 @@ Se cargan en `src/data/works.ts`. Cada texto pendiente hoy es un placeholder ent
 ## Textos
 
 - **Bio breve** (`[Bio breve: tu recorrido, con qué tipo de marcas trabajás y cómo es tu forma de comunicar.]`): recorrido, con qué tipo de marcas trabaja y cómo es su forma de comunicar. Dos o tres frases. Va en "Hola, soy Paz." (`src/data/site.ts`).
-- ~~Apellido confirmado~~: **recibido, es Frisenberg.** Está en los datos de SEO (JSON-LD), en los metadatos y en el alt del retrato; en pantalla el sitio sigue diciendo "Paz".
+- ~~Apellido confirmado~~: **recibido, es Frisenberg.**
 - **Política de privacidad o texto de uso de datos**: el formulario dice "Uso tus datos solo para responderte." y deja el enlace a la política como pendiente (`[Enlace a la política de privacidad: pendiente]`, en `placeholders.privacy` de `src/data/site.ts`). Hace falta el texto, o confirmar que alcanza con esa línea.
 - **Textos nuevos del formulario**: los pasos, las preguntas y los mensajes (confirmación, errores, mensaje de WhatsApp) los redactó el desarrollo siguiendo el brief; Paz los tiene que aprobar. Están en `src/components/ConsultaForm.tsx` y `src/lib/consulta.ts`.
 - **Testimonios**: solo si tiene. Con nombre y permiso de quien lo dio.
 - **Métricas o cifras de prueba**: solo datos que ella confirme (por ejemplo, años de trabajo o cantidad de marcas). Si no hay, no se muestra ninguna.
+
+## Identidad nueva (manual V1.0)
+
+- **Tipografía de títulos**: archivo y licencia web de Blacker Sans Text, o confirmar que se queda EB Garamond (la alternativa del manual, en uso hoy).
+- **Qué familia va en títulos y cuál en texto**: la página 6 del manual y la tabla de la página 11 se contradicen. Se siguió la página 11 (serif en títulos, Raleway en texto).
+- **Logo**: cuánto es "x" en el área de seguridad de 2x y cuál es el tamaño mínimo. El manual los menciona sin dar valores; se tomó x = diámetro del punto.
+- **Copy a aprobar** (sale de borradores, no está literal en el manual): la etiqueta, el titular, la bajada y los botones del hero; "Casos" como nombre de la sección y del enlace. Los 3 mensajes de las notificaciones son de la página 17.
+- **Copy y formulario de la Fase B**: manifiesto, servicios, método, sobre mí, opciones del formulario.
+- Confirmar si @pachionline sigue siendo el Instagram principal y si ofrece un diagnóstico inicial de 30 minutos (el sitio no lo menciona).
+- Fotos nuevas con la dirección fotográfica del manual, casos reales con resultado, testimonios y bio.
 
 ## Accesos y datos
 
