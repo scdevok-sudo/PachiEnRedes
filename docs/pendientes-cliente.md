@@ -45,7 +45,7 @@ Se cargan en `src/data/works.ts`. Cada texto pendiente hoy es un placeholder ent
 - **Tipografía de títulos**: archivo y licencia web de Blacker Sans Text, o confirmar que se queda EB Garamond (la alternativa del manual, en uso hoy).
 - **Qué familia va en títulos y cuál en texto**: la página 6 del manual y la tabla de la página 11 se contradicen. Se siguió la página 11 (serif en títulos, Raleway en texto).
 - **Logo**: cuánto es "x" en el área de seguridad de 2x y cuál es el tamaño mínimo. El manual los menciona sin dar valores; se tomó x = diámetro del punto.
-- **Copy a aprobar** (sale de borradores, no está literal en el manual): la etiqueta, el titular, la bajada y los botones del hero; "Casos" como nombre de la sección y del enlace. Los 3 mensajes de las notificaciones son de la página 17.
+- **Copy a aprobar** (sale de borradores, no está literal en el manual): la etiqueta, el titular, la bajada y los botones del hero; "Casos" como nombre de la sección y del enlace; la meta description que se ve en Google y al compartir. Los 3 mensajes de las notificaciones son de la página 17.
 - **Copy y formulario de la Fase B**: manifiesto, servicios, método, sobre mí, opciones del formulario.
 - Confirmar si @pachionline sigue siendo el Instagram principal y si ofrece un diagnóstico inicial de 30 minutos (el sitio no lo menciona).
 - Fotos nuevas con la dirección fotográfica del manual, casos reales con resultado, testimonios y bio.

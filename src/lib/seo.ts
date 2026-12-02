@@ -5,18 +5,18 @@ import { fullName, instagramHref, site } from '../data/site'
 export function buildJsonLd(siteUrl?: string): string {
   const person = {
     '@type': 'Person',
-    name: fullName,
+    name: site.name,
+    jobTitle: site.role,
     givenName: site.givenName,
     familyName: site.familyName,
-    alternateName: site.brand,
+    alternateName: fullName,
     sameAs: [instagramHref],
   }
   const data = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    name: `${fullName}, ${site.descriptor}`,
-    alternateName: `${site.brand}, ${site.descriptor}`,
-    description: 'Gestión de redes, contenidos y estrategia de comunicación digital, pensados para conectar con tu audiencia ideal.',
+    name: `${site.name} | ${site.role}`,
+    description: site.description,
     ...(siteUrl ? { url: siteUrl } : {}),
     sameAs: [instagramHref],
     founder: person,

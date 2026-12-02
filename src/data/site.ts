@@ -8,7 +8,8 @@ export const site = {
   role: 'Comunicadora estratégica',
   /** Etiqueta del hero (copy a aprobar) */
   tagline: 'Comunicación estratégica para empresas',
-  descriptor: 'Marketing y Comunicación Digital',
+  /** Meta description y JSON-LD (copy a aprobar). Repetida en index.html: cambiar las dos. */
+  description: 'Comunicación estratégica para empresas: entiendo tu empresa, defino público y objetivo, construyo el mensaje y lo ejecuto con una mirada propia.',
   /** Número de WhatsApp en formato internacional, sin "+" ni espacios. Sale de VITE_WHATSAPP_NUMBER (pendiente del cliente). */
   whatsappNumber: (import.meta.env?.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
   instagramHandle: 'pachionline',

@@ -30,7 +30,7 @@ const tags = [
 ]
 if (siteUrl) {
   tags.push(`<link rel="canonical" href="${attr(siteUrl)}/" />`, `<meta property="og:url" content="${attr(siteUrl)}/" />`)
-  if (ogFile) tags.push(`<meta property="og:image" content="${attr(siteUrl)}/${ogFile}" />`, `<meta property="og:image:alt" content="${attr(fullName + ", " + site.descriptor)}" />`, `<meta name="twitter:card" content="summary_large_image" />`)
+  if (ogFile) tags.push(`<meta property="og:image" content="${attr(siteUrl)}/${ogFile}" />`, `<meta property="og:image:alt" content="${attr(site.name + ", " + site.role)}" />`, `<meta name="twitter:card" content="summary_large_image" />`)
 }
 tags.push(`<script type="application/ld+json">${buildJsonLd(siteUrl || undefined).replace(/</g, '\\u003c')}</script>`)
 html = html.replace('</head>', `    ${tags.join('\n    ')}\n  </head>`)
