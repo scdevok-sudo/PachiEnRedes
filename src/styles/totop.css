@@ -1,17 +1,17 @@
-/* Volver arriba. Graphite con borde line y flecha en paper (no naranja: el naranja es del CTA).
-   Sobre las secciones naranjas el relleno graphite contrasta ~5:1, así que el borde no hace falta ahí. */
+/* Volver arriba. Ciruela medio con borde claro y flecha en blanco rosado; sin lima. El aro de foco lleva
+   doble color porque el botón flota sobre secciones claras y oscuras. */
 .totop-sentinel { position: absolute; top: 100svh; left: 0; width: 1px; height: 1px; pointer-events: none; }
 .totop {
   position: fixed; z-index: 20;
   right: max(16px, calc(clamp(16px, 4vw, 56px))); bottom: max(16px, env(safe-area-inset-bottom));
   display: grid; place-items: center; width: 48px; height: 48px; padding: 0; cursor: pointer;
-  background: var(--ciruela-medio); color: var(--blanco-rosado); border: 1px solid var(--linea); border-radius: 999px;
+  background: var(--ciruela-medio); color: var(--blanco-rosado); border: 1px solid var(--linea-fuerte); border-radius: 999px;
   opacity: 0; transform: translateY(12px); visibility: hidden;
   transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s, border-color .2s ease;
 }
 .totop[data-shown] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
 .totop:active { transform: scale(.96); }
-.totop:focus-visible { outline: 2px solid var(--blanco-rosado); outline-offset: 3px; }
+.totop:focus-visible { outline: 2px solid var(--blanco-rosado); outline-offset: 2px; box-shadow: 0 0 0 6px var(--ciruela-noche); }
 @media (hover: hover) and (pointer: fine) {
   .totop[data-shown]:hover { transform: translateY(-2px); border-color: var(--blanco-rosado); }
   .totop[data-shown]:active { transform: scale(.96); }
