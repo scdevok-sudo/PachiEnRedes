@@ -1,28 +1,26 @@
 import { useRef, type CSSProperties } from 'react'
 import { site } from '../data/site'
 import { GAP, useLiveNotifications } from '../lib/useLiveNotifications'
-import { ChatIcon } from './Icons'
+import { Logo } from './Logo'
 
 const vars = (v: Record<string, number | string>) => v as unknown as CSSProperties
 
-const CARD =
-  'flex gap-3 rounded-[18px] border border-white/[.14] bg-[rgba(40,43,49,.82)] px-4 py-3.5 backdrop-blur-[14px]'
-
+/* Contenido de una tira. La piel de vidrio (.tira) va en el elemento que se anima: si fuera en un hijo,
+   la opacidad y el will-change del padre anularían el desenfoque. */
 function Card({ text, when }: { text: string; when: string }) {
   return (
-    <div className={CARD}>
-      <div aria-hidden="true" className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-[10px] bg-lima text-ciruela">
-        <ChatIcon />
+    <>
+      <div aria-hidden="true" className="flex h-12 w-12 flex-none items-center justify-center rounded-[20px] bg-ciruela">
+        <Logo variant="simbolo" tone="reversa" className="h-7 w-7" />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="flex justify-between gap-2 text-xs tracking-[0.05em] text-suave uppercase">
-          <span>Mensajes</span>
-          <span>{when}</span>
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-[15px] font-semibold">{site.name}</span>
+          <span className="tira-hora flex-none text-xs">{when}</span>
         </div>
-        <div className="text-[15px] font-bold">{site.brand}</div>
         <div className="text-[15px] leading-[1.4]">{text}</div>
       </div>
-    </div>
+    </>
   )
 }
 
@@ -55,7 +53,7 @@ export function NotificationStack() {
     <div ref={root} className="notif-stack" aria-hidden="true" data-live={live}>
       <ul ref={list} className="notif-static">
         {messages.map((text) => (
-          <li key={text}>
+          <li key={text} className="tira">
             <Card text={text} when="ahora" />
           </li>
         ))}
@@ -63,7 +61,7 @@ export function NotificationStack() {
       {live && layout && (
         <div className="notif-live">
           {cards.map((c, i) => (
-            <div key={c.id} className="live-card" data-phase={c.phase} style={vars({ '--y': `${positions[i]}px` })}>
+            <div key={c.id} className="live-card tira" data-phase={c.phase} style={vars({ '--y': `${positions[i]}px` })}>
               <Card text={messages[c.idx]} when={i === newest && !typingActive ? 'ahora' : 'hace 1 min'} />
             </div>
           ))}

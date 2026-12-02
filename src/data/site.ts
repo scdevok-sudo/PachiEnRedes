@@ -13,9 +13,9 @@ export const site = {
   whatsappNumber: (import.meta.env?.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
   instagramHandle: 'pachionline',
   heroNotifications: [
-    'Tu marca y tu audiencia todavía no hablan el mismo idioma.',
-    'Si todavía no empezaste, estás a tiempo.',
-    'Armemos la estrategia. ¿Hablamos?',
+    'Te escribo porque vi que están por lanzar su nueva línea.',
+    'Te dejo tres preguntas para ordenar la reunión del jueves.',
+    'Propuesta enviada: diagnóstico, definición y ejecución.',
   ],
 } as const
 
