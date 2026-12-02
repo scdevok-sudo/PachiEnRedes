@@ -47,8 +47,7 @@ export function Hero() {
         </div>
 
         <div className="flex max-w-[520px] min-w-0 flex-[1_1_380px] flex-col">
-          <div className="hero-photo-wrap">
-            <div className="hero-photo">
+          <div className="hero-photo">
               {/* Imagen principal (LCP): sin lazy, fetchpriority alto y preload en el <head> */}
               <picture>
                 <source type="image/avif" srcSet={avifSet} sizes={heroImage.sizes} />
@@ -64,7 +63,6 @@ export function Hero() {
                 />
               </picture>
             </div>
-          </div>
           <NotificationStack />
         </div>
       </div>
