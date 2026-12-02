@@ -1,9 +1,9 @@
 // npm run images
 // Genera las variantes del retrato del hero desde src/assets/originals/paz-retrato-color.png:
-//  - blanco y negro REAL en el archivo (grayscale de sharp, no filter de CSS), con el canal alfa intacto
+//  - a color, con el canal alfa intacto (el fondo lo pone el panel ciruela del sitio)
 //  - AVIF y WebP en 640, 960 y 1280 px de ancho
 //  - sin metadatos (sharp los descarta por defecto: EXIF, ubicación, ICC)
-// El original a color queda en src/assets/originals/ (ignorado por git) para el reveal de P2.
+// El original queda en src/assets/originals/ (ignorado por git).
 import { mkdirSync, existsSync, statSync } from 'node:fs'
 import sharp from 'sharp'
 
@@ -22,10 +22,10 @@ const meta = await sharp(SRC).metadata()
 console.log(`original: ${meta.width}x${meta.height}, alfa: ${meta.hasAlpha}`)
 
 for (const w of WIDTHS) {
-  const base = sharp(SRC).grayscale().resize({ width: w, withoutEnlargement: true })
+  const base = sharp(SRC).resize({ width: w, withoutEnlargement: true })
   const avif = `${OUT}/paz-hero-${w}.avif`
   const webp = `${OUT}/paz-hero-${w}.webp`
-  const info = await base.clone().avif({ quality: 62, effort: 7 }).toFile(avif)
-  await base.clone().webp({ quality: 84, alphaQuality: 92, effort: 6 }).toFile(webp)
+  const info = await base.clone().avif({ quality: 54, effort: 8 }).toFile(avif)
+  await base.clone().webp({ quality: 80, alphaQuality: 90, effort: 6 }).toFile(webp)
   console.log(`${w}w  ${info.width}x${info.height}  avif ${kb(avif)}  webp ${kb(webp)}`)
 }

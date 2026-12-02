@@ -1,43 +1,39 @@
-/* P1 · A. Entrada orquestada del hero (título, subrayado y foto).
+/* Entrada orquestada del hero (título y foto).
    Todo vive bajo html[data-intro], que pone un script inline solo en la primera carga de la
    sesión y sin prefers-reduced-motion. Sin ese atributo (sin JS, recarga, reduced motion) no hay
    estados iniciales ocultos: el hero se ve completo. Las animaciones son finitas y terminan
    siempre en el estado visible.
-   Las notificaciones "Mensajes" tienen su propio bloque: ver notifications.css. */
+   Las notificaciones tienen su propio bloque: ver notifications.css. */
 :root { --ease-out: cubic-bezier(.2, .8, .2, 1); }
 
 /* Título: máscara por línea */
 .line { display: block; overflow: clip; padding-block: .14em; margin-block: -.14em; }
 .line-in { display: block; }
-.underline-draw { position: absolute; left: 0; bottom: -.04em; width: 100%; height: .16em; overflow: visible; pointer-events: none; }
-.underline-draw path { fill: none; stroke: var(--blanco-rosado); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 
 @keyframes lineIn { from { transform: translateY(110%); } to { transform: translateY(0); } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes settle { from { transform: scale(1.05); } to { transform: scale(1); } }
 
-.hero-photo-wrap { overflow: hidden; border-radius: 22px; }
-
 html[data-intro] .line-in { animation: lineIn .9s var(--ease-out) both; animation-delay: calc(80ms + var(--i) * 70ms); }
-html[data-intro] .underline-draw path { stroke-dashoffset: 1; animation: draw .7s var(--ease-out) both; animation-delay: 900ms; }
 
 /* La foto se ve desde el primer paint (LCP): solo se asienta, no aparece. */
 html[data-intro] .hero-photo { animation: settle 1.8s var(--ease-out) both; }
 
 @media (prefers-reduced-motion: reduce) {
   html[data-intro] .line-in,
-  html[data-intro] .underline-draw path,
   html[data-intro] .hero-photo { animation: none; }
-  html[data-intro] .underline-draw path { stroke-dashoffset: 0; }
 }
 
-/* Retrato del hero: la imagen llena el marco 4:5 y el degradé de tinta en la base ayuda a leer las
-   notificaciones que se superponen en el tercio inferior. Una sola imagen, sin parallax ni tilt. */
-.hero-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+/* Retrato a color sobre panel ciruela medio con un degradé suave. Forma orgánica del manual: tres
+   esquinas curvas y una recta. La base vuelve a ciruela para recibir las notificaciones. */
+.hero-photo-wrap { overflow: hidden; border-radius: 120px 32px 32px 0; }
+.hero-photo {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+  background: radial-gradient(120% 90% at 70% 15%, #6A2A4C 0%, var(--ciruela-medio) 62%);
+}
 .hero-photo picture { display: contents; }
 .hero-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .hero-photo::after {
-  content: ''; position: absolute; inset: auto 0 0 0; height: 46%; pointer-events: none;
-  /* 85 % de tinta en la franja que cubren las cards (los 72 px de la base) y recién ahí se desvanece */
-  background: linear-gradient(to top, rgba(17, 18, 20, .85) 0, rgba(17, 18, 20, .85) 15%, rgba(17, 18, 20, 0) 100%);
+  content: ''; position: absolute; inset: auto 0 0 0; height: 30%; pointer-events: none;
+  background: linear-gradient(to top, rgb(61 0 49 / .7), rgb(61 0 49 / 0));
 }
