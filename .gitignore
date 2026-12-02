@@ -13,3 +13,6 @@ docs/checkpoint-*/
 
 # Originales pesados (> 1 MB): no se commitean. Quedan en el disco de Santi para P2 (reveal a color).
 src/assets/originals/
+
+# Manual de identidad (PDF de 41 MB)
+docs/identidad/
