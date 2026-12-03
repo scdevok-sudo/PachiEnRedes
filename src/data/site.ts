@@ -6,13 +6,12 @@ export const site = {
   /** Nombre y descriptor de la marca, como en el logo */
   name: 'Paz Frisenberg',
   role: 'Comunicadora estratégica',
-  /** Etiqueta del hero (copy a aprobar) */
-  tagline: 'Comunicación estratégica para empresas',
+  /** Etiqueta del hero y del cierre: es la que usa Paz en su documento. El logo dice 'Comunicadora estratégica' (ver pendientes-cliente.md). */
+  tagline: 'Estratega de comunicación',
   /** Meta description y JSON-LD (copy a aprobar). Repetida en index.html: cambiar las dos. */
   description: 'Comunicación estratégica para empresas: entiendo tu empresa, defino público y objetivo, construyo el mensaje y lo ejecuto con una mirada propia.',
   /** Número de WhatsApp en formato internacional, sin "+" ni espacios. Sale de VITE_WHATSAPP_NUMBER (pendiente del cliente). */
   whatsappNumber: (import.meta.env?.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
-  instagramHandle: 'pachionline',
   heroNotifications: [
     'Te escribo porque vi que están por lanzar su nueva línea.',
     'Te dejo tres preguntas para ordenar la reunión del jueves.',
@@ -21,8 +20,6 @@ export const site = {
 } as const
 
 export const fullName = `${site.givenName} ${site.familyName}`
-
-export const instagramHref = `https://instagram.com/${site.instagramHandle}`
 
 // Placeholders del cliente: se muestran tal cual, entre corchetes.
 export const placeholders = {

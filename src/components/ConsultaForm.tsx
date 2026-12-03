@@ -145,7 +145,7 @@ export function ConsultaForm() {
       <noscript>
         <style>{'.consulta-form{display:none}'}</style>
         <p className="consulta-nojs">
-          El formulario necesita JavaScript. Escribime por WhatsApp o por Instagram con los botones de al lado.
+          El formulario necesita JavaScript. Escribime por WhatsApp con el botón de al lado.
         </p>
       </noscript>
 

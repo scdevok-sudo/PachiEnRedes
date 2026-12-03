@@ -7,6 +7,7 @@ import avif1280 from '../assets/hero/paz-hero-1280.avif'
 import webp640 from '../assets/hero/paz-hero-640.webp'
 import webp960 from '../assets/hero/paz-hero-960.webp'
 import webp1280 from '../assets/hero/paz-hero-1280.webp'
+import { Eyebrow } from './Eyebrow'
 import { NotificationStack } from './NotificationStack'
 
 const avifSet = `${avif640} 640w, ${avif960} 960w, ${avif1280} 1280w`
@@ -24,24 +25,29 @@ export function Hero() {
     <section className="mx-auto box-border max-w-[1320px] px-[clamp(16px,4vw,56px)] pt-[clamp(96px,10vw,128px)] pb-[clamp(56px,7vw,96px)]">
       <div className="flex flex-wrap items-center gap-x-16 gap-y-12">
         <div className="flex min-w-0 flex-[1_1_440px] flex-col items-start gap-7">
-          <p className="m-0 text-[12px] font-semibold tracking-[0.18em] text-suave uppercase">{site.tagline}</p>
-          <h1 className="m-0 flex flex-col font-display text-[clamp(44px,5.6vw,72px)] leading-[1.04] font-normal tracking-[-0.01em]">
+          <Eyebrow className="text-suave">{site.tagline}</Eyebrow>
+          <h1 className="m-0 font-display text-[clamp(44px,5.6vw,72px)] leading-[1.04] font-normal tracking-[-0.01em]">
             <span className="line">
-              <span className="line-in" style={vars({ '--i': 0 })}>Antes de comunicar, </span>
-            </span>
-            <span className="line">
-              <span className="line-in" style={vars({ '--i': 1 })}>hay que <em>entender</em>.</span>
+              <span className="line-in" style={vars({ '--i': 0 })}>No todo está <em>dicho</em>.</span>
             </span>
           </h1>
-          <p className="m-0 max-w-[520px] text-[clamp(16px,1.6vw,20px)] font-light text-suave">
-            Entiendo tu empresa antes de tocar una publicación: analizo, defino público y objetivo, construyo el mensaje y lo ejecuto con una mirada propia.
+          <p className="m-0 max-w-[520px] font-display text-[clamp(22px,2.4vw,30px)] leading-[1.2] text-rosado">
+            Tu marca tiene algo propio. Hagamos que se sepa.
           </p>
+          <div className="flex max-w-[520px] flex-col gap-4 text-[clamp(16px,1.5vw,18px)] font-light text-suave">
+            <p className="m-0">
+              Cada marca y organización tiene algo que la hace diferente. Mi trabajo es descubrirlo, darle dirección y convertirlo en una comunicación con identidad, estrategia y creatividad.
+            </p>
+            <p className="m-0">
+              Analizo, planifico y desarrollo estrategias de comunicación que conectan lo que una organización es con lo que necesita transmitir.
+            </p>
+          </div>
           <div className="flex flex-wrap gap-3">
             <a className="btn btn-lima inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold bg-lima text-ciruela" href="#contacto">
-              Conversemos
+              Contactar
             </a>
-            <a className="btn btn-ghost inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold border-[1.5px] border-linea-fuerte text-rosado" href="#trabajos">
-              Ver casos
+            <a className="btn btn-ghost inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold border-[1.5px] border-linea-fuerte text-rosado" href="#metodo">
+              Ver cómo trabajo
             </a>
           </div>
         </div>

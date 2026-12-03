@@ -2,7 +2,6 @@ import { track } from '../lib/analytics'
 import { whatsappLink } from '../lib/consulta'
 import { ConsultaIsland } from './ConsultaIsland'
 import { KTitle } from './KTitle'
-import { instagramHref, site } from '../data/site'
 
 export function Contact() {
   return (
@@ -23,12 +22,6 @@ export function Contact() {
                 onClick={() => track('whatsapp_click', { location: 'contacto' })}
               >
                 Escribir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
-              </a>
-              <a
-                className="btn btn-ghost inline-flex min-h-14 items-center rounded-full border-[1.5px] border-linea-fuerte px-8 text-[17px] font-semibold"
-                href={instagramHref}
-              >
-                @{site.instagramHandle}
               </a>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import { services } from '../data/services'
-import { fullName, instagramHref, site } from '../data/site'
+import { fullName, site } from '../data/site'
 
 /** Schema.org ProfessionalService con Person, con el nombre completo confirmado. */
 export function buildJsonLd(siteUrl?: string): string {
@@ -10,7 +10,6 @@ export function buildJsonLd(siteUrl?: string): string {
     givenName: site.givenName,
     familyName: site.familyName,
     alternateName: fullName,
-    sameAs: [instagramHref],
   }
   const data = {
     '@context': 'https://schema.org',
@@ -18,7 +17,6 @@ export function buildJsonLd(siteUrl?: string): string {
     name: `${site.name} | ${site.role}`,
     description: site.description,
     ...(siteUrl ? { url: siteUrl } : {}),
-    sameAs: [instagramHref],
     founder: person,
     makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.description } })),
   }

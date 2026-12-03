@@ -79,6 +79,8 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
 const upper = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const list = (a: string[]) => (a.length <= 1 ? a.join('') : `${a.slice(0, -1).join(', ')} y ${a[a.length - 1]}`)
 
+const SALUDO = `Hola ${site.brand}, te escribo desde tu web.`
+
 /** Texto del mensaje: primera persona, sin emojis, omite lo que está vacío. */
 export function consultaText(d: Partial<ConsultaData> = {}): string {
   const nombre = one(d.nombre ?? '')
@@ -90,7 +92,7 @@ export function consultaText(d: Partial<ConsultaData> = {}): string {
   const etapa = ETAPAS.find((x) => x.value === d.etapa)?.msg
   const plazo = PLAZOS.find((x) => x.value === d.plazo)?.msg
 
-  const parts: string[] = [nombre ? `Hola ${site.brand}, soy ${nombre}.` : `Hola ${site.brand}.`]
+  const parts: string[] = [nombre ? `${SALUDO} Soy ${nombre}.` : SALUDO]
   if (servicios.length) {
     parts.push(
       servicios.length === 1 && servicios[0] === NO_SE

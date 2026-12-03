@@ -223,7 +223,7 @@ export function Works() {
 
   return (
     <LazyMotion features={loadFeatures}>
-      <section ref={section} id="trabajos" className="bg-ciruela text-rosado" onPointerDown={requestFeatures} onFocus={requestFeatures}>
+      <section ref={section} id="proyectos" className="bg-ciruela text-rosado" onPointerDown={requestFeatures} onFocus={requestFeatures}>
         <div className="mx-auto box-border flex max-w-[1320px] flex-col gap-10 px-[clamp(16px,4vw,56px)] py-[clamp(56px,8vw,104px)]">
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
             <KTitle className="m-0 font-display text-[clamp(28px,3.6vw,36px)] leading-[1.1] font-normal">Casos</KTitle>
