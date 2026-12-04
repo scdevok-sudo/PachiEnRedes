@@ -1,7 +1,7 @@
 // Revisa lo que el cliente todavía no entregó.
 //  - textos entre corchetes, por ejemplo "[Cliente 1]" o "[Bio breve: ...]"
 //  - el número de WhatsApp (VITE_WHATSAPP_NUMBER) y el endpoint del formulario (VITE_FORM_ENDPOINT)
-//  - recuadros de foto o captura que todavía no tienen imagen
+//  - recuadros de foto que todavía no tienen imagen y el PDF del currículum
 //  - SEO que depende del deploy o del cliente: VITE_SITE_URL y og-image
 // Uso:
 //   node scripts/check-placeholders.mjs            -> revisa dist/ (producción). Sale con 1 si hay pendientes
@@ -24,7 +24,7 @@ const bracketRe = /\[(?=[^\[\]]* )[A-ZÁÉÍÓÚÑ][^\[\]\n"'`<>{}]{3,}\]/g
 // wa.me sin número: termina en la barra o va seguido de ?text=
 const waRe = /https:\/\/wa\.me\/(?=["'`)\s?]|$)/g
 // Recuadros de imagen que esperan material del cliente (no llevan corchetes).
-const imageRe = /Foto de Paz ·[^<"'`]*|Captura del contenido/g
+const imageRe = /Foto de Paz ·[^<"'`]*/g
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -53,6 +53,9 @@ for (const file of walk(root)) {
   if (!env.VITE_WHATSAPP_NUMBER?.replace(/D/g, '')) found.push({ file: '.env', kind: 'wa.me sin número', value: 'falta VITE_WHATSAPP_NUMBER (botones y mensaje de WhatsApp)' })
   if (!env.VITE_FORM_ENDPOINT?.trim()) found.push({ file: '.env', kind: 'formulario', value: 'falta VITE_FORM_ENDPOINT (URL de la Web App de Apps Script; sin ella el formulario no guarda)' })
 }
+
+// Currículum: el botón "Descargar mi currículum" se oculta hasta que exista el PDF.
+if (!existsSync('public/cv-paz-frisenberg.pdf')) found.push({ file: 'public/', kind: 'currículum', value: 'falta public/cv-paz-frisenberg.pdf (el botón "Descargar mi currículum" no se muestra)' })
 
 // SEO que depende de datos del cliente o del deploy.
 {

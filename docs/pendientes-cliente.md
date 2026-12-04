@@ -4,36 +4,34 @@ Qué tiene que entregar Paz para que el sitio salga con contenido real. Es lo qu
 
 Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece en el sitio lo confirma Paz.
 
+## Pendientes de la Fase B (contenido real de Paz)
+
+- **Descriptor**: el documento de Paz dice "Estratega de comunicación" (etiqueta del hero y cierre) y el logo y el manual dicen "Comunicadora estratégica". El sitio usa su texto en la etiqueta y deja el logo como está. Paz tiene que elegir uno para todo.
+- **Número de WhatsApp**: es el WhatsApp Business compartido con Balance. Se carga en `VITE_WHATSAPP_NUMBER`. Los mensajes arrancan con "Hola Paz, te escribo desde tu web." para distinguir estas consultas.
+- **Instagram @pachionline**: no figura en su documento y se sacó del sitio. Confirmar si va o no.
+- **Rangos de inversión del formulario**: ¿son por mes o por proyecto?, y si los quiere visibles así. Hasta que lo confirme el sitio solo dice "inversión aproximada".
+- **Correo de aviso de las consultas**: propuesto Frisenbergpaz@gmail.com, a confirmar.
+- **PDF del currículum** (`public/cv-paz-frisenberg.pdf`): el botón "Descargar mi currículum" se muestra solo cuando el archivo existe. Formación complementaria, herramientas, habilidades e idiomas van en el CV, no en la página.
+- **Foto para Sobre mí**: un retrato distinto del hero, según la dirección fotográfica del manual.
+- **Capturas de los proyectos**: opcionales y con permiso de cada cliente. Hoy las ventanas no llevan imágenes.
+- **Logos en SVG, licencia de Blacker Sans Text (o OK a EB Garamond) y política de privacidad.**
+
 ## Fotos e imágenes
 
 | Qué | Detalle | Dónde se carga | Hoy |
 |---|---|---|---|
 | ~~Retrato del hero~~ | **Recibido.** Retrato vertical (1792 × 2392 px) con fondo transparente. El hero lo usa a color sobre un panel ciruela (`npm run images`). | Hero (`src/components/Hero.tsx`) | Listo |
-| Foto trabajando | Cuadrada, 1:1. Para "Hola, soy Paz.". | Sobre mí (`src/components/About.tsx`) | Recuadro "Foto de Paz · trabajando" |
-| Piezas de cada caso | Capturas de reels, carruseles o publicaciones. Vertical 4:5 sirve mejor. Si son videos, un póster y el archivo. | `pieces` de cada caso en `src/data/works.ts` | Recuadro "Captura del contenido" |
+| Foto para Sobre mí | Vertical 4:5. Para "Soy Paz. Me interesa lo que pasa antes de comunicar.". | Sobre mí (`src/components/About.tsx`) | Recuadro "Foto de Paz · trabajando" |
+| Capturas de los proyectos (opcional) | Con permiso de cada cliente. Vertical 4:5 sirve mejor. | `src/data/works.ts` (hoy sin campo de imagen) | No hay recuadros: las ventanas van sin imágenes |
 | Imagen para compartir en redes | 1200 × 630 px. Es la que se ve al pegar el link en WhatsApp o Instagram. | `public/og-image.png` (o `.jpg`/`.webp`) | Falta. `check:placeholders` la pide |
 | Logo en SVG | Los originales en SVG: color, reversa y símbolo. Hoy se usan PNG de baja resolución extraídos del manual (alcanzan hasta unos 240 px de ancho a 2x). El símbolo reversa es un derivado nuestro: que Paz lo apruebe. | `src/assets/brand/` y `src/components/Logo.tsx` | PNG provisorios, no bloquea |
 
-## Casos
+## Proyectos
 
-Entre 3 y 4 trabajos. Hoy hay 4 ventanas con "[Cliente 1]" a "[Cliente 4]". Por cada caso hace falta:
-
-- **Cliente**: nombre de la marca, con su permiso para mostrarla.
-- **Formato**: qué se trabajó (reels y contenido, carruseles, estrategia, gestión de redes u otro).
-- **El desafío**: qué necesitaba la marca antes de trabajar juntas.
-- **Lo que hice**: estrategia, formatos y cadencia que se armaron.
-- **El resultado**: **un dato real** (alcance, crecimiento o un comentario del cliente). Sin dato confirmado, no se publica número.
-- **Las piezas**: ver la tabla de fotos.
-
-Se cargan en `src/data/works.ts`. Cada texto pendiente hoy es un placeholder entre corchetes:
-
-- `[Contar qué necesitaba la marca antes de trabajar juntas.]`
-- `[Estrategia, formatos y cadencia que se armaron.]`
-- `[Un dato real: alcance, crecimiento o un comentario del cliente.]`
+Los cuatro proyectos (Cruz del Sur Consultorios, Grow Prevención, Bye Henry 44 y Dermoestética City Bell) ya tienen el texto de Paz en `src/data/works.ts`. No se publican resultados numéricos: solo datos que ella confirme.
 
 ## Textos
 
-- **Bio breve** (`[Bio breve: tu recorrido, con qué tipo de marcas trabajás y cómo es tu forma de comunicar.]`): recorrido, con qué tipo de marcas trabaja y cómo es su forma de comunicar. Dos o tres frases. Va en "Hola, soy Paz." (`src/data/site.ts`).
 - ~~Apellido confirmado~~: **recibido, es Frisenberg.**
 - **Política de privacidad o texto de uso de datos**: el formulario dice "Uso tus datos solo para responderte." y deja el enlace a la política como pendiente (`[Enlace a la política de privacidad: pendiente]`, en `placeholders.privacy` de `src/data/site.ts`). Hace falta el texto, o confirmar que alcanza con esa línea.
 - **Textos nuevos del formulario**: los pasos, las preguntas y los mensajes (confirmación, errores, mensaje de WhatsApp) los redactó el desarrollo siguiendo el brief; Paz los tiene que aprobar. Están en `src/components/ConsultaForm.tsx` y `src/lib/consulta.ts`.
@@ -47,7 +45,7 @@ Se cargan en `src/data/works.ts`. Cada texto pendiente hoy es un placeholder ent
 - **Logo**: cuánto es "x" en el área de seguridad de 2x y cuál es el tamaño mínimo. El manual los menciona sin dar valores; se tomó x = diámetro del punto.
 - **Copy a aprobar** (sale de borradores, no está literal en el manual): la etiqueta, el titular, la bajada y los botones del hero; "Casos" como nombre de la sección y del enlace; la meta description que se ve en Google y al compartir. Los 3 mensajes de las notificaciones son de la página 17.
 - **Copy y formulario de la Fase B**: manifiesto, servicios, método, sobre mí, opciones del formulario.
-- Confirmar si @pachionline sigue siendo el Instagram principal y si ofrece un diagnóstico inicial de 30 minutos (el sitio no lo menciona).
+- Si ofrece un diagnóstico inicial de 30 minutos (el sitio no lo menciona).
 - Fotos nuevas con la dirección fotográfica del manual, casos reales con resultado, testimonios y bio.
 
 ## Accesos y datos
@@ -57,7 +55,6 @@ Se cargan en `src/data/works.ts`. Cada texto pendiente hoy es un placeholder ent
 | Confirmar el número de WhatsApp, con código de país y sin signos ni espacios (para Argentina móvil: 549 + área + número) | Paz | Botones de WhatsApp y mensaje armado del formulario. Hoy el enlace va a `https://wa.me/` sin número | Variable `VITE_WHATSAPP_NUMBER` (ver `.env.example`) |
 | Correo donde Paz quiere recibir las consultas | Paz | Aviso por correo de cada consulta nueva del formulario | Propiedad `NOTIFY_EMAIL` del Apps Script (ver `docs/formulario-setup.md`) |
 | Planilla de Google y Apps Script desplegado | Santi | Guardar las consultas del formulario | Variable `VITE_FORM_ENDPOINT`, con la URL `/exec` (ver `docs/formulario-setup.md`) |
-| Confirmar que el Instagram es `@pachionline` | Paz | Botón y datos del sitio | `src/data/site.ts` |
 | Dominio definitivo | Paz y Santi | Canonical, sitemap, imagen para redes y publicación | Variable `VITE_SITE_URL` (ver `.env.example`) |
 | Dominio dado de alta en Plausible | Santi | Medición de visitas, clics en WhatsApp y aperturas de trabajos | Variable `VITE_PLAUSIBLE_DOMAIN`, o se toma del host de `VITE_SITE_URL` |
 | Acceso a DNS (Cloudflare) y al VPS | Santi | Publicar el staging y después producción | Ver `docs/deploy-staging.md` |
