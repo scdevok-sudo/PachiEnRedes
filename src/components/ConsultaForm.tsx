@@ -1,20 +1,13 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { track } from '../lib/analytics'
-import {
-  ETAPAS, LIMITS, NO_SE, PLAZOS, SERVICIOS, emptyConsulta, sendConsulta, validate, whatsappLink,
-  type ConsultaData, type Errors,
-} from '../lib/consulta'
+import { emptyConsulta, sendConsulta, validate, whatsappLink, type ConsultaData, type Errors } from '../lib/consulta'
+import { ETAPAS, FIELD_LABELS, INVERSIONES, LIMITS, NECESIDADES, STEP_TITLES } from '../data/form'
 import { placeholders } from '../data/site'
 
 type Step = 1 | 2 | 3
 type Status = 'idle' | 'sending' | 'ok' | 'error'
 type Mode = 'save' | 'save-wa'
 
-const TITLES: Record<Step, string> = {
-  1: '¿Qué necesitás?',
-  2: 'Sobre tu marca',
-  3: 'Cómo te contacto',
-}
 const MIN_FILL_MS = 3000 // antispam: menos que esto desde que se abrió el formulario = bot
 const ORDER: Step[] = [1, 2, 3]
 
@@ -57,12 +50,9 @@ export function ConsultaForm() {
     setData((d) => ({ ...d, [k]: v }))
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }))
   }
-  const toggleServicio = (v: string) => {
-    const has = data.servicios.includes(v)
-    let next: string[]
-    if (v === NO_SE) next = has ? [] : [NO_SE]
-    else next = has ? data.servicios.filter((x) => x !== v) : [...data.servicios.filter((x) => x !== NO_SE), v]
-    set('servicios', next)
+  const toggleNecesidad = (v: string) => {
+    const has = data.necesidades.includes(v)
+    set('necesidades', has ? data.necesidades.filter((x) => x !== v) : [...data.necesidades, v])
   }
 
   const onStart = () => {
@@ -73,11 +63,11 @@ export function ConsultaForm() {
 
   // Foco al primer campo con error
   const focusError = (errs: Errors) => {
-    const order: (keyof ConsultaData)[] = ['servicios', 'marca', 'nombre', 'whatsapp', 'correo']
+    const order: (keyof ConsultaData)[] = ['necesidades', 'nombre', 'whatsapp', 'correo']
     const first = order.find((k) => errs[k])
     if (!first) return
     requestAnimationFrame(() => {
-      const el = document.getElementById(first === 'servicios' ? id('serv-0') : id(first))
+      const el = document.getElementById(first === 'necesidades' ? id('nec-0') : id(first))
       el?.focus({ preventScroll: false })
     })
   }
@@ -145,7 +135,7 @@ export function ConsultaForm() {
       <noscript>
         <style>{'.consulta-form{display:none}'}</style>
         <p className="consulta-nojs">
-          El formulario necesita JavaScript. Escribime por WhatsApp con el botón de al lado.
+          El formulario necesita JavaScript. Podés escribirme por WhatsApp o por correo con los datos de al lado.
         </p>
       </noscript>
 
@@ -153,25 +143,25 @@ export function ConsultaForm() {
         <div className="consulta-stage">
           {/* Paso 1 */}
           <div className="consulta-step" data-pos={pos(1)} inert={pos(1) !== 'active'}>
-          <fieldset className="consulta-fs" aria-describedby={errors.servicios ? id('serv-err') : undefined}>
+          <fieldset className="consulta-fs" aria-describedby={errors.necesidades ? id('nec-err') : undefined}>
             <Legend n={1} refCb={(el) => (legends.current[1] = el)} />
             <div className="chips">
-              {SERVICIOS.map((s, i) => (
-                <label key={s} className="chip">
+              {NECESIDADES.map((o, i) => (
+                <label key={o.value} className="chip">
                   <input
-                    id={id(`serv-${i}`)}
+                    id={id(`nec-${i}`)}
                     type="checkbox"
-                    name="servicios"
-                    value={s}
-                    checked={data.servicios.includes(s)}
-                    onChange={() => toggleServicio(s)}
-                    aria-invalid={errors.servicios ? true : undefined}
+                    name="necesidades"
+                    value={o.value}
+                    checked={data.necesidades.includes(o.value)}
+                    onChange={() => toggleNecesidad(o.value)}
+                    aria-invalid={errors.necesidades ? true : undefined}
                   />
-                  <span>{s}</span>
+                  <span>{o.value}</span>
                 </label>
               ))}
             </div>
-            <ErrorText id={id('serv-err')}>{errors.servicios}</ErrorText>
+            <ErrorText id={id('nec-err')}>{errors.necesidades}</ErrorText>
             <div className="consulta-actions">
               <button type="button" className="btn btn-lima cbtn cbtn-primary" onClick={next}>Siguiente</button>
             </div>
@@ -189,21 +179,14 @@ export function ConsultaForm() {
           <div className="consulta-step" data-pos={pos(2)} inert={pos(2) !== 'active'}>
           <fieldset className="consulta-fs">
             <Legend n={2} refCb={(el) => (legends.current[2] = el)} />
-            <Field label="Nombre de tu marca o emprendimiento" id={id('marca')} error={errors.marca}>
-              <input
-                id={id('marca')} className="input" type="text" name="marca" autoComplete="organization" maxLength={LIMITS.marca}
-                value={data.marca} onChange={(e) => set('marca', e.target.value)}
-                aria-invalid={errors.marca ? true : undefined} aria-describedby={errors.marca ? `${id('marca')}-err` : undefined} aria-required="true"
-              />
-            </Field>
-            <Field label="Instagram o web (opcional)" id={id('web')}>
+            <Radios legend={FIELD_LABELS.etapa} name="etapa" options={ETAPAS} value={data.etapa} onChange={(v) => set('etapa', v)} />
+            <Field label={`${FIELD_LABELS.web} (opcional)`} id={id('web')}>
               <input
                 id={id('web')} className="input" type="text" name="web" inputMode="url" autoComplete="off" maxLength={LIMITS.web}
                 placeholder="@usuario o www.tumarca.com" value={data.web} onChange={(e) => set('web', e.target.value)}
               />
             </Field>
-            <Radios legend="¿En qué etapa estás?" name="etapa" options={ETAPAS.map((o) => o.value)} value={data.etapa} onChange={(v) => set('etapa', v)} />
-            <Radios legend="¿Para cuándo?" name="plazo" options={PLAZOS.map((o) => o.value)} value={data.plazo} onChange={(v) => set('plazo', v)} />
+            <Radios legend={FIELD_LABELS.inversion} name="inversion" options={INVERSIONES} value={data.inversion} onChange={(v) => set('inversion', v)} />
             <div className="consulta-actions">
               <button type="button" className="btn btn-ghost cbtn cbtn-secondary" onClick={() => goTo(1)}>Atrás</button>
               <button type="button" className="btn btn-lima cbtn cbtn-primary" onClick={next}>Siguiente</button>
@@ -218,7 +201,7 @@ export function ConsultaForm() {
           <div className="consulta-step" data-pos={pos(3)} inert={pos(3) !== 'active'}>
           <fieldset className="consulta-fs">
             <Legend n={3} refCb={(el) => (legends.current[3] = el)} />
-            <Field label="Tu nombre" id={id('nombre')} error={errors.nombre}>
+            <Field label={FIELD_LABELS.nombre} id={id('nombre')} error={errors.nombre}>
               <input
                 id={id('nombre')} className="input" type="text" name="nombre" autoComplete="name" maxLength={LIMITS.nombre}
                 value={data.nombre} onChange={(e) => set('nombre', e.target.value)}
@@ -226,7 +209,7 @@ export function ConsultaForm() {
               />
             </Field>
             <div className="consulta-pair">
-              <Field label="WhatsApp" id={id('whatsapp')} error={errors.whatsapp} hint="Con o sin código de área">
+              <Field label={FIELD_LABELS.whatsapp} id={id('whatsapp')} error={errors.whatsapp} hint="Con o sin código de área">
                 <input
                   id={id('whatsapp')} className="input" type="tel" name="whatsapp" autoComplete="tel" inputMode="tel" maxLength={LIMITS.whatsapp}
                   value={data.whatsapp} onChange={(e) => set('whatsapp', e.target.value)}
@@ -234,7 +217,7 @@ export function ConsultaForm() {
                   aria-describedby={[`${id('whatsapp')}-hint`, errors.whatsapp && `${id('whatsapp')}-err`].filter(Boolean).join(' ')}
                 />
               </Field>
-              <Field label="Correo (opcional)" id={id('correo')} error={errors.correo}>
+              <Field label={FIELD_LABELS.correo} id={id('correo')} error={errors.correo}>
                 <input
                   id={id('correo')} className="input" type="email" name="correo" autoComplete="email" maxLength={LIMITS.correo}
                   value={data.correo} onChange={(e) => set('correo', e.target.value)}
@@ -242,7 +225,7 @@ export function ConsultaForm() {
                 />
               </Field>
             </div>
-            <Field label="Mensaje (opcional)" id={id('mensaje')}>
+            <Field label={`${FIELD_LABELS.mensaje} (opcional)`} id={id('mensaje')}>
               <textarea
                 id={id('mensaje')} className="input input-area" name="mensaje" rows={3} maxLength={LIMITS.mensaje}
                 value={data.mensaje} onChange={(e) => set('mensaje', e.target.value)}
@@ -307,7 +290,7 @@ function Legend({ n, refCb }: { n: Step; refCb: (el: HTMLLegendElement | null) =
   return (
     <legend ref={refCb} tabIndex={-1} className="consulta-title">
       <span className="consulta-step-count">Paso {n} de 3</span>
-      {TITLES[n]}
+      {STEP_TITLES[n]}
     </legend>
   )
 }

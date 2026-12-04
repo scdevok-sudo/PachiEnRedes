@@ -1,35 +1,13 @@
 import { site } from '../data/site'
+import { NECESIDADES, OTRO, PREFIERO_CONVERSARLO } from '../data/form'
 
 /* Modelo, validación, mensaje de WhatsApp y envío del formulario "armá tu consulta". */
 
-export const SERVICIOS = [
-  'Gestión de redes',
-  'Creación de contenidos',
-  'Consultoría',
-  'Estrategia de comunicación digital',
-  'Todavía no sé',
-] as const
-export const NO_SE = 'Todavía no sé'
-
-// `msg` es el fragmento que va en el mensaje de WhatsApp, en primera persona.
-export const ETAPAS = [
-  { value: 'Recién empiezo', msg: 'estoy recién empezando' },
-  { value: 'Tengo redes pero sin estrategia', msg: 'tengo redes pero todavía sin estrategia' },
-  { value: 'Quiero crecer lo que ya tengo', msg: 'quiero hacer crecer lo que ya tengo' },
-] as const
-export const PLAZOS = [
-  { value: 'Lo antes posible', msg: 'busco arrancar lo antes posible' },
-  { value: 'En el mes', msg: 'busco arrancar en el mes' },
-  { value: 'En 1 a 3 meses', msg: 'busco arrancar en 1 a 3 meses' },
-  { value: 'Estoy explorando', msg: 'por ahora estoy explorando' },
-] as const
-
 export interface ConsultaData {
-  servicios: string[]
-  marca: string
-  web: string
+  necesidades: string[]
   etapa: string
-  plazo: string
+  web: string
+  inversion: string
   nombre: string
   whatsapp: string
   correo: string
@@ -37,11 +15,8 @@ export interface ConsultaData {
 }
 
 export const emptyConsulta: ConsultaData = {
-  servicios: [], marca: '', web: '', etapa: '', plazo: '', nombre: '', whatsapp: '', correo: '', mensaje: '',
+  necesidades: [], etapa: '', web: '', inversion: '', nombre: '', whatsapp: '', correo: '', mensaje: '',
 }
-
-// Límites compartidos con apps-script/Code.gs
-export const LIMITS = { marca: 80, web: 120, nombre: 80, whatsapp: 30, correo: 120, mensaje: 600 } as const
 
 // ---- Validación ---------------------------------------------------------------------------
 
@@ -59,15 +34,15 @@ export const validCorreo = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v
 
 export function validate(step: 1 | 2 | 3, d: ConsultaData): Errors {
   const e: Errors = {}
-  if (step === 1 && d.servicios.length === 0) e.servicios = 'Elegí al menos una opción.'
-  if (step === 2 && !d.marca.trim()) e.marca = 'Contame el nombre de tu marca o emprendimiento.'
+  if (step === 1 && d.necesidades.length === 0) e.necesidades = 'Elegí al menos una opción.'
+  // El paso 2 es todo opcional: la inversión nunca bloquea el envío.
   if (step === 3) {
-    if (!d.nombre.trim()) e.nombre = 'Decime tu nombre.'
+    if (!d.nombre.trim()) e.nombre = 'Decime tu nombre y apellido.'
     const wa = d.whatsapp.trim()
     const mail = d.correo.trim()
     if (wa && !validWhatsapp(wa)) e.whatsapp = 'Revisá el número: usá solo dígitos, con o sin código de área (por ejemplo 11 2345 6789).'
     if (mail && !validCorreo(mail)) e.correo = 'Revisá el correo: falta algo (por ejemplo nombre@dominio.com).'
-    if (!wa && !mail) e.whatsapp = 'Dejame un WhatsApp o un correo para poder responderte.'
+    if (!wa && !mail) e.whatsapp = 'Dejame un correo o un WhatsApp para poder responderte.'
   }
   return e
 }
@@ -76,35 +51,25 @@ export function validate(step: 1 | 2 | 3, d: ConsultaData): Errors {
 
 const one = (s: string) => s.replace(/\s+/g, ' ').trim()
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
-const upper = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const list = (a: string[]) => (a.length <= 1 ? a.join('') : `${a.slice(0, -1).join(', ')} y ${a[a.length - 1]}`)
-
 const SALUDO = `Hola ${site.brand}, te escribo desde tu web.`
 
-/** Texto del mensaje: primera persona, sin emojis, omite lo que está vacío. */
+/** Texto del mensaje: primera persona, voseo, sin emojis, omite lo que está vacío. */
 export function consultaText(d: Partial<ConsultaData> = {}): string {
   const nombre = one(d.nombre ?? '')
-  const servicios = d.servicios ?? []
-  const marca = one(d.marca ?? '')
   const web = one(d.web ?? '')
-  const correo = one(d.correo ?? '')
+  const etapa = one(d.etapa ?? '')
+  const inversion = one(d.inversion ?? '')
   const mensaje = (d.mensaje ?? '').trim()
-  const etapa = ETAPAS.find((x) => x.value === d.etapa)?.msg
-  const plazo = PLAZOS.find((x) => x.value === d.plazo)?.msg
+  const elegidas = d.necesidades ?? []
+  const concretas = NECESIDADES.filter((n) => n.msg && elegidas.includes(n.value)).map((n) => n.msg)
 
   const parts: string[] = [nombre ? `${SALUDO} Soy ${nombre}.` : SALUDO]
-  if (servicios.length) {
-    parts.push(
-      servicios.length === 1 && servicios[0] === NO_SE
-        ? 'Todavía no sé bien qué necesito.'
-        : `Me interesa ${list(servicios.map(lower))}.`,
-    )
-  }
-  if (marca) parts.push(`Mi marca es ${marca}${web ? ` (${web})` : ''}.`)
-  else if (web) parts.push(`Mi Instagram o web es ${web}.`)
-  const situacion = [etapa, plazo].filter(Boolean) as string[]
-  if (situacion.length) parts.push(`${upper(situacion.join(' y '))}.`)
-  if (correo) parts.push(`Mi correo es ${correo}.`)
+  if (concretas.length) parts.push(`Necesito ${list(concretas)}.`)
+  else if (elegidas.includes(OTRO)) parts.push('Tengo otra consulta para hacerte.')
+  if (etapa) parts.push(`Mi proyecto está en etapa: ${lower(etapa)}.`)
+  if (web) parts.push(`Mi sitio o redes: ${web}.`)
+  if (inversion) parts.push(inversion === PREFIERO_CONVERSARLO ? 'Sobre la inversión, prefiero conversarlo.' : `Mi inversión aproximada: ${inversion}.`)
   if (mensaje) parts.push(mensaje)
   if (parts.length === 1) parts.push('Quería hacerte una consulta.')
   return parts.join(' ')
@@ -124,14 +89,13 @@ export interface SendResult { ok: boolean; error?: string }
 /** POST al Apps Script con text/plain (request simple: sin preflight CORS). */
 export async function sendConsulta(d: ConsultaData, opts: { keepalive?: boolean } = {}): Promise<SendResult> {
   const payload = {
-    servicios: d.servicios,
-    marca: d.marca.trim(),
-    web: d.web.trim(),
+    necesidades: d.necesidades,
     etapa: d.etapa,
-    plazo: d.plazo,
+    web: d.web.trim(),
+    inversion: d.inversion,
     nombre: d.nombre.trim(),
-    whatsapp: d.whatsapp.trim(),
     correo: d.correo.trim(),
+    whatsapp: d.whatsapp.trim(),
     mensaje: d.mensaje.trim(),
     origen: typeof location !== 'undefined' ? location.origin + location.pathname : '',
   }
