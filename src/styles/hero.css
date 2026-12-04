@@ -11,7 +11,17 @@
 .line-in { display: block; }
 
 @keyframes lineIn { from { transform: translateY(110%); } to { transform: translateY(0); } }
-@keyframes settle { from { transform: scale(.97); } to { transform: scale(1); } }
+@keyframes settle { from { transform: scale(1.05); } to { transform: scale(1); } }
+@keyframes drawLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Subrayado de la palabra en cursiva: es parte del diseño, así que queda dibujado en el estado final.
+   Solo con la entrada (html[data-intro]) se dibuja de izquierda a derecha, después del titular. */
+.draw { position: relative; display: inline-block; }
+.draw::after {
+  content: ''; position: absolute; left: .02em; right: .04em; bottom: .06em; height: 2px; border-radius: 2px;
+  background: var(--musgo); transform-origin: 0 50%;
+}
+html[data-intro] .draw::after { animation: drawLine .8s .75s var(--ease-out) both; }
 
 html[data-intro] .line-in { animation: lineIn .9s var(--ease-out) both; animation-delay: calc(80ms + var(--i) * 70ms); }
 
@@ -20,7 +30,17 @@ html[data-intro] .hero-photo img { transform-origin: 50% 100%; animation: settle
 
 @media (prefers-reduced-motion: reduce) {
   html[data-intro] .line-in,
+  html[data-intro] .draw::after,
   html[data-intro] .hero-photo img { animation: none; }
+}
+
+/* Parallax leve de la columna del retrato (foto y mensajes juntos, así no se tapan entre sí): baja un poco
+   más lento que el scroll mientras el hero sale. Solo desktop, solo `translate`, solo con soporte. */
+@keyframes heroDrift { from { translate: 0 0; } to { translate: 0 44px; } }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-col { animation: heroDrift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  }
 }
 
 /* Retrato a color sobre panel ciruela medio con un degradé suave. Forma orgánica del manual: tres

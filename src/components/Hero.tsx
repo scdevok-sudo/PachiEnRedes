@@ -29,7 +29,10 @@ export function Hero() {
           <Eyebrow className="text-suave">{site.tagline}</Eyebrow>
           <h1 className="m-0 font-display text-[clamp(44px,5.6vw,72px)] leading-[1.04] font-normal tracking-[-0.01em]">
             <span className="line">
-              <span className="line-in" style={vars({ '--i': 0 })}>No todo está <em>dicho</em>.</span>
+              <span className="line-in" style={vars({ '--i': 0 })}>No todo está</span>
+            </span>
+            <span className="line">
+              <span className="line-in" style={vars({ '--i': 1 })}><em className="draw">dicho</em>.</span>
             </span>
           </h1>
           <p className="m-0 max-w-[560px] font-display text-[clamp(22px,2.4vw,30px)] leading-[1.2] text-balance text-rosado">
@@ -44,7 +47,7 @@ export function Hero() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a className="btn btn-lima inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold bg-lima text-ciruela" href={whatsappLink()} target="_blank" rel="noopener" data-contact="hero">
+            <a className="btn btn-lima inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold bg-lima text-ciruela" href={whatsappLink()} target="_blank" rel="noopener" data-contact="hero" data-magnet>
               Contactar
             </a>
             <a className="btn btn-ghost inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold border-[1.5px] border-linea-fuerte text-rosado" href="#metodo">
@@ -53,7 +56,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="flex max-w-[520px] min-w-0 flex-[1_1_380px] flex-col">
+        <div className="hero-col flex max-w-[520px] min-w-0 flex-[1_1_380px] flex-col">
           <div className="hero-photo">
               {/* Imagen principal (LCP): sin lazy, fetchpriority alto y preload en el <head> */}
               <picture>
