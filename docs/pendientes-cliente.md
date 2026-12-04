@@ -10,7 +10,7 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 - **Número de WhatsApp**: es el WhatsApp Business compartido con Balance. Se carga en `VITE_WHATSAPP_NUMBER`. Los mensajes arrancan con "Hola Paz, te escribo desde tu web." para distinguir estas consultas.
 - **Instagram @pachionline**: no figura en su documento y se sacó del sitio. Confirmar si va o no.
 - **Rangos de inversión del formulario**: ¿son por mes o por proyecto?, y si los quiere visibles así. Hasta que lo confirme el sitio solo dice "inversión aproximada".
-- **Correo de aviso de las consultas**: propuesto Frisenbergpaz@gmail.com, a confirmar.
+- **Correo de aviso de las consultas**: propuesto Frisenbergpaz@gmail.com, a confirmar. Ese mismo correo figura hoy en los datos estructurados (JSON-LD) del sitio: si Paz prefiere otro o no quiere publicarlo, se cambia en `src/data/site.ts`.
 - **PDF del currículum** (`public/cv-paz-frisenberg.pdf`): el botón "Descargar mi currículum" se muestra solo cuando el archivo existe. Formación complementaria, herramientas, habilidades e idiomas van en el CV, no en la página.
 - **Foto para Sobre mí**: un retrato distinto del hero, según la dirección fotográfica del manual.
 - **Capturas de los proyectos**: opcionales y con permiso de cada cliente. Hoy las ventanas no llevan imágenes.
@@ -23,7 +23,7 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 | ~~Retrato del hero~~ | **Recibido.** Retrato vertical (1792 × 2392 px) con fondo transparente. El hero lo usa a color sobre un panel ciruela (`npm run images`). | Hero (`src/components/Hero.tsx`) | Listo |
 | Foto para Sobre mí | Vertical 4:5. Para "Soy Paz. Me interesa lo que pasa antes de comunicar.". | Sobre mí (`src/components/About.tsx`) | Recuadro "Foto de Paz · trabajando" |
 | Capturas de los proyectos (opcional) | Con permiso de cada cliente. Vertical 4:5 sirve mejor. | `src/data/works.ts` (hoy sin campo de imagen) | No hay recuadros: las ventanas van sin imágenes |
-| Imagen para compartir en redes | 1200 × 630 px. Es la que se ve al pegar el link en WhatsApp o Instagram. | `public/og-image.png` (o `.jpg`/`.webp`) | Falta. `check:placeholders` la pide |
+| Imagen para compartir en redes | 1200 × 630 px. Es la que se ve al pegar el link en WhatsApp o Instagram. | `public/og-image.png` (se genera con `npm run brand`) | Generada con la identidad; Paz puede reemplazarla por una con foto |
 | Logo en SVG | Los originales en SVG: color, reversa y símbolo. Hoy se usan PNG de baja resolución extraídos del manual (alcanzan hasta unos 240 px de ancho a 2x). El símbolo reversa es un derivado nuestro: que Paz lo apruebe. | `src/assets/brand/` y `src/components/Logo.tsx` | PNG provisorios, no bloquea |
 
 ## Proyectos
@@ -62,5 +62,6 @@ Los cuatro proyectos (Cruz del Sur Consultorios, Grow Prevención, Bye Henry 44 
 ## Cómo se revisa que esté todo
 
 1. Se carga lo entregado en los archivos de la columna "Dónde se carga".
-2. `npm run build` con las variables reales de producción.
-3. `npm run check:placeholders`: tiene que decir **"sin pendientes"**. Si lista algo, es que falta.
+2. Cuando Paz confirme el descriptor y el correo de recepción, pasar a `true` lo que corresponda en `scripts/confirmaciones-paz.json`.
+3. `npm run build:prod` con las variables reales de producción (`VITE_SITE_URL`, `VITE_WHATSAPP_NUMBER`, `VITE_FORM_ENDPOINT`). Corre el build y `check:placeholders`; tiene que terminar en **"sin pendientes"**. Si lista algo, es que falta, y el comando sale con error.
+4. Si cambia el logo o el ícono: `npm run brand` regenera favicon, apple-touch-icon e `og-image.png` desde `src/assets/brand/`.
