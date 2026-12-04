@@ -19,37 +19,29 @@
 .rw-wrap { --rw-from: #7A4A70; --rw-to: var(--ciruela); view-timeline-name: --rw; }
 @keyframes wordIn { from { color: var(--rw-from); } to { color: var(--rw-to); } }
 
-/* Hilo del método: cada paso dibuja su tramo hasta el nodo siguiente; el último nodo se enciende en lima. */
-.thread { --gap: clamp(40px, 5vw, 64px); }
-.step { position: relative; view-timeline-name: --step; }
-.step:not(:last-child)::before, .step:not(:last-child)::after {
-  content: ''; position: absolute; left: 19px; top: 48px; width: 2px; height: calc(100% + var(--gap) - 52px); border-radius: 2px;
-  background: var(--linea-fuerte);
+/* Método: las 4 etapas son tarjetas apiladas. En desktop cada una queda fija (sticky) a una altura levemente
+   mayor que la anterior y la siguiente sube y la cubre. Si la tarjeta tiene "Leer más" abierto vuelve a flujo
+   normal (una tarjeta más alta que la pantalla taparía su propio final). Sin sticky en mobile ni en pantallas bajas. */
+.steps { --gap: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: var(--gap); }
+.step-card {
+  box-sizing: border-box; display: grid; gap: 18px 40px; padding: clamp(22px, 3vw, 44px); border-radius: 26px;
+  background: var(--ciruela-medio); box-shadow: inset 0 0 0 1px var(--linea), 0 -14px 40px -18px rgb(33 2 9 / .6);
 }
-.step:not(:last-child)::after { background: var(--blanco-rosado); transform-origin: 50% 0; }
-.node {
-  position: absolute; left: 0; top: 4px; box-sizing: border-box; display: grid; place-items: center;
-  width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--blanco-rosado);
-  background: var(--ciruela); color: var(--blanco-rosado); font-size: 13px; font-weight: 700; letter-spacing: .04em;
+.step-n { font: italic 400 clamp(44px, 6vw, 80px)/1 var(--display); color: var(--suave); }
+@media (min-width: 768px) { .step-card { grid-template-columns: clamp(96px, 12vw, 160px) minmax(0, 1fr); } }
+@media (min-width: 768px) and (min-height: 700px) {
+  .step { position: sticky; top: calc(96px + var(--i) * 16px); }
+  .step:has(details[open]) { position: static; }
 }
-.node-last { background: var(--lima); border-color: var(--lima); color: var(--ciruela); }
 
-@keyframes threadGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes nodeOn { from { background: var(--ciruela); border-color: var(--blanco-rosado); color: var(--blanco-rosado); } to { background: var(--lima); border-color: var(--lima); color: var(--ciruela); } }
-
+/* Revelado por palabras: con scroll-driven animations; sin soporte, useScrollFallback marca data-in. Sin
+   reduced-motion queda en su color final. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .rw { animation: wordIn linear both; animation-timeline: --rw; animation-range: cover calc(2% + var(--w) * var(--s) * 1%) cover calc(14% + var(--w) * var(--s) * 1%); }
-    .step:not(:last-child)::after { animation: threadGrow linear both; animation-timeline: --step; animation-range: cover 20% cover 80%; }
-    .step .node-last { animation: nodeOn linear both; animation-timeline: --step; animation-range: cover 30% cover 50%; }
   }
-  /* Sin animation-timeline: IntersectionObserver marca data-in (useScrollFallback) */
   html[data-io] .rw { color: var(--rw-from); }
   html[data-io] [data-in] .rw { color: var(--rw-to); transition: color .5s var(--ease-out) calc(var(--w) * 40ms); }
-  html[data-io] .step:not(:last-child)::after { transform: scaleY(0); }
-  html[data-io] .step[data-in]:not(:last-child)::after { transform: scaleY(1); transition: transform 1.2s var(--ease-out) .2s; }
-  html[data-io] .step .node-last { background: var(--ciruela); border-color: var(--blanco-rosado); color: var(--blanco-rosado); }
-  html[data-io] .step[data-in] .node-last { background: var(--lima); border-color: var(--lima); color: var(--ciruela); transition: background-color .4s ease .3s, color .4s ease .3s, border-color .4s ease .3s; }
 }
 
 /* Preguntas frecuentes: <details> nativo, el resumen ocupa todo el renglón (objetivo táctil amplio) */
