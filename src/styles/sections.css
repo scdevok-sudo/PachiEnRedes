@@ -1,0 +1,53 @@
+/* Estructura compartida de las secciones de la Fase B. */
+.wrap {
+  box-sizing: border-box; margin-inline: auto; max-width: 1320px;
+  padding: clamp(56px, 8vw, 104px) clamp(16px, 4vw, 56px);
+}
+
+/* Secciones bajo el pliegue: no se pintan hasta acercarse (cuida el TBT). `auto` recuerda el alto real
+   una vez renderizadas, así que no hay salto al volver. */
+.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* "Leer más" y desplegables: marcador propio */
+.more summary, .fold summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.more summary::-webkit-details-marker, .fold summary::-webkit-details-marker { display: none; }
+.more summary::after, .fold summary::after { content: '+'; font-size: 20px; line-height: 1; transition: transform .2s ease; }
+.more[open] > summary::after, .fold[open] > summary::after { content: '−'; }
+.more summary:focus-visible, .fold summary:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+
+/* Revelado por palabras: de un tono medio (AA sobre claro) a ciruela. */
+.rw-wrap { --rw-from: #7A4A70; --rw-to: var(--ciruela); view-timeline-name: --rw; }
+@keyframes wordIn { from { color: var(--rw-from); } to { color: var(--rw-to); } }
+
+/* Hilo del método: cada paso dibuja su tramo hasta el nodo siguiente; el último nodo se enciende en lima. */
+.thread { --gap: clamp(40px, 5vw, 64px); }
+.step { position: relative; view-timeline-name: --step; }
+.step:not(:last-child)::before, .step:not(:last-child)::after {
+  content: ''; position: absolute; left: 19px; top: 48px; width: 2px; height: calc(100% + var(--gap) - 52px); border-radius: 2px;
+  background: var(--linea-fuerte);
+}
+.step:not(:last-child)::after { background: var(--blanco-rosado); transform-origin: 50% 0; }
+.node {
+  position: absolute; left: 0; top: 4px; box-sizing: border-box; display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--blanco-rosado);
+  background: var(--ciruela); color: var(--blanco-rosado); font-size: 13px; font-weight: 700; letter-spacing: .04em;
+}
+.node-last { background: var(--lima); border-color: var(--lima); color: var(--ciruela); }
+
+@keyframes threadGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes nodeOn { from { background: var(--ciruela); border-color: var(--blanco-rosado); color: var(--blanco-rosado); } to { background: var(--lima); border-color: var(--lima); color: var(--ciruela); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rw { animation: wordIn linear both; animation-timeline: --rw; animation-range: cover calc(2% + var(--w) * var(--s) * 1%) cover calc(14% + var(--w) * var(--s) * 1%); }
+    .step:not(:last-child)::after { animation: threadGrow linear both; animation-timeline: --step; animation-range: cover 20% cover 80%; }
+    .step .node-last { animation: nodeOn linear both; animation-timeline: --step; animation-range: cover 30% cover 50%; }
+  }
+  /* Sin animation-timeline: IntersectionObserver marca data-in (useScrollFallback) */
+  html[data-io] .rw { color: var(--rw-from); }
+  html[data-io] [data-in] .rw { color: var(--rw-to); transition: color .5s var(--ease-out) calc(var(--w) * 40ms); }
+  html[data-io] .step:not(:last-child)::after { transform: scaleY(0); }
+  html[data-io] .step[data-in]:not(:last-child)::after { transform: scaleY(1); transition: transform 1.2s var(--ease-out) .2s; }
+  html[data-io] .step .node-last { background: var(--ciruela); border-color: var(--blanco-rosado); color: var(--blanco-rosado); }
+  html[data-io] .step[data-in] .node-last { background: var(--lima); border-color: var(--lima); color: var(--ciruela); transition: background-color .4s ease .3s, color .4s ease .3s, border-color .4s ease .3s; }
+}

@@ -7,6 +7,8 @@ import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
+import { Method } from './components/Method'
+import { Situations } from './components/Situations'
 import { ScrollProgress } from './components/ScrollProgress'
 import { Services } from './components/Services'
 import { Works } from './components/Works'
@@ -19,11 +21,13 @@ export default function App() {
 
   return (
     <div id="inicio" className="page">
-      <a className="skip" href="#servicios">Saltar al contenido</a>
+      <a className="skip" href="#situaciones">Saltar al contenido</a>
       <ScrollProgress />
       <Header />
       <main>
         <Hero />
+        <Situations />
+        <Method />
         <Services />
         <Works />
         <About />

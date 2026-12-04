@@ -6,6 +6,7 @@
 @import './scroll.css';
 @import './totop.css';
 @import './consulta.css';
+@import './sections.css';
 
 /* Paleta del manual de identidad. Este bloque es el único punto de cambio de color y tipografía. */
 :root {
