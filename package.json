@@ -11,6 +11,7 @@
     "check:placeholders": "node scripts/check-placeholders.mjs",
     "check:placeholders:dev": "node scripts/check-placeholders.mjs --warn",
     "build:staging": "node scripts/build-staging.mjs",
+    "build:prod": "npm run build && npm run check:placeholders",
     "check:placeholders:staging": "node scripts/check-placeholders.mjs --staging",
     "images": "node scripts/build-images.mjs",
     "brand": "node scripts/build-brand.mjs"

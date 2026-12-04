@@ -1,7 +1,9 @@
 // Revisa lo que el cliente todavía no entregó.
 //  - textos entre corchetes, por ejemplo "[Cliente 1]" o "[Bio breve: ...]"
 //  - el número de WhatsApp (VITE_WHATSAPP_NUMBER) y el endpoint del formulario (VITE_FORM_ENDPOINT)
-//  - recuadros de foto que todavía no tienen imagen y el PDF del currículum
+//  - recuadros de foto que todavía no tienen imagen, el PDF del currículum y los logos en SVG
+//  - decisiones de Paz sin confirmar (scripts/confirmaciones-paz.json): descriptor final y correo de recepción
+//  - política de privacidad: el enlace pendiente es un texto entre corchetes
 //  - SEO que depende del deploy o del cliente: VITE_SITE_URL y og-image
 // Uso:
 //   node scripts/check-placeholders.mjs            -> revisa dist/ (producción). Sale con 1 si hay pendientes
@@ -52,6 +54,21 @@ for (const file of walk(root)) {
   const env = loadEnv('production', process.cwd(), 'VITE_')
   if (!env.VITE_WHATSAPP_NUMBER?.replace(/D/g, '')) found.push({ file: '.env', kind: 'wa.me sin número', value: 'falta VITE_WHATSAPP_NUMBER (botones y mensaje de WhatsApp)' })
   if (!env.VITE_FORM_ENDPOINT?.trim()) found.push({ file: '.env', kind: 'formulario', value: 'falta VITE_FORM_ENDPOINT (URL de la Web App de Apps Script; sin ella el formulario no guarda)' })
+}
+
+// Logos en SVG: hoy son PNG extraídos del manual (baja resolución). Se piden los tres originales de Paz.
+{
+  const brand = existsSync('src/assets/brand') ? readdirSync('src/assets/brand') : []
+  if (!brand.some((f) => /^paz-.*\.svg$/i.test(f))) found.push({ file: 'src/assets/brand/', kind: 'logos', value: 'faltan los logos en SVG de Paz (color, reversa y símbolo); hoy se usan PNG de baja resolución' })
+}
+
+// Decisiones de Paz que no se ven en el build (scripts/confirmaciones-paz.json)
+if (existsSync('scripts/confirmaciones-paz.json')) {
+  const conf = JSON.parse(readFileSync('scripts/confirmaciones-paz.json', 'utf8'))
+  for (const [k, v] of Object.entries(conf)) {
+    if (k.startsWith('_') || v.confirmado === true) continue
+    found.push({ file: 'scripts/confirmaciones-paz.json', kind: 'confirmación de Paz', value: v.pendiente ?? k })
+  }
 }
 
 // Currículum: el botón "Descargar mi currículum" se oculta hasta que exista el PDF.

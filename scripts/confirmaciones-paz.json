@@ -1,0 +1,11 @@
+{
+  "_leeme": "Decisiones de Paz que no se pueden detectar mirando el build. Cuando las confirme, cambiar \"confirmado\" a true. Mientras haya alguna en false, check:placeholders falla en producción y avisa en staging.",
+  "correoRecepcion": {
+    "confirmado": false,
+    "pendiente": "Correo donde Paz recibe las consultas (propiedad NOTIFY_EMAIL del Apps Script; propuesto: Frisenbergpaz@gmail.com)"
+  },
+  "descriptor": {
+    "confirmado": false,
+    "pendiente": "Descriptor final: \"Estratega de comunicación\" (su documento) o \"Comunicadora estratégica\" (logo y manual). Se usa en site.tagline, site.role y el logo"
+  }
+}
