@@ -59,7 +59,7 @@ export function WorksCursor({ work, active }: { work: Work | null; active: boole
       </div>
       <div ref={preview} aria-hidden="true" className="works-preview-pos">
         <div className="works-preview" data-on={active}>
-          <span>{work?.piecePlaceholder}</span>
+          <span>Proyecto {work?.n}</span>
           <strong>{work?.name}</strong>
         </div>
       </div>
