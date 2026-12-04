@@ -101,14 +101,16 @@ export function ConsultaForm({ onDone }: { onDone?: () => void }) {
       }
     }
     track('form_submit', { modo: 'guardar_y_whatsapp' })
-    // Enviar guarda la consulta y abre WhatsApp con el mensaje armado. window.open va en el mismo tick del
-    // evento del usuario (antes de cualquier await): los navegadores móviles no lo bloquean.
+    // Antispam: honeypot lleno o formulario completado en menos de 3 s. Parece un éxito, pero no se envía.
+    const bot = Boolean(hp.current?.value) || Date.now() - openedAt.current < MIN_FILL_MS
+    // 1) El POST sale primero (fetch con keepalive: el navegador lo completa aunque la pestaña se cierre o se
+    //    cambie de inmediato). sendConsulta llama a fetch de forma síncrona, antes de su primer await.
+    const saving = bot ? Promise.resolve({ ok: true }) : sendConsulta(data, { keepalive: true })
+    // 2) Después window.open, en el mismo tick del click del usuario: los navegadores móviles no lo bloquean.
     track('whatsapp_click', { location: 'formulario' })
     window.open(whatsappLink(data), '_blank', 'noopener')
     setStatus('sending')
-    // Antispam: honeypot lleno o formulario completado en menos de 3 s. Parece un éxito, pero no se envía.
-    const bot = Boolean(hp.current?.value) || Date.now() - openedAt.current < MIN_FILL_MS
-    const res = bot ? { ok: true } : await sendConsulta(data, { keepalive: true })
+    const res = await saving
     setStatus(res.ok ? 'ok' : 'error')
   }
 
