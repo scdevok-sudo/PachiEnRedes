@@ -8,8 +8,11 @@ export const site = {
   role: 'Comunicadora estratégica',
   /** Etiqueta del hero y del cierre: es la que usa Paz en su documento. El logo dice 'Comunicadora estratégica' (ver pendientes-cliente.md). */
   tagline: 'Estratega de comunicación',
-  /** Meta description y JSON-LD (copy a aprobar). Repetida en index.html: cambiar las dos. */
-  description: 'Comunicación estratégica para empresas: entiendo tu empresa, defino público y objetivo, construyo el mensaje y lo ejecuto con una mirada propia.',
+  /** Título de la pestaña, Open Graph y Twitter. Única fuente: index.html y el prerender la toman de acá. */
+  title: 'Paz Frisenberg | Comunicadora estratégica',
+  /** Meta description, Open Graph, Twitter y JSON-LD. Única fuente (basada en el hero de Paz). Tope razonable: 160 caracteres. */
+  description: 'Descubro lo que hace diferente a tu marca u organización, le doy dirección y lo convierto en una comunicación con identidad, estrategia y creatividad.',
+  locale: 'es_AR',
   /** Número de WhatsApp en formato internacional, sin "+" ni espacios. Sale de VITE_WHATSAPP_NUMBER (pendiente del cliente). */
   whatsappNumber: (import.meta.env?.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
   heroNotifications: [

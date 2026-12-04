@@ -9,29 +9,14 @@ const env = loadEnv('production', process.cwd(), 'VITE_')
 // En staging no hay canonical, og:url ni sitemap: el sitio no debe indexarse.
 const staging = !!env.VITE_STAGING
 const siteUrl = staging ? '' : (env.VITE_SITE_URL || '').replace(/\/+$/, '')
-const { render, buildJsonLd, fullName, site } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
+const { render, buildHeadTags, buildJsonLd } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
 
 let html = readFileSync('dist/index.html', 'utf8')
 if (!html.includes('<div id="root"></div>')) throw new Error('prerender: no encontré <div id="root"></div> en dist/index.html')
 html = html.replace('<div id="root"></div>', `<div id="root">${render()}</div>`)
 
-const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
-const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? ''
-const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ''
 const ogFile = existsSync('public') ? readdirSync('public').find((f) => /^og-image\.(png|jpe?g|webp)$/i.test(f)) : undefined
-
-const tags = [
-  ...(staging ? ['<meta name="robots" content="noindex, nofollow" />'] : []),
-  `<meta property="og:type" content="website" />`,
-  `<meta name="author" content="${attr(fullName)}" />`,
-  `<meta property="og:locale" content="es" />`,
-  `<meta property="og:title" content="${attr(title)}" />`,
-  `<meta property="og:description" content="${attr(description)}" />`,
-]
-if (siteUrl) {
-  tags.push(`<link rel="canonical" href="${attr(siteUrl)}/" />`, `<meta property="og:url" content="${attr(siteUrl)}/" />`)
-  if (ogFile) tags.push(`<meta property="og:image" content="${attr(siteUrl)}/${ogFile}" />`, `<meta property="og:image:alt" content="${attr(site.name + ", " + site.role)}" />`, `<meta name="twitter:card" content="summary_large_image" />`)
-}
+const tags = buildHeadTags({ siteUrl: siteUrl || undefined, ogFile, staging })
 tags.push(`<script type="application/ld+json">${buildJsonLd(siteUrl || undefined).replace(/</g, '\\u003c')}</script>`)
 html = html.replace('</head>', `    ${tags.join('\n    ')}\n  </head>`)
 writeFileSync('dist/index.html', html)

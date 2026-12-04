@@ -3,6 +3,16 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { existsSync } from 'node:fs'
 import { heroImage } from './src/data/hero-image'
+import { site } from './src/data/site'
+
+// Título y descripción salen de src/data/site.ts (única fuente): index.html solo trae los marcadores.
+function siteMeta(): Plugin {
+  const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+  return {
+    name: 'site-meta',
+    transformIndexHtml: (html) => html.replaceAll('%SITE_TITLE%', esc(site.title)).replaceAll('%SITE_DESCRIPTION%', esc(site.description)),
+  }
+}
 
 // Precarga las fuentes que pintan el primer viewport (título y texto).
 // Vite hashea los archivos, así que se buscan en el bundle por nombre.
@@ -53,7 +63,7 @@ function preloadHeroImage(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), preloadFonts(), preloadHeroImage()],
+  plugins: [react(), tailwindcss(), siteMeta(), preloadFonts(), preloadHeroImage()],
   // El botón del currículum aparece solo si existe public/cv-paz-frisenberg.pdf
   define: { __HAS_CV__: JSON.stringify(existsSync('public/cv-paz-frisenberg.pdf')) },
   build: { target: 'es2022' },
