@@ -15,7 +15,7 @@
 .mq-row:nth-child(2) .mq-list li { font-style: normal; color: var(--suave); }
 
 .mq-toggle {
-  position: absolute; right: clamp(12px, 2vw, 28px); bottom: calc(32px + 8px); z-index: 1;
+  position: absolute; right: max(clamp(12px, 2vw, 28px), env(safe-area-inset-right)); bottom: calc(32px + 8px); z-index: 1;
   display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
   color: var(--blanco-rosado); background: var(--ciruela-noche); border: 1.5px solid var(--linea-fuerte); border-radius: 50%;
 }

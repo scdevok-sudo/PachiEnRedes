@@ -34,10 +34,10 @@ export function Header() {
   })
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-3 z-[25] flex justify-center px-3">
+    <header className="site-header pointer-events-none fixed inset-x-0 z-[25] flex justify-center">
       <div className="pointer-events-auto relative box-border flex w-full items-center justify-between gap-2 rounded-full border border-linea bg-noche py-2 pr-2 pl-3 md:w-auto md:gap-6 md:pl-6">
         <div className="scroll-progress" aria-hidden="true" />
-        <a href="#inicio" aria-label={`${site.name}, inicio`} className="inline-flex min-h-11 min-w-9 items-center" onClick={close}>
+        <a href="#inicio" aria-label={`${site.name}, inicio`} className="inline-flex min-h-11 min-w-11 items-center" onClick={close}>
           <Logo variant="simbolo" tone="reversa" className="h-8 md:hidden" />
           <Logo variant="horizontal" tone="reversa" className="hidden h-9 md:block" />
         </a>
@@ -48,9 +48,9 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <a className={WA} {...wa('header')}><WhatsAppIcon /></a>
-          <a className={`${CTA} inline-flex min-h-11 px-4 text-[15px] md:px-5`} href={whatsappLink()} target="_blank" rel="noopener" data-contact="header" onClick={close}>Contactar</a>
+          <a className={`${CTA} inline-flex min-h-11 px-4 text-[15px] max-[359px]:px-3 md:px-5`} href={whatsappLink()} target="_blank" rel="noopener" data-contact="header" onClick={close}>Contactar</a>
           <details ref={menu} className="menu md:hidden" onKeyDown={onKeyDown}>
-            <summary className="flex min-h-11 cursor-pointer items-center rounded-full border border-linea-fuerte px-4 text-[15px] font-semibold">Menú</summary>
+            <summary className="flex min-h-11 cursor-pointer items-center rounded-full border border-linea-fuerte px-4 text-[15px] font-semibold max-[359px]:px-3">Menú</summary>
             <nav aria-label="Principal (menú)" className="absolute inset-x-0 top-[calc(100%+8px)] flex flex-col gap-1 rounded-[28px] border border-linea bg-noche p-4">
               {LINKS.map((l) => (
                 <a key={l.href} className="flex min-h-12 items-center px-3" href={l.href} onClick={close}>{l.label}</a>

@@ -4,12 +4,17 @@ html.dlg-open { overflow: hidden; scrollbar-gutter: stable; }
 
 .contact-dialog {
   box-sizing: border-box; padding: 0; border: 0; margin: auto; color: var(--blanco-rosado); background: var(--ciruela-medio);
-  width: min(640px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - 48px); overflow: auto; overscroll-behavior: contain;
+  width: min(640px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - clamp(16px, 5dvh, 48px)); overflow: auto; overscroll-behavior: contain;
   border-radius: 22px; box-shadow: inset 0 0 0 1px var(--linea), 0 30px 80px -24px rgb(33 2 9 / .8);
 }
 .contact-dialog::backdrop { background: rgb(33 2 9 / .72); }
-.contact-panel { box-sizing: border-box; padding: clamp(20px, 3vw, 36px); }
-.contact-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+/* El encabezado queda fijo arriba del scroll interno: en pantallas bajas (celular horizontal) el botón de
+   cerrar nunca se pierde. */
+.contact-panel { --pad: clamp(20px, 3vw, 36px); box-sizing: border-box; padding: 0 var(--pad) var(--pad); }
+.contact-head {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  margin-bottom: 8px; padding: var(--pad) 0 14px; background: var(--ciruela-medio);
+}
 .contact-head h2 { margin: 6px 0 0; font: 400 clamp(24px, 3vw, 30px)/1.15 var(--display); text-wrap: balance; }
 .contact-head h2:focus { outline: none; }
 .contact-close {
@@ -26,8 +31,13 @@ html.dlg-open { overflow: hidden; scrollbar-gutter: stable; }
 .contact-panel .consulta-step { padding: 0; background: none; box-shadow: none; border-radius: 0; }
 
 @media (max-width: 767px) {
-  .contact-dialog { width: 100%; height: 100%; max-height: none; margin: 0; border-radius: 0; box-shadow: none; }
-  .contact-panel { min-height: 100%; }
+  .contact-dialog { width: 100%; height: 100dvh; max-height: none; margin: 0; border-radius: 0; box-shadow: none; }
+  .contact-panel {
+    min-height: 100%;
+    padding-inline: max(var(--pad), env(safe-area-inset-left)) max(var(--pad), env(safe-area-inset-right));
+    padding-bottom: max(var(--pad), env(safe-area-inset-bottom));
+  }
+  .contact-head { padding-top: max(var(--pad), env(safe-area-inset-top)); }
 }
 
 /* Apertura con escala 0,96 a 1 y fondo con blur leve: solo en desktop y sin reduced-motion */

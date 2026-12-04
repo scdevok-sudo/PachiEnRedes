@@ -35,9 +35,9 @@ html[data-intro] .hero-photo img { transform-origin: 50% 100%; animation: settle
 }
 
 /* Parallax leve de la columna del retrato (foto y mensajes juntos, así no se tapan entre sí): baja un poco
-   más lento que el scroll mientras el hero sale. Solo desktop, solo `translate`, solo con soporte. */
+   más lento que el scroll mientras el hero sale. Solo desktop con puntero fino, solo `translate`, solo con soporte. */
 @keyframes heroDrift { from { translate: 0 0; } to { translate: 0 44px; } }
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .hero-col { animation: heroDrift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   }
