@@ -1,7 +1,8 @@
 /**
  * Backend del formulario "armá tu consulta" (portfolio de Paz).
  * Web App de Google Apps Script: recibe un POST con JSON (text/plain), valida, agrega una fila a la
- * hoja "Consultas" y avisa por correo. Instrucciones de despliegue: docs/formulario-setup.md
+ * hoja "Consultas" (columnas: Fecha, Nombre, Correo, WhatsApp, Necesidades, Etapa, Sitio o redes, Inversión,
+ * Mensaje, Origen, Estado = "Nuevo") y avisa por correo. Instrucciones de despliegue: docs/formulario-setup.md
  *
  * Script Properties (Configuración del proyecto > Propiedades de la secuencia de comandos):
  *   SPREADSHEET_ID  ID de la planilla (el tramo largo de la URL entre /d/ y /edit)
@@ -11,17 +12,25 @@
 
 var SHEET_NAME = 'Consultas';
 var HEADERS = [
-  'Fecha', 'Nombre', 'WhatsApp', 'Correo', 'Servicios', 'Marca',
-  'Instagram/web', 'Etapa', 'Plazo', 'Mensaje', 'Origen', 'Estado',
+  'Fecha', 'Nombre', 'Correo', 'WhatsApp', 'Necesidades', 'Etapa',
+  'Sitio o redes', 'Inversión', 'Mensaje', 'Origen', 'Estado',
 ];
+var ESTADO_INICIAL = 'Nuevo';
 var TIMEZONE = 'America/Argentina/Buenos_Aires';
 var MAX_BODY = 8000; // caracteres; el formulario real manda menos de 2000
 
 // Mismos límites que src/lib/consulta.ts
-var LIMITS = { nombre: 80, whatsapp: 30, correo: 120, marca: 80, web: 120, etapa: 60, plazo: 60, mensaje: 600, origen: 200 };
-var SERVICIOS = [
-  'Gestión de redes', 'Creación de contenidos', 'Consultoría',
-  'Estrategia de comunicación digital', 'Todavía no sé',
+var LIMITS = { nombre: 80, whatsapp: 30, correo: 120, web: 160, etapa: 80, inversion: 40, mensaje: 600, origen: 200 };
+// Mismas opciones que NECESIDADES en src/data/form.ts. Si se cambian allá, cambiarlas acá.
+var NECESIDADES = [
+  'Diagnosticar y ordenar mi comunicación',
+  'Definir una estrategia de comunicación',
+  'Desarrollar un manual de comunicación',
+  'Trabajar la comunicación interna de mi organización',
+  'Gestión de redes',
+  'Consultoría o asesoramiento',
+  'Propuesta laboral o colaboración profesional',
+  'Otro',
 ];
 
 /** Recibe la consulta. Siempre responde JSON: {ok: true} o {ok: false, error}. */
@@ -44,13 +53,12 @@ function doPost(e) {
 
     var c = {
       nombre: text_(d.nombre, LIMITS.nombre),
-      whatsapp: text_(d.whatsapp, LIMITS.whatsapp),
       correo: text_(d.correo, LIMITS.correo),
-      servicios: servicios_(d.servicios),
-      marca: text_(d.marca, LIMITS.marca),
-      web: text_(d.web, LIMITS.web),
+      whatsapp: text_(d.whatsapp, LIMITS.whatsapp),
+      necesidades: necesidades_(d.necesidades),
       etapa: text_(d.etapa, LIMITS.etapa),
-      plazo: text_(d.plazo, LIMITS.plazo),
+      web: text_(d.web, LIMITS.web),
+      inversion: text_(d.inversion, LIMITS.inversion),
       mensaje: text_(d.mensaje, LIMITS.mensaje),
       origen: text_(d.origen, LIMITS.origen),
     };
@@ -63,8 +71,8 @@ function doPost(e) {
     try {
       var row = [
         Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd HH:mm:ss'),
-        c.nombre, c.whatsapp, c.correo, c.servicios.join(', '), c.marca,
-        c.web, c.etapa, c.plazo, c.mensaje, c.origen, 'Nuevo',
+        c.nombre, c.correo, c.whatsapp, c.necesidades.join(', '), c.etapa,
+        c.web, c.inversion, c.mensaje, c.origen, ESTADO_INICIAL,
       ].map(safeCell_);
       getSheet_(false).appendRow(row);
     } finally {
@@ -111,13 +119,13 @@ function text_(v, max) {
   return s.length > max ? s.substring(0, max) : s;
 }
 
-/** Solo se aceptan los servicios conocidos (sin duplicados). */
-function servicios_(v) {
+/** Solo se aceptan las necesidades conocidas (sin duplicados). */
+function necesidades_(v) {
   if (!Array.isArray(v)) return [];
   var out = [];
-  for (var i = 0; i < v.length && i < SERVICIOS.length; i++) {
+  for (var i = 0; i < v.length && i < NECESIDADES.length; i++) {
     var s = String(v[i]);
-    if (SERVICIOS.indexOf(s) !== -1 && out.indexOf(s) === -1) out.push(s);
+    if (NECESIDADES.indexOf(s) !== -1 && out.indexOf(s) === -1) out.push(s);
   }
   return out;
 }
@@ -130,8 +138,8 @@ function validate_(c) {
     if (!/^\+?[\d\s().-]+$/.test(c.whatsapp) || digits < 8 || digits > 15) return 'WhatsApp inválido';
   }
   if (c.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.correo)) return 'Correo inválido';
-  if (c.servicios.length === 0) return 'Falta elegir un servicio';
-  if (!c.marca) return 'Falta la marca';
+  if (c.necesidades.length === 0) return 'Falta elegir qué necesita resolver';
+  // La inversión, la etapa y el sitio son opcionales: nunca bloquean el guardado.
   return '';
 }
 
@@ -154,8 +162,19 @@ function getSheet_(create) {
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
     sheet.setFrozenRows(1);
+  } else if (!headersOk_(sheet)) {
+    // Una hoja con las columnas de la versión anterior: agregar filas con el orden nuevo las desalinearía.
+    throw new Error('Los encabezados de "' + SHEET_NAME + '" no coinciden con los de esta versión. Renombrá la hoja vieja (por ejemplo "Consultas v1") y ejecutá setup() otra vez.');
   }
   return sheet;
+}
+
+function headersOk_(sheet) {
+  var row = sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0];
+  for (var i = 0; i < HEADERS.length; i++) {
+    if (String(row[i]) !== HEADERS[i]) return false;
+  }
+  return true;
 }
 
 function notify_(c) {
@@ -166,20 +185,19 @@ function notify_(c) {
     'Nueva consulta desde el portfolio.',
     '',
     'Nombre: ' + c.nombre,
-    'WhatsApp: ' + (c.whatsapp || '-'),
     'Correo: ' + (c.correo || '-'),
-    'Servicios: ' + c.servicios.join(', '),
-    'Marca: ' + c.marca,
-    'Instagram/web: ' + (c.web || '-'),
+    'WhatsApp: ' + (c.whatsapp || '-'),
+    'Necesidades: ' + c.necesidades.join(', '),
     'Etapa: ' + (c.etapa || '-'),
-    'Plazo: ' + (c.plazo || '-'),
+    'Sitio o redes: ' + (c.web || '-'),
+    'Inversión: ' + (c.inversion || '-'),
     'Mensaje: ' + (c.mensaje || '-'),
     '',
     'Origen: ' + (c.origen || '-'),
   ];
   var opts = {
     to: to,
-    subject: 'Nueva consulta: ' + oneLine(c.nombre) + ' (' + oneLine(c.marca) + ')',
+    subject: 'Nueva consulta de ' + oneLine(c.nombre),
     body: lines.join('\n'),
     name: 'Portfolio Paz',
   };
