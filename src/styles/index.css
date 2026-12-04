@@ -96,7 +96,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--foco); outline-
 }
 .btn { transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
 .btn:active { transform: scale(.97); }
-.card { transition: transform .25s ease, border-color .25s ease; }
 .win-toggle { transition: background-color .2s ease, transform .2s ease; }
 .win-toggle:active { transform: scale(.94); }
 
@@ -107,10 +106,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--foco); outline-
   .btn-ghost:hover { border-color: var(--blanco-rosado); }
   .btn-wa:hover { background-color: var(--blanco-rosado); color: var(--ciruela); }
   .btn-solid:hover { background-color: var(--crema); }
-  .card:hover { transform: translateY(-2px); border-color: var(--ciruela); }
   .win-toggle:hover { background-color: var(--blanco-rosado); color: var(--ciruela); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn, .card, .win-toggle, .navlink { transition: none; }
+  .btn, .win-toggle, .navlink { transition: none; }
 }

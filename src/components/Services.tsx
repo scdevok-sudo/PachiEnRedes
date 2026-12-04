@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { whatsappLink } from '../lib/consulta'
 import { services, servicesClosing, servicesIntro, servicesLead, type IncludeGroup } from '../data/services'
 import { Eyebrow } from './Eyebrow'
 import { KTitle } from './KTitle'
@@ -32,34 +32,45 @@ export function Services() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
-          {services.map((s, i) => (
-            <article
-              key={s.id}
-              data-reveal
-              style={{ '--i': i } as CSSProperties}
-              className="card flex flex-col gap-5 rounded-[20px] border border-linea-clara p-7"
-            >
-              <div className="flex flex-col gap-3">
-                <span className="text-[13px] font-semibold tracking-[0.18em] text-suave-ink" aria-hidden="true">{s.n}</span>
-                <h3 className="m-0 font-display text-[clamp(26px,2.6vw,32px)] leading-[1.1] font-normal">{s.title}</h3>
-              </div>
-              <p className="m-0 font-semibold">{s.forWho}</p>
-              {s.description.map((p) => <p key={p} className="m-0">{p}</p>)}
-              <p className="m-0">
-                <strong className="font-semibold">El resultado:</strong> {s.result}
-              </p>
-              <details className="fold">
-                <summary className="navlink cursor-pointer text-[15px] font-semibold">{s.includesLabel}</summary>
-                <div className="mt-4 flex flex-col gap-5 text-[17px]">
-                  {s.groupsIntro && <p className="m-0">{s.groupsIntro}</p>}
-                  {s.groups.map((g, k) => <Group key={k} g={g} />)}
-                  {s.resultMore?.map((p) => <p key={p} className="m-0">{p}</p>)}
+        <ul className="svc-list m-0 list-none p-0">
+          {services.map((s) => (
+            <li key={s.id} className="svc">
+              <article className="svc-row">
+                <div className="svc-head">
+                  <span className="svc-n" aria-hidden="true">{s.n}</span>
+                  <h3 className="m-0 font-display text-[clamp(28px,3.2vw,40px)] leading-[1.1] font-normal text-balance">{s.title}</h3>
+                  <a
+                    className="svc-cta navlink font-semibold"
+                    href={whatsappLink()}
+                    target="_blank"
+                    rel="noopener"
+                    data-contact={`servicio-${s.id}`}
+                  >
+                    Consultar<span className="sr-only"> por {s.title}</span>
+                    <svg className="svc-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </a>
                 </div>
-              </details>
-            </article>
+                <div className="svc-body flex flex-col gap-5">
+                  <p className="m-0 font-semibold">{s.forWho}</p>
+                  {s.description.map((p) => <p key={p} className="m-0">{p}</p>)}
+                  <p className="m-0">
+                    <strong className="font-semibold">El resultado:</strong> {s.result}
+                  </p>
+                  <details className="fold">
+                    <summary className="navlink cursor-pointer text-[15px] font-semibold">{s.includesLabel}</summary>
+                    <div className="mt-4 flex flex-col gap-5 text-[17px]">
+                      {s.groupsIntro && <p className="m-0">{s.groupsIntro}</p>}
+                      {s.groups.map((g, k) => <Group key={k} g={g} />)}
+                      {s.resultMore?.map((p) => <p key={p} className="m-0">{p}</p>)}
+                    </div>
+                  </details>
+                </div>
+              </article>
+            </li>
           ))}
-        </div>
+        </ul>
 
         <p className="m-0 max-w-[820px] font-display text-[clamp(22px,2.4vw,30px)] leading-[1.25] text-balance">{servicesClosing}</p>
       </div>
