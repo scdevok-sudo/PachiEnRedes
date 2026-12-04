@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { existsSync } from 'node:fs'
 import { heroImage } from './src/data/hero-image'
 
 // Precarga las fuentes que pintan el primer viewport (título y texto).
@@ -53,5 +54,7 @@ function preloadHeroImage(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), preloadFonts(), preloadHeroImage()],
+  // El botón del currículum aparece solo si existe public/cv-paz-frisenberg.pdf
+  define: { __HAS_CV__: JSON.stringify(existsSync('public/cv-paz-frisenberg.pdf')) },
   build: { target: 'es2022' },
 })
