@@ -22,10 +22,10 @@ export default function App() {
 
   return (
     <div id="inicio" className="page">
-      <a className="skip" href="#situaciones">Saltar al contenido</a>
+      <a className="skip" href="#contenido">Saltar al contenido</a>
       <ScrollProgress />
       <Header />
-      <main>
+      <main id="contenido">
         <Hero />
         <Situations />
         <Method />
