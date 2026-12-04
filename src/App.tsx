@@ -4,6 +4,7 @@ import { useScrollFallback } from './lib/useScrollFallback'
 import { BackToTop } from './components/BackToTop'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
+import { Faq } from './components/Faq'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
@@ -31,6 +32,7 @@ export default function App() {
         <Services />
         <Works />
         <About />
+        <Faq />
         <Contact />
       </main>
       <Footer />

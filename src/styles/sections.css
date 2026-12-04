@@ -51,3 +51,10 @@
   html[data-io] .step .node-last { background: var(--ciruela); border-color: var(--blanco-rosado); color: var(--blanco-rosado); }
   html[data-io] .step[data-in] .node-last { background: var(--lima); border-color: var(--lima); color: var(--ciruela); transition: background-color .4s ease .3s, color .4s ease .3s, border-color .4s ease .3s; }
 }
+
+/* Preguntas frecuentes: <details> nativo, el resumen ocupa todo el renglón (objetivo táctil amplio) */
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; flex: none; font-family: var(--body); font-size: 26px; line-height: 1; }
+.faq[open] > summary::after { content: '−'; }
+.faq summary:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
