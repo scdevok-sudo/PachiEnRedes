@@ -58,3 +58,30 @@
 .faq summary::after { content: '+'; flex: none; font-family: var(--body); font-size: 26px; line-height: 1; }
 .faq[open] > summary::after { content: '−'; }
 .faq summary:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+
+/* ---- Transiciones entre secciones ----
+   Cada sección sube con el borde superior redondeado y se superpone 32 px a la anterior. La anterior, mientras
+   la cubren, se escala suave y se atenúa. Una sentinela de 1 px al pie de la sección (::after) da el avance:
+   0 % cuando el pie asoma por abajo del viewport y 100 % cuando sale por arriba. Solo transform y opacity, y
+   solo con scroll-driven animations. Sin soporte o con reduced-motion queda el solapamiento, sin el movimiento.
+   No se usa sticky: una sección más alta que la pantalla taparía su propio final. */
+:root { --stack-r: 32px; }
+.stack {
+  position: relative; box-sizing: border-box; margin-top: calc(var(--stack-r) * -1); padding-top: var(--stack-r);
+  border-radius: var(--stack-r) var(--stack-r) 0 0; overflow: clip;
+}
+.stack::after { content: ''; position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; pointer-events: none; }
+@keyframes stackBack { from { transform: scale(1); } to { transform: scale(.95); } }
+@keyframes stackDim { from { opacity: 0; } to { opacity: .55; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .stack { timeline-scope: --seam; }
+    .stack::after { view-timeline-name: --seam; }
+    .stack > :first-child { transform-origin: 50% 100%; animation: stackBack linear both; animation-timeline: --seam; animation-range: 0% 100%; }
+    .stack-end > :first-child { animation: none; }
+    .stack:not(.stack-end)::before {
+      content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--ciruela-noche); opacity: 0;
+      animation: stackDim linear both; animation-timeline: --seam; animation-range: 0% 100%;
+    }
+  }
+}

@@ -9,7 +9,7 @@ const LINK = 'navlink inline-flex min-h-11 items-center font-semibold'
 /* El formulario ya no va en línea: "Contactar" abre el pop-up (ContactDialog). Sin JS es un enlace a WhatsApp. */
 export function Contact() {
   return (
-    <section id="contacto" aria-labelledby="contacto-t" className="bg-ciruela text-rosado">
+    <section id="contacto" aria-labelledby="contacto-t" className="stack stack-end bg-ciruela text-rosado">
       <div className="wrap flex flex-col gap-[clamp(40px,6vw,72px)]">
         <div className="grid items-start gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className="flex flex-col gap-8">

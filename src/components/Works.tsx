@@ -224,7 +224,7 @@ export function Works() {
 
   return (
     <LazyMotion features={loadFeatures}>
-      <section ref={section} id="proyectos" aria-labelledby="proyectos-t" className="bg-ciruela text-rosado" onPointerDown={requestFeatures} onFocus={requestFeatures}>
+      <section ref={section} id="proyectos" aria-labelledby="proyectos-t" className="stack bg-ciruela text-rosado" onPointerDown={requestFeatures} onFocus={requestFeatures}>
         <div className="mx-auto box-border flex max-w-[1320px] flex-col gap-10 px-[clamp(16px,4vw,56px)] py-[clamp(56px,8vw,104px)]">
           <div className="grid items-start gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div className="flex flex-col gap-4">

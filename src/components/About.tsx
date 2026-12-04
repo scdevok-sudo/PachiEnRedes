@@ -17,7 +17,7 @@ const BIO = [
 
 export function About() {
   return (
-    <section id="sobre-mi" aria-labelledby="sobre-mi-t" className="claro cv-auto bg-crema text-ciruela" style={{ containIntrinsicSize: 'auto 1500px' }}>
+    <section id="sobre-mi" aria-labelledby="sobre-mi-t" className="stack claro cv-auto bg-crema text-ciruela" style={{ containIntrinsicSize: 'auto 1500px' }}>
       <div className="wrap flex flex-col gap-[clamp(40px,6vw,72px)]">
         <div>
           <h2 className="sr-only">Respaldo profesional</h2>

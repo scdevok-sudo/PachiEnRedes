@@ -18,7 +18,7 @@ function Group({ g }: { g: IncludeGroup }) {
 
 export function Services() {
   return (
-    <section id="servicios" aria-labelledby="servicios-t" className="claro cv-auto bg-rosado text-ciruela" style={{ containIntrinsicSize: 'auto 2400px' }}>
+    <section id="servicios" aria-labelledby="servicios-t" className="stack claro cv-auto bg-rosado text-ciruela" style={{ containIntrinsicSize: 'auto 2400px' }}>
       <div className="wrap flex flex-col gap-[clamp(32px,5vw,56px)]">
         <div className="grid items-start gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className="flex flex-col gap-4">

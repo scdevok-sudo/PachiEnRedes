@@ -12,7 +12,7 @@ const QUESTIONS = [
 
 export function Situations() {
   return (
-    <section id="situaciones" aria-labelledby="situaciones-t" className="claro bg-rosado text-ciruela">
+    <section id="situaciones" aria-labelledby="situaciones-t" className="stack claro bg-rosado text-ciruela">
       <div className="wrap flex flex-col gap-[clamp(40px,6vw,72px)]">
         <div className="grid items-start gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="flex flex-col gap-4">

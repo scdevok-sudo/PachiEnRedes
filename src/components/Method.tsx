@@ -5,7 +5,7 @@ import { KTitle } from './KTitle'
 export function Method() {
   const last = methodSteps.length - 1
   return (
-    <section id="metodo" aria-labelledby="metodo-t" className="cv-auto bg-ciruela text-rosado" style={{ containIntrinsicSize: 'auto 2600px' }}>
+    <section id="metodo" aria-labelledby="metodo-t" className="stack cv-auto bg-ciruela text-rosado" style={{ containIntrinsicSize: 'auto 2600px' }}>
       <div className="wrap flex flex-col gap-[clamp(40px,6vw,72px)]">
         <div className="grid items-start gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="flex flex-col gap-4">
