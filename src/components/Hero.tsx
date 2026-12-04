@@ -31,7 +31,7 @@ export function Hero() {
               <span className="line-in" style={vars({ '--i': 0 })}>No todo está <em>dicho</em>.</span>
             </span>
           </h1>
-          <p className="m-0 max-w-[520px] font-display text-[clamp(22px,2.4vw,30px)] leading-[1.2] text-rosado">
+          <p className="m-0 max-w-[560px] font-display text-[clamp(22px,2.4vw,30px)] leading-[1.2] text-balance text-rosado">
             Tu marca tiene algo propio. Hagamos que se sepa.
           </p>
           <div className="flex max-w-[520px] flex-col gap-4 text-[clamp(16px,1.5vw,18px)] font-light text-suave">

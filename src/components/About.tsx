@@ -24,8 +24,8 @@ export function About() {
           <dl className="m-0 grid gap-x-10 gap-y-8 border-y border-linea-clara py-8 md:grid-cols-3">
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col gap-2">
-                <dt className="order-2 text-[15px] text-suave-ink">{s.label}</dt>
-                <dd className={`m-0 font-display leading-[1.1] ${s.small ? 'text-[clamp(22px,2.2vw,28px)]' : 'text-[clamp(44px,5vw,64px)]'}`}>{s.value}</dd>
+                <dt className={`text-[15px] text-suave-ink ${s.small ? 'order-1' : 'order-2'}`}>{s.label}</dt>
+                <dd className={`m-0 font-display leading-[1.1] ${s.small ? 'order-2 ' : 'order-1 '}${s.small ? 'text-[clamp(22px,2.2vw,28px)]' : 'text-[clamp(44px,5vw,64px)]'}`}>{s.value}</dd>
               </div>
             ))}
           </dl>

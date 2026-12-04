@@ -42,7 +42,8 @@ export function Method() {
         </ol>
 
         <p className="m-0 max-w-[820px] font-display text-[clamp(28px,3.6vw,46px)] leading-[1.14] text-balance">
-          No se trata de hacer más. Se trata de hacer con <em>sentido</em>.
+          <span className="block">No se trata de hacer más.</span>
+          <span className="block">Se trata de hacer con <em>sentido</em>.</span>
         </p>
       </div>
     </section>
