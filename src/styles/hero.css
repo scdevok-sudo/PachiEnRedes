@@ -11,7 +11,6 @@
 .line-in { display: block; }
 
 @keyframes lineIn { from { transform: translateY(110%); } to { transform: translateY(0); } }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes settle { from { transform: scale(.97); } to { transform: scale(1); } }
 
 html[data-intro] .line-in { animation: lineIn .9s var(--ease-out) both; animation-delay: calc(80ms + var(--i) * 70ms); }

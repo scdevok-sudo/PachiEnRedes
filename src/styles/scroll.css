@@ -3,20 +3,11 @@
    agrega data-in a cada [data-reveal] al entrar. Sin JS y con prefers-reduced-motion todo queda
    en su estado final, sin nada oculto. */
 
-/* ---- P1 · E. Íconos que dibujan su trazo y tarjetas de servicios ---- */
-.card .icon * { stroke-dasharray: 1; stroke-dashoffset: 0; }
-
+/* ---- Tarjetas de servicios ---- */
 @keyframes cardIn { from { translate: 0 28px; } to { translate: 0 0; } }
-/* El ícono usa `draw` (definido en hero.css): stroke-dashoffset 1 -> 0 */
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .card { view-timeline-name: --card; }
-    .card .icon * {
-      animation: draw linear both;
-      animation-timeline: --card;
-      animation-range: entry 10% entry 100%;
-    }
     /* Entrada escalonada de las cuatro tarjetas solo en desktop (translate, para no pisar el hover) */
     @media (min-width: 768px) {
       .card {
@@ -27,8 +18,6 @@
     }
   }
 
-  html[data-io] .card .icon * { stroke-dashoffset: 1; }
-  html[data-io] .card[data-in] .icon * { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ease-out) .15s; }
   @media (min-width: 768px) {
     html[data-io] .card[data-reveal] { translate: 0 28px; }
     html[data-io] .card[data-in] {

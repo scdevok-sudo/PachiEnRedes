@@ -1,49 +1,67 @@
 import type { CSSProperties } from 'react'
-import { services } from '../data/services'
-import { ServiceIconView } from './Icons'
+import { services, servicesClosing, servicesIntro, servicesLead, type IncludeGroup } from '../data/services'
+import { Eyebrow } from './Eyebrow'
 import { KTitle } from './KTitle'
+
+function Group({ g }: { g: IncludeGroup }) {
+  return (
+    <div className="flex flex-col gap-3">
+      {g.title && <h4 className="m-0 font-display text-[22px] font-normal">{g.title}</h4>}
+      {g.lead && <p className="m-0">{g.lead}</p>}
+      {g.label && <p className="m-0 font-semibold">{g.label}</p>}
+      <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5 marker:text-musgo">
+        {g.items.map((i) => <li key={i}>{i}</li>)}
+      </ul>
+    </div>
+  )
+}
 
 export function Services() {
   return (
-    <section id="servicios" className="claro bg-rosado text-ciruela">
-      <div className="mx-auto box-border flex max-w-[1320px] flex-col gap-12 px-[clamp(16px,4vw,56px)] py-[clamp(56px,8vw,104px)]">
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-          <KTitle className="m-0 font-display text-[clamp(28px,3.6vw,36px)] leading-[1.1] font-normal max-w-[640px] text-balance">
-            Lo que puedo hacer por tu marca
-          </KTitle>
-          <p className="m-0 max-w-[380px] text-suave-ink">
-            Cada marca habla distinto. Empiezo por escuchar la tuya y armo el trabajo a medida.
-          </p>
+    <section id="servicios" aria-labelledby="servicios-t" className="claro cv-auto bg-rosado text-ciruela" style={{ containIntrinsicSize: 'auto 2400px' }}>
+      <div className="wrap flex flex-col gap-[clamp(32px,5vw,56px)]">
+        <div className="grid items-start gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div className="flex flex-col gap-4">
+            <Eyebrow className="text-suave-ink">Servicios</Eyebrow>
+            <KTitle id="servicios-t" className="m-0 font-display text-[clamp(28px,3.4vw,42px)] leading-[1.14] font-normal text-balance">
+              {servicesLead}
+            </KTitle>
+          </div>
+          <div className="flex flex-col gap-4 text-[18px] text-suave-ink">
+            {servicesIntro.map((p) => <p key={p} className="m-0">{p}</p>)}
+          </div>
         </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {services.map((s, i) => {
-            const featured = i === 0
-            return (
-              <article
-                key={s.id}
-                data-reveal
-                style={{ '--i': i } as CSSProperties}
-                className={
-                  'card flex min-h-[300px] flex-col justify-between gap-10 rounded-[20px] border p-7 ' +
-                  (featured ? 'border-ciruela bg-ciruela text-rosado' : 'border-linea-clara')
-                }
-              >
-                <ServiceIconView name={s.icon} className={featured ? 'text-rosado' : 'text-ciruela'} />
-                <div className="flex flex-col gap-2.5">
-                  <h3 className="m-0 font-display text-[28px] font-normal">{s.title}</h3>
-                  <p className={'m-0 ' + (featured ? 'text-suave' : 'text-suave-ink')}>{s.description}</p>
-                  <a
-                    className={'navlink self-start font-bold ' + (featured ? 'text-rosado' : '')}
-                    href="#contacto"
-                    aria-label={`Consultar por ${s.title}`}
-                  >
-                    Consultar
-                  </a>
+
+        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+          {services.map((s, i) => (
+            <article
+              key={s.id}
+              data-reveal
+              style={{ '--i': i } as CSSProperties}
+              className="card flex flex-col gap-5 rounded-[20px] border border-linea-clara p-7"
+            >
+              <div className="flex flex-col gap-3">
+                <span className="text-[13px] font-semibold tracking-[0.18em] text-suave-ink" aria-hidden="true">{s.n}</span>
+                <h3 className="m-0 font-display text-[clamp(26px,2.6vw,32px)] leading-[1.1] font-normal">{s.title}</h3>
+              </div>
+              <p className="m-0 font-semibold">{s.forWho}</p>
+              {s.description.map((p) => <p key={p} className="m-0">{p}</p>)}
+              <p className="m-0">
+                <strong className="font-semibold">El resultado:</strong> {s.result}
+              </p>
+              <details className="fold">
+                <summary className="navlink cursor-pointer text-[15px] font-semibold">{s.includesLabel}</summary>
+                <div className="mt-4 flex flex-col gap-5 text-[17px]">
+                  {s.groupsIntro && <p className="m-0">{s.groupsIntro}</p>}
+                  {s.groups.map((g, k) => <Group key={k} g={g} />)}
+                  {s.resultMore?.map((p) => <p key={p} className="m-0">{p}</p>)}
                 </div>
-              </article>
-            )
-          })}
+              </details>
+            </article>
+          ))}
         </div>
+
+        <p className="m-0 max-w-[820px] font-display text-[clamp(22px,2.4vw,30px)] leading-[1.25] text-balance">{servicesClosing}</p>
       </div>
     </section>
   )
