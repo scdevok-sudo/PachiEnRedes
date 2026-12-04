@@ -13,8 +13,11 @@ Oficiales (tal cual el manual):
 Derivados para el sitio (no estan en el manual como archivo suelto):
 - paz-simbolo-reversa.png: el simbolo oficial con el cuerpo en blanco rosado
   #F6F5F5 y el punto lima intacto. Para fondos oscuros y mobile.
-- paz-icono-512.png, apple-touch-icon.png (180), favicon-32.png: simbolo reversa
-  sobre ciruela #3D0031 con esquinas de 20 %.
+- paz-icono-512.png, favicon-32.png: simbolo reversa sobre ciruela #3D0031 con
+  esquinas de 20 %. apple-touch-icon.png (180) sale de paz-icono-512.png, pero
+  opaco (iOS rellena en negro lo transparente). Se regenera con `npm run brand`,
+  que tambien arma public/favicon.ico y public/og-image.png (1200x630, logo a
+  tamano nativo: 480x111, sin agrandar).
 
 Reglas del manual: el descriptor "Comunicadora estrategica" no se separa ni se
 reescribe. No deformar, rotar, recolorear, sombrear ni poner sobre fondos

@@ -12,7 +12,8 @@
     "check:placeholders:dev": "node scripts/check-placeholders.mjs --warn",
     "build:staging": "node scripts/build-staging.mjs",
     "check:placeholders:staging": "node scripts/check-placeholders.mjs --staging",
-    "images": "node scripts/build-images.mjs"
+    "images": "node scripts/build-images.mjs",
+    "brand": "node scripts/build-brand.mjs"
   },
   "dependencies": {
     "@fontsource-variable/raleway": "^5.3.0",
