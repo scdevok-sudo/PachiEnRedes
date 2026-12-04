@@ -2,9 +2,9 @@ import { balanceHref, cv, placeholders } from '../data/site'
 import { Eyebrow } from './Eyebrow'
 import { KTitle } from './KTitle'
 
-const STATS: { value: string; label: string; small?: boolean }[] = [
-  { value: '+6', label: 'años de experiencia en comunicación digital' },
-  { value: '+20', label: 'redes sociales administradas' },
+const STATS: { value: string; label: string; small?: boolean; count?: number }[] = [
+  { value: '+6', count: 6, label: 'años de experiencia en comunicación digital' },
+  { value: '+20', count: 20, label: 'redes sociales administradas' },
   { value: 'Salud, deporte, bienestar, gastronomía, comercio y servicios', label: 'Experiencia en', small: true },
 ]
 
@@ -17,7 +17,7 @@ const BIO = [
 
 export function About() {
   return (
-    <section id="sobre-mi" aria-labelledby="sobre-mi-t" className="stack claro cv-auto bg-crema text-ciruela" style={{ containIntrinsicSize: 'auto 1500px' }}>
+    <section id="sobre-mi" aria-labelledby="sobre-mi-t" className="stack claro cv-auto cv-about bg-crema text-ciruela">
       <div className="wrap flex flex-col gap-[clamp(40px,6vw,72px)]">
         <div>
           <h2 className="sr-only">Respaldo profesional</h2>
@@ -25,7 +25,7 @@ export function About() {
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col gap-2">
                 <dt className={`text-[15px] text-suave-ink ${s.small ? 'order-1' : 'order-2'}`}>{s.label}</dt>
-                <dd className={`m-0 font-display leading-[1.1] ${s.small ? 'order-2 ' : 'order-1 '}${s.small ? 'text-[clamp(22px,2.2vw,28px)]' : 'text-[clamp(44px,5vw,64px)]'}`}>{s.value}</dd>
+                <dd data-count={s.count} className={`stat m-0 font-display leading-[1.1] ${s.small ? 'order-2 ' : 'order-1 '}${s.small ? 'text-[clamp(22px,2.2vw,28px)]' : 'text-[clamp(44px,5vw,64px)]'}`}>{s.value}</dd>
               </div>
             ))}
           </dl>

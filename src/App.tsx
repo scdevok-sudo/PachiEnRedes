@@ -12,7 +12,6 @@ import { Hero } from './components/Hero'
 import { Marquee } from './components/Marquee'
 import { Method } from './components/Method'
 import { Situations } from './components/Situations'
-import { ScrollProgress } from './components/ScrollProgress'
 import { Services } from './components/Services'
 import { Works } from './components/Works'
 
@@ -30,7 +29,6 @@ export default function App() {
   return (
     <div id="inicio" className="page">
       <a className="skip" href="#contenido">Saltar al contenido</a>
-      <ScrollProgress />
       <Header />
       <main id="contenido">
         <Hero />

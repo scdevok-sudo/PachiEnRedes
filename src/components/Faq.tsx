@@ -4,7 +4,7 @@ import { KTitle } from './KTitle'
 
 export function Faq() {
   return (
-    <section id="preguntas" aria-labelledby="preguntas-t" className="stack claro cv-auto bg-rosado text-ciruela" style={{ containIntrinsicSize: 'auto 1100px' }}>
+    <section id="preguntas" aria-labelledby="preguntas-t" className="stack claro cv-auto cv-faq bg-rosado text-ciruela">
       <div className="wrap grid items-start gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="flex flex-col gap-4">
           <Eyebrow className="text-suave-ink">Preguntas</Eyebrow>

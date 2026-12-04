@@ -31,6 +31,7 @@ export function Contact() {
               target="_blank"
               rel="noopener"
               data-contact="contacto"
+              data-magnet
             >
               Contactar
             </a>

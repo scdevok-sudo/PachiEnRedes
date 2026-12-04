@@ -60,6 +60,7 @@
 
 html { scroll-padding-top: 88px; }
 
+.stat { font-variant-numeric: tabular-nums; }
 .menu summary { list-style: none; }
 .menu summary::-webkit-details-marker { display: none; }
 
@@ -94,7 +95,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--foco); outline-
   background-repeat: no-repeat; background-size: 0% 2px; background-position: 0 70%;
   transition: background-size .3s ease;
 }
-.btn { transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
+.btn { transition: transform .2s ease, translate .3s var(--ease-out), background-color .2s ease, color .2s ease, border-color .2s ease; }
 .btn:active { transform: scale(.97); }
 .win-toggle { transition: background-color .2s ease, transform .2s ease; }
 .win-toggle:active { transform: scale(.94); }
