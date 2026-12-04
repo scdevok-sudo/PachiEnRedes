@@ -1,5 +1,6 @@
+import { faq } from '../data/faq'
 import { services } from '../data/services'
-import { fullName, site } from '../data/site'
+import { email, fullName, linkedinHref, site } from '../data/site'
 
 const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -41,24 +42,42 @@ export function buildHeadTags(opts: { siteUrl?: string; ogFile?: string; staging
   return tags
 }
 
-/** Schema.org ProfessionalService con Person, con el nombre completo confirmado. */
+/** Datos estructurados (schema.org) en un solo @graph: Person, ProfessionalService con los 4 servicios y
+    FAQPage con las 8 preguntas. Todo sale de los mismos módulos de datos que la página, así que el texto
+    coincide con lo visible. Sin Instagram: no figura en el documento de Paz. */
 export function buildJsonLd(siteUrl?: string): string {
+  const base = siteUrl ?? ''
+  const personId = `${base}/#paz`
   const person = {
     '@type': 'Person',
+    '@id': personId,
     name: site.name,
-    jobTitle: site.role,
     givenName: site.givenName,
     familyName: site.familyName,
     alternateName: fullName,
+    jobTitle: site.role,
+    email,
+    ...(siteUrl ? { url: siteUrl } : {}),
+    sameAs: [linkedinHref],
+    alumniOf: { '@type': 'EducationalOrganization', name: 'Universidad Nacional de La Plata' },
   }
-  const data = {
-    '@context': 'https://schema.org',
+  const service = {
     '@type': 'ProfessionalService',
+    '@id': `${base}/#servicios`,
     name: `${site.name} | ${site.role}`,
     description: site.description,
     ...(siteUrl ? { url: siteUrl } : {}),
-    founder: person,
-    makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.description } })),
+    email,
+    founder: { '@id': personId },
+    makesOffer: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.title, description: s.description.join(' ') },
+    })),
   }
-  return JSON.stringify(data)
+  const questions = {
+    '@type': 'FAQPage',
+    '@id': `${base}/#preguntas`,
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [person, service, questions] })
 }
