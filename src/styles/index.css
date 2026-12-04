@@ -104,6 +104,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--foco); outline-
   .btn:hover { transform: translateY(-2px); }
   .btn-lima:hover { background-color: var(--blanco-rosado); }
   .btn-ghost:hover { border-color: var(--blanco-rosado); }
+  .btn-wa:hover { background-color: var(--blanco-rosado); color: var(--ciruela); }
   .btn-solid:hover { background-color: var(--crema); }
   .card:hover { transform: translateY(-2px); border-color: var(--ciruela); }
   .win-toggle:hover { background-color: var(--blanco-rosado); color: var(--ciruela); }

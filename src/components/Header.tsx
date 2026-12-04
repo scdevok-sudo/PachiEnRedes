@@ -13,7 +13,7 @@ const LINKS = [
 ]
 // Relleno blanco rosado con texto ciruela: el único lima de la pantalla es el del hero.
 const CTA = 'btn btn-solid items-center justify-center rounded-full bg-rosado font-semibold text-ciruela'
-const WA = 'btn btn-ghost inline-flex h-11 w-11 flex-none items-center justify-center rounded-full border-[1.5px] border-linea-fuerte text-rosado'
+const WA = 'btn btn-ghost btn-wa inline-flex h-11 w-11 flex-none items-center justify-center rounded-full border-[1.5px] border-linea-fuerte text-rosado'
 
 /* Píldora flotante, sólida (el vidrio queda reservado a las notificaciones).
    En mobile: símbolo, WhatsApp, Contactar y menú. El menú es un <details>, así abre también sin JS. */
@@ -29,7 +29,7 @@ export function Header() {
     href: whatsappLink(),
     target: '_blank',
     rel: 'noopener',
-    'aria-label': 'Escribime por WhatsApp (se abre en una pestaña nueva)',
+    'aria-label': 'Escribir por WhatsApp',
     onClick: () => track('whatsapp_click', { location }),
   })
 
@@ -56,8 +56,8 @@ export function Header() {
               ))}
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <a className={`${CTA} flex min-h-12`} href={whatsappLink()} target="_blank" rel="noopener" data-contact="menu" onClick={close}>Contactar</a>
-                <a className="btn btn-ghost flex min-h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-linea-fuerte font-semibold" {...wa('header')} aria-label="Escribime por WhatsApp (se abre en una pestaña nueva)" onClick={() => { track('whatsapp_click', { location: 'header' }); close() }}>
-                  <WhatsAppIcon size={22} />WhatsApp
+                <a className="btn btn-ghost btn-wa flex min-h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-linea-fuerte font-semibold" {...wa('header')} onClick={() => { track('whatsapp_click', { location: 'header' }); close() }}>
+                  <WhatsAppIcon />WhatsApp
                 </a>
               </div>
             </nav>
