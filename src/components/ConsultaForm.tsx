@@ -1,27 +1,25 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { track } from '../lib/analytics'
 import { emptyConsulta, sendConsulta, validate, whatsappLink, type ConsultaData, type Errors } from '../lib/consulta'
-import { ETAPAS, FIELD_LABELS, INVERSIONES, LIMITS, NECESIDADES, STEP_TITLES } from '../data/form'
+import { ETAPAS, FIELD_LABELS, INVERSIONES, LIMITS, NECESIDADES, NEXT_STEPS, STEP_TITLES } from '../data/form'
 import { placeholders } from '../data/site'
 
 type Step = 1 | 2 | 3
 type Status = 'idle' | 'sending' | 'ok' | 'error'
-type Mode = 'save' | 'save-wa'
 
 const MIN_FILL_MS = 3000 // antispam: menos que esto desde que se abrió el formulario = bot
 const ORDER: Step[] = [1, 2, 3]
 
-/* Formulario "armá tu consulta": 3 pasos, una pregunta por pantalla.
+/* Formulario de contacto: 3 pasos, una pregunta por pantalla. Vive dentro del pop-up (ContactDialog).
    Los 3 pasos (y la confirmación) están siempre en el DOM apilados en la misma celda de una grilla:
-   la sección toma el alto del más alto y no cambia al avanzar (CLS 0). Los que no están activos van
-   con `inert` y visibility hidden. El HTML prerenderizado muestra el paso 1. */
-export function ConsultaForm() {
+   el pop-up toma el alto del más alto y no cambia al avanzar. Los que no están activos van con `inert` y
+   visibility hidden. `onDone` avisa al pop-up que la consulta se envió (para limpiar el formulario al cerrar). */
+export function ConsultaForm({ onDone }: { onDone?: () => void }) {
   const uid = useId().replace(/:/g, '')
   const [data, setData] = useState<ConsultaData>(emptyConsulta)
   const [step, setStep] = useState<Step>(1)
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<Status>('idle')
-  const [viaWa, setViaWa] = useState(false)
 
   const openedAt = useRef(0)
   const started = useRef(false)
@@ -43,8 +41,10 @@ export function ConsultaForm() {
     legends.current[step]?.focus({ preventScroll: true })
   }, [step])
   useEffect(() => {
-    if (done) doneRef.current?.focus({ preventScroll: true })
-  }, [done])
+    if (!done) return
+    doneRef.current?.focus({ preventScroll: true })
+    onDone?.()
+  }, [done, onDone])
 
   const set = <K extends keyof ConsultaData>(k: K, v: ConsultaData[K]) => {
     setData((d) => ({ ...d, [k]: v }))
@@ -88,7 +88,7 @@ export function ConsultaForm() {
     if (step < 3) goTo((step + 1) as Step)
   }
 
-  const submit = async (mode: Mode) => {
+  const submit = async () => {
     if (status === 'sending') return
     // Se valida todo; si hay error en un paso anterior, se vuelve a ese paso
     for (const s of ORDER) {
@@ -100,24 +100,22 @@ export function ConsultaForm() {
         return
       }
     }
-    track('form_submit', { modo: mode === 'save' ? 'guardar' : 'guardar_y_whatsapp' })
-    // window.open va en el mismo tick del click (antes de cualquier await): los navegadores móviles no lo bloquean.
-    if (mode === 'save-wa') {
-      track('whatsapp_click', { location: 'formulario' })
-      window.open(whatsappLink(data), '_blank', 'noopener')
-    }
-    setViaWa(mode === 'save-wa')
+    track('form_submit', { modo: 'guardar_y_whatsapp' })
+    // Enviar guarda la consulta y abre WhatsApp con el mensaje armado. window.open va en el mismo tick del
+    // evento del usuario (antes de cualquier await): los navegadores móviles no lo bloquean.
+    track('whatsapp_click', { location: 'formulario' })
+    window.open(whatsappLink(data), '_blank', 'noopener')
     setStatus('sending')
     // Antispam: honeypot lleno o formulario completado en menos de 3 s. Parece un éxito, pero no se envía.
     const bot = Boolean(hp.current?.value) || Date.now() - openedAt.current < MIN_FILL_MS
-    const res = bot ? { ok: true } : await sendConsulta(data, { keepalive: mode === 'save-wa' })
+    const res = bot ? { ok: true } : await sendConsulta(data, { keepalive: true })
     setStatus(res.ok ? 'ok' : 'error')
   }
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
     if (step < 3) next()
-    else void submit('save')
+    else void submit()
   }
 
   const sending = status === 'sending'
@@ -132,13 +130,6 @@ export function ConsultaForm() {
 
   return (
     <div className="consulta" onFocus={onStart}>
-      <noscript>
-        <style>{'.consulta-form{display:none}'}</style>
-        <p className="consulta-nojs">
-          El formulario necesita JavaScript. Podés escribirme por WhatsApp o por correo con los datos de al lado.
-        </p>
-      </noscript>
-
       <form className="consulta-form" noValidate onSubmit={onSubmit} aria-label="Armá tu consulta">
         <div className="consulta-stage">
           {/* Paso 1 */}
@@ -171,10 +162,7 @@ export function ConsultaForm() {
           </fieldset>
           </div>
 
-          {/* Pasos 2, 3 y confirmación: solo en el cliente. El HTML prerenderizado lleva el paso 1 y la
-              isla lo reemplaza al activarse (ver ConsultaIsland). Menos DOM al cargar = menos estilo/layout. */}
-          {!import.meta.env.SSR && (
-            <>
+          <>
           {/* Paso 2 */}
           <div className="consulta-step" data-pos={pos(2)} inert={pos(2) !== 'active'}>
           <fieldset className="consulta-fs">
@@ -237,7 +225,7 @@ export function ConsultaForm() {
             </div>
             {status === 'error' && (
               <div className="consulta-error" role="alert">
-                <p>No pude guardar tu consulta, pero no se pierde: seguí por WhatsApp con el mensaje ya armado.</p>
+                <p>No pude guardar tu consulta, pero no se pierde: el mensaje ya está armado, seguí por WhatsApp.</p>
                 <a className="btn cbtn cbtn-secondary" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
                   Seguir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
                 </a>
@@ -246,10 +234,7 @@ export function ConsultaForm() {
             <div className="consulta-actions consulta-actions-3">
               <button type="button" className="btn btn-ghost cbtn cbtn-secondary" onClick={() => goTo(2)} disabled={sending}>Atrás</button>
               <button type="submit" className="btn btn-lima cbtn cbtn-primary" disabled={sending}>
-                {sending && !viaWa ? 'Enviando' : 'Enviar consulta'}
-              </button>
-              <button type="button" className="btn btn-ghost cbtn cbtn-secondary" disabled={sending} onClick={() => void submit('save-wa')}>
-                {sending && viaWa ? 'Enviando' : 'Enviar y abrir WhatsApp'}
+                {sending ? 'Enviando' : 'Enviar'}
               </button>
             </div>
             <p className="consulta-privacy">
@@ -263,20 +248,27 @@ export function ConsultaForm() {
 
           {/* Confirmación */}
           <div className="consulta-step consulta-done" data-pos={done ? 'active' : 'after'} inert={!done}>
+            <svg className="done-check" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true">
+              <circle className="done-ring" cx="32" cy="32" r="29" pathLength="1" />
+              <path className="done-tick" d="M19 33.5l9.5 9.5L45.5 24" pathLength="1" />
+            </svg>
             <h3 ref={doneRef} tabIndex={-1} className="consulta-title">Recibí tu consulta.</h3>
             <p className="consulta-lead">
-              {viaWa
-                ? 'Ya quedó guardada y se abrió WhatsApp en otra pestaña. Si no lo ves, volvé a abrirlo desde acá.'
-                : 'Ya quedó guardada. Te respondo por el medio que dejaste. Si preferís no esperar, seguí por WhatsApp con el mensaje ya armado.'}
+              Ya quedó guardada y se abrió WhatsApp en otra pestaña. Si no lo ves, volvé a abrirlo desde acá.
             </p>
             <div className="consulta-actions">
               <a className="btn btn-lima cbtn cbtn-primary" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
                 Seguir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
             </div>
+            <div className="consulta-next">
+              <h4 className="consulta-next-title">¿Qué pasa después?</h4>
+              <ol>
+                {NEXT_STEPS.map((t) => <li key={t}>{t}</li>)}
+              </ol>
+            </div>
           </div>
-            </>
-          )}
+          </>
         </div>
 
         <p className="sr-only" role="status" aria-live="polite">{live}</p>

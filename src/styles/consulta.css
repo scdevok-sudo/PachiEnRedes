@@ -1,23 +1,12 @@
 /* Formulario "armá tu consulta". Panel ciruela medio sobre la sección ciruela: inputs en ciruela noche,
    foco y texto en blanco rosado; el lima queda solo en el botón principal. Transiciones solo con
    transform y opacity (+ visibility para el tab order). */
-.consulta { box-sizing: border-box; width: 100%; max-width: 640px; color: var(--blanco-rosado); }
+.consulta { box-sizing: border-box; width: 100%; color: var(--blanco-rosado); }
 .consulta :focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
-.consulta-nojs { margin: 0; color: var(--blanco-rosado); font-weight: 600; }
 
-/* Todas las capas comparten la celda: el alto lo marca la más alta, nunca cambia al avanzar */
-.consulta-stage { display: grid; min-height: 1070px; }
-/* El HTML prerenderizado solo trae el paso 1: estos mínimos reservan el alto del paso más alto (el 2, medido
-   entre 320 y 1920 px, con margen) para que al activarse el formulario la sección no se mueva (CLS 0).
-   Si se cambian opciones o textos del formulario hay que volver a medir (ver docs/formulario-setup.md). */
-@media (min-width: 360px) { .consulta-stage { min-height: 1015px; } }
-@media (min-width: 390px) { .consulta-stage { min-height: 915px; } }
-@media (min-width: 430px) { .consulta-stage { min-height: 865px; } }
-@media (min-width: 480px) { .consulta-stage { min-height: 840px; } }
-@media (min-width: 560px) { .consulta-stage { min-height: 790px; } }
-@media (min-width: 600px) { .consulta-stage { min-height: 745px; } }
-@media (min-width: 1024px) { .consulta-stage { min-height: 840px; } }
-@media (min-width: 1280px) { .consulta-stage { min-height: 760px; } }
+/* Todas las capas comparten la celda: el alto lo marca la más alta, nunca cambia al avanzar. Como el formulario
+   vive en el pop-up (solo cliente), ya no hace falta reservar alto en el HTML prerenderizado. */
+.consulta-stage { display: grid; }
 /* Cada capa dibuja su propio panel (ciruela medio con borde) y se alinea arriba: el panel se ajusta a su
    contenido, pero la celda reserva el alto del paso más alto y la sección no cambia al avanzar. */
 .consulta-step {

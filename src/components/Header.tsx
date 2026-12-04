@@ -47,7 +47,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <a className={WA} {...wa('header')}><WhatsAppIcon /></a>
-          <a className={`${CTA} inline-flex min-h-11 px-4 text-[15px] md:px-5`} href="#contacto" onClick={close}>Contactar</a>
+          <a className={`${CTA} inline-flex min-h-11 px-4 text-[15px] md:px-5`} href={whatsappLink()} target="_blank" rel="noopener" data-contact="header" onClick={close}>Contactar</a>
           <details ref={menu} className="menu md:hidden" onKeyDown={onKeyDown}>
             <summary className="flex min-h-11 cursor-pointer items-center rounded-full border border-linea-fuerte px-4 text-[15px] font-semibold">Menú</summary>
             <nav aria-label="Principal (menú)" className="absolute inset-x-0 top-[calc(100%+8px)] flex flex-col gap-1 rounded-[28px] border border-linea bg-noche p-4">
@@ -55,7 +55,7 @@ export function Header() {
                 <a key={l.href} className="flex min-h-12 items-center px-3" href={l.href} onClick={close}>{l.label}</a>
               ))}
               <div className="mt-2 grid grid-cols-2 gap-2">
-                <a className={`${CTA} flex min-h-12`} href="#contacto" onClick={close}>Contactar</a>
+                <a className={`${CTA} flex min-h-12`} href={whatsappLink()} target="_blank" rel="noopener" data-contact="menu" onClick={close}>Contactar</a>
                 <a className="btn btn-ghost flex min-h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-linea-fuerte font-semibold" {...wa('header')} aria-label="Escribime por WhatsApp (se abre en una pestaña nueva)" onClick={() => { track('whatsapp_click', { location: 'header' }); close() }}>
                   <WhatsAppIcon size={22} />WhatsApp
                 </a>

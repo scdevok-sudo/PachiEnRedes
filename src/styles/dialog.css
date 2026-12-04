@@ -1,0 +1,56 @@
+/* Pop-up de contacto (<dialog> nativo, ver ContactDialog.tsx). Panel ciruela medio; el lima queda solo en el
+   botón principal del formulario. En mobile ocupa toda la pantalla. */
+html.dlg-open { overflow: hidden; scrollbar-gutter: stable; }
+
+.contact-dialog {
+  box-sizing: border-box; padding: 0; border: 0; margin: auto; color: var(--blanco-rosado); background: var(--ciruela-medio);
+  width: min(640px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - 48px); overflow: auto; overscroll-behavior: contain;
+  border-radius: 22px; box-shadow: inset 0 0 0 1px var(--linea), 0 30px 80px -24px rgb(33 2 9 / .8);
+}
+.contact-dialog::backdrop { background: rgb(33 2 9 / .72); }
+.contact-panel { box-sizing: border-box; padding: clamp(20px, 3vw, 36px); }
+.contact-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.contact-head h2 { margin: 6px 0 0; font: 400 clamp(24px, 3vw, 30px)/1.15 var(--display); text-wrap: balance; }
+.contact-head h2:focus { outline: none; }
+.contact-close {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  color: var(--blanco-rosado); background: transparent; border: 1.5px solid var(--linea-fuerte); border-radius: 50%;
+  transition: background-color .2s ease, color .2s ease;
+}
+.contact-close:focus-visible { outline: 2px solid var(--blanco-rosado); outline-offset: 3px; }
+.contact-loading { margin: 0; color: var(--suave); }
+.contact-loading a { color: var(--blanco-rosado); text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .contact-close:hover { background: var(--blanco-rosado); color: var(--ciruela); } }
+
+/* El panel ya es el contenedor: los pasos del formulario van sin caja propia */
+.contact-panel .consulta-step { padding: 0; background: none; box-shadow: none; border-radius: 0; }
+
+@media (max-width: 767px) {
+  .contact-dialog { width: 100%; height: 100%; max-height: none; margin: 0; border-radius: 0; box-shadow: none; }
+  .contact-panel { min-height: 100%; }
+}
+
+/* Apertura con escala 0,96 a 1 y fondo con blur leve: solo en desktop y sin reduced-motion */
+@keyframes dlgIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes dlgFade { from { opacity: 0; } to { opacity: 1; } }
+@media (min-width: 768px) {
+  .contact-dialog::backdrop { backdrop-filter: blur(6px); }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .contact-dialog[open] { animation: dlgIn .24s var(--ease-out) both; }
+  .contact-dialog[open]::backdrop { animation: dlgFade .24s ease-out both; }
+}
+
+/* Pantalla de éxito: el tilde se dibuja. Sin animación (reduced-motion o sin soporte) queda dibujado. */
+.done-check { display: block; margin-bottom: 4px; }
+.done-ring, .done-tick { stroke-dasharray: 1; stroke-dashoffset: 0; stroke-linecap: round; stroke-linejoin: round; }
+.done-ring { stroke: var(--linea-fuerte); stroke-width: 2.5; }
+.done-tick { stroke: var(--blanco-rosado); stroke-width: 3.5; }
+@keyframes tickDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .consulta-done[data-pos='active'] .done-ring { animation: tickDraw .6s var(--ease-out) both; }
+  .consulta-done[data-pos='active'] .done-tick { animation: tickDraw .45s .35s var(--ease-out) both; }
+}
+.consulta-next { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--linea); }
+.consulta-next-title { margin: 0; font: 400 22px/1.2 var(--display); }
+.consulta-next ol { margin: 0; padding-left: 22px; color: var(--suave); font-size: 15px; display: flex; flex-direction: column; gap: 8px; }

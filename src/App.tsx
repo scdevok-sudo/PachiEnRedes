@@ -4,6 +4,7 @@ import { useScrollFallback } from './lib/useScrollFallback'
 import { BackToTop } from './components/BackToTop'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
+import { ContactDialog } from './components/ContactDialog'
 import { Faq } from './components/Faq'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
@@ -37,6 +38,7 @@ export default function App() {
       </main>
       <Footer />
       <BackToTop />
+      <ContactDialog />
     </div>
   )
 }

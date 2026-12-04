@@ -1,5 +1,6 @@
 import { useEffect, type CSSProperties } from 'react'
 import { heroImage } from '../data/hero-image'
+import { whatsappLink } from '../lib/consulta'
 import { site } from '../data/site'
 import avif640 from '../assets/hero/paz-hero-640.avif'
 import avif960 from '../assets/hero/paz-hero-960.avif'
@@ -43,7 +44,7 @@ export function Hero() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a className="btn btn-lima inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold bg-lima text-ciruela" href="#contacto">
+            <a className="btn btn-lima inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold bg-lima text-ciruela" href={whatsappLink()} target="_blank" rel="noopener" data-contact="hero">
               Contactar
             </a>
             <a className="btn btn-ghost inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold border-[1.5px] border-linea-fuerte text-rosado" href="#metodo">
