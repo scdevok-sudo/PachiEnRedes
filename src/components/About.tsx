@@ -29,9 +29,6 @@ export function About() {
               </div>
             ))}
           </dl>
-          <p className="mt-6 mb-0 max-w-[760px] text-[17px] text-suave-ink">
-            Mi recorrido profesional combina planificación, estrategia, gestión de redes sociales, producción de contenidos y análisis de métricas.
-          </p>
         </div>
 
         <div className="flex flex-wrap items-start gap-x-[72px] gap-y-12">
@@ -44,29 +41,33 @@ export function About() {
               Soy Paz. Me interesa lo que pasa <em>antes</em> de comunicar.
             </KTitle>
             <div className="flex max-w-[620px] flex-col gap-4 text-[18px]">
-              {BIO.map((p) => <p key={p} className="m-0">{p}</p>)}
+              <p className="m-0">{BIO[0]}</p>
+              <details className="more">
+                <summary className="navlink cursor-pointer text-[15px] font-semibold">Leer más</summary>
+                <div className="mt-3 flex flex-col gap-4">
+                  <p className="m-0 text-[17px] text-suave-ink">Mi recorrido profesional combina planificación, estrategia, gestión de redes sociales, producción de contenidos y análisis de métricas.</p>
+                  {BIO.slice(1).map((p) => <p key={p} className="m-0">{p}</p>)}
+                  <div className="flex flex-col gap-4 border-t border-linea-clara pt-6">
+                    <h3 className="m-0 text-[13px] font-semibold tracking-[0.18em] uppercase">Formación académica</h3>
+                    <p className="m-0">
+                      <strong className="font-semibold">Tecnicatura Superior Universitaria en Comunicación Digital</strong>
+                      <br />Universidad Nacional de La Plata. Finalizada.
+                    </p>
+                    <p className="m-0">
+                      <strong className="font-semibold">Licenciatura en Comunicación Social</strong>
+                      <br />Universidad Nacional de La Plata. En curso desde 2023.
+                    </p>
+                  </div>
+                  <p className="m-0 font-display text-[22px] leading-[1.3]">
+                    Creé Balance junto a dos colegas, una agencia que integra comunicación, marketing, estrategia de marca y tecnología para acompañar a empresas, instituciones, organizaciones y profesionales.
+                  </p>
+                </div>
+              </details>
             </div>
 
-            <div className="flex max-w-[620px] flex-col gap-4 border-t border-linea-clara pt-6">
-              <h3 className="m-0 text-[13px] font-semibold tracking-[0.18em] uppercase">Formación académica</h3>
-              <p className="m-0">
-                <strong className="font-semibold">Tecnicatura Superior Universitaria en Comunicación Digital</strong>
-                <br />Universidad Nacional de La Plata. Finalizada.
-              </p>
-              <p className="m-0">
-                <strong className="font-semibold">Licenciatura en Comunicación Social</strong>
-                <br />Universidad Nacional de La Plata. En curso desde 2023.
-              </p>
-            </div>
-
-            <div className="flex max-w-[620px] flex-col items-start gap-4 rounded-[20px] border border-linea-clara p-6">
-              <p className="m-0 font-display text-[22px] leading-[1.3]">
-                Creé Balance junto a dos colegas, una agencia que integra comunicación, marketing, estrategia de marca y tecnología para acompañar a empresas, instituciones, organizaciones y profesionales.
-              </p>
-              <a className="navlink font-semibold" href={balanceHref} target="_blank" rel="noopener">
-                Conocé mi agencia<span className="sr-only"> (se abre en una pestaña nueva)</span>
-              </a>
-            </div>
+            <a className="navlink font-semibold" href={balanceHref} target="_blank" rel="noopener">
+              Conocé mi agencia<span className="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
 
             {cv.available && (
               <a className="btn btn-solid inline-flex min-h-14 items-center self-start rounded-full bg-ciruela px-8 text-[17px] font-semibold text-rosado" href={cv.href} download>

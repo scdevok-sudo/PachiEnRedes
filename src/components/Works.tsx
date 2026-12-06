@@ -47,6 +47,11 @@ function WindowContent({ work, animated }: { work: Work; animated: boolean }) {
           <dd className="m-0 text-suave">{text}</dd>
         </Row>
       ))}
+      <Row {...(animated ? { variants: rowV } : {})}>
+        <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+          {work.areas.map((a) => <li key={a} className="rounded-full border border-linea px-3 py-1 text-[13px] text-suave">{a}</li>)}
+        </ul>
+      </Row>
       {work.role && (
         <Row {...(animated ? { variants: rowV } : {})}>
           <dd className="m-0 border-t border-linea pt-4 font-display text-[20px] text-rosado italic">{work.role}</dd>
@@ -106,9 +111,6 @@ function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProp
           <span className="text-[12px] font-semibold tracking-[0.18em] text-suave" aria-hidden="true">{work.n} / {String(works.length).padStart(2, '0')}</span>
           <h3 id={titleId} className="m-0 font-display text-[clamp(22px,2.4vw,28px)] leading-[1.15] font-normal">{work.name}</h3>
           <p className="m-0 text-[15px] text-suave">{work.subtitle}</p>
-          <ul className="m-0 mt-1 flex list-none flex-wrap gap-2 p-0">
-            {work.areas.map((a) => <li key={a} className="rounded-full border border-linea px-3 py-1 text-[13px] text-suave">{a}</li>)}
-          </ul>
         </div>
         <button
           ref={btn}
@@ -152,8 +154,8 @@ function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProp
 }
 
 export function Works() {
-  // Como en la maqueta: la primera ventana arranca abierta. En desktop quedan varias abiertas;
-  // en mobile (< 768 px) es un acordeón exclusivo.
+  // La primera ventana arranca abierta en desktop (el HTML prerenderizado la trae así; en mobile se cierra al montar).
+  // En desktop pueden quedar varias abiertas; en mobile (< 768 px) es un acordeón exclusivo.
   const [open, setOpen] = useState<Record<string, boolean>>({ [works[0].id]: true })
   const exclusive = useMedia('(max-width: 767px)')
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
@@ -188,13 +190,10 @@ export function Works() {
     return () => { alive = false; window.removeEventListener('scroll', onScroll) }
   }, [])
 
-  // Al pasar a mobile con varias abiertas se deja solo la primera.
+  // En mobile (acordeón exclusivo) todas arrancan cerradas; en desktop queda abierta la primera.
   useEffect(() => {
     if (!exclusive) return
-    setOpen((o) => {
-      const ids = works.map((w) => w.id).filter((id) => o[id])
-      return ids.length > 1 ? { [ids[0]]: true } : o
-    })
+    setOpen((o) => (Object.values(o).some(Boolean) ? {} : o))
   }, [exclusive])
 
   const toggle = useCallback((id: string) => {
@@ -234,7 +233,14 @@ export function Works() {
               </KTitle>
             </div>
             <div className="flex max-w-[620px] flex-col gap-4 text-[18px] text-suave">
-              {worksIntro.map((p) => <p key={p} className="m-0">{p}</p>)}
+              <p className="m-0">{worksIntro[0]}</p>
+              <details className="more">
+                <summary className="navlink cursor-pointer text-[15px] font-semibold">Leer más</summary>
+                <div className="mt-3 flex flex-col gap-4">
+                  {worksIntro.slice(1).map((p) => <p key={p} className="m-0">{p}</p>)}
+                  <p className="m-0">{worksClosing}</p>
+                </div>
+              </details>
             </div>
           </div>
           <div ref={list} className="flex flex-col gap-3" onKeyDown={onListKeyDown}>
@@ -250,7 +256,6 @@ export function Works() {
               />
             ))}
           </div>
-          <p className="m-0 max-w-[820px] font-display text-[clamp(22px,2.4vw,30px)] leading-[1.25] text-balance">{worksClosing}</p>
         </div>
         {fine && !reduced && <WorksCursor work={hovered} active={!!hovered} />}
       </section>

@@ -20,10 +20,13 @@ export function Contact() {
               </KTitle>
             </div>
             <div className="flex max-w-[560px] flex-col gap-4 text-[18px] text-suave">
-              <p className="m-0">
-                Si sentís que tu comunicación necesita una dirección, si estás por iniciar un proyecto o si querés encontrar nuevas oportunidades para tu marca u organización, me gustaría conocerlo.
-              </p>
               <p className="m-0">Contame un poco sobre tu proyecto y qué estás buscando. A partir de ahí, podemos pensar el próximo paso.</p>
+              <details className="more">
+                <summary className="navlink cursor-pointer text-[15px] font-semibold">Leer más</summary>
+                <p className="mt-3 mb-0">
+                  Si sentís que tu comunicación necesita una dirección, si estás por iniciar un proyecto o si querés encontrar nuevas oportunidades para tu marca u organización, me gustaría conocerlo.
+                </p>
+              </details>
             </div>
             <a
               className="btn btn-lima inline-flex min-h-14 items-center self-start rounded-full bg-lima px-8 text-[17px] font-semibold text-ciruela"
