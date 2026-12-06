@@ -83,9 +83,60 @@ function magnet() {
   })
 }
 
+/** Vista previa en Servicios: al pasar el puntero por una fila, una ventanita junto al cursor muestra para quién es y el
+    resultado. El texto sale del propio HTML (el desplegable "Ver detalle"), no se duplica. Decorativa (aria-hidden): quien
+    no usa mouse tiene el mismo contenido en el desplegable. Solo puntero fino; en mobile y sin JS no existe. */
+function peek() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+  const rows = document.querySelectorAll<HTMLElement>('.svc')
+  if (!rows.length) return
+  const card = document.createElement('div')
+  card.className = 'peek'
+  card.setAttribute('aria-hidden', 'true')
+  const bar = document.createElement('div')
+  bar.className = 'peek-bar'
+  bar.innerHTML = '<i></i><i></i><i></i>'
+  const forEl = document.createElement('p')
+  forEl.className = 'peek-for'
+  const resEl = document.createElement('p')
+  resEl.className = 'peek-res'
+  card.append(bar, forEl, resEl)
+  document.body.append(card)
+  let tx = 0, ty = 0, x = 0, y = 0, raf = 0, on = false
+  const place = () => {
+    const w = card.offsetWidth, h = card.offsetHeight
+    const px = Math.min(x + 28, window.innerWidth - w - 16)
+    const py = Math.min(Math.max(y - h / 2, 12), window.innerHeight - h - 12)
+    card.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`
+  }
+  const loop = () => {
+    x += (tx - x) * 0.22
+    y += (ty - y) * 0.22
+    place()
+    raf = on || Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3 ? requestAnimationFrame(loop) : 0
+  }
+  rows.forEach((row) => {
+    row.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || row.querySelector('details')?.open) return
+      forEl.textContent = row.querySelector('.svc-for')?.textContent ?? ''
+      resEl.textContent = row.querySelector('.svc-res')?.textContent ?? ''
+      tx = x = e.clientX
+      ty = y = e.clientY
+      place()
+      on = true
+      card.dataset.on = 'true'
+      if (!raf) raf = requestAnimationFrame(loop)
+    })
+    row.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY })
+    row.addEventListener('pointerleave', () => { on = false; delete card.dataset.on })
+    row.addEventListener('toggle', () => { on = false; delete card.dataset.on }, true)
+  })
+}
+
 export function init() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   marquee()
   counters()
   magnet()
+  peek()
 }

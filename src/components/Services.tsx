@@ -63,9 +63,9 @@ export function Services() {
                   <details className="fold">
                     <summary className="navlink cursor-pointer text-[15px] font-semibold">Ver detalle<span className="sr-only"> de {s.title}</span></summary>
                     <div className="mt-4 flex flex-col gap-5 text-[17px]">
-                      <p className="m-0 font-semibold">{s.forWho}</p>
+                      <p className="svc-for m-0 font-semibold">{s.forWho}</p>
                       {s.description.map((p) => <p key={p} className="m-0">{p}</p>)}
-                      <p className="m-0">
+                      <p className="svc-res m-0">
                         <strong className="font-semibold">El resultado:</strong> {s.result}
                       </p>
                       <p className="m-0 font-semibold">{s.includesLabel}</p>

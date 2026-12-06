@@ -1,0 +1,20 @@
+/* Ideas de movimiento de la fase C. Todo es aditivo: sin JS o con reduced-motion el contenido se ve completo. */
+
+/* Vista previa de Servicios (src/lib/extras.ts): una ventanita que sigue al cursor. Solo puntero fino. */
+.peek { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .peek {
+    display: block; position: fixed; left: 0; top: 0; z-index: 30; width: 300px; box-sizing: border-box; padding: 0 16px 16px;
+    pointer-events: none; will-change: transform; opacity: 0; visibility: hidden;
+    background: var(--ciruela-medio); color: var(--blanco-rosado); border: 1px solid var(--linea); border-radius: 16px;
+    box-shadow: 0 22px 44px -14px rgb(33 2 9 / .6); font-size: 14px; line-height: 1.45;
+    transition: opacity .18s ease-out, visibility 0s linear .18s;
+  }
+  .peek[data-on='true'] { opacity: 1; visibility: visible; transition: opacity .18s ease-out; }
+  .peek-bar { display: flex; gap: 6px; padding: 12px 0 10px; }
+  .peek-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--linea-fuerte); }
+  .peek-bar i:first-child { background: var(--blanco-rosado); }
+  .peek p { margin: 0; }
+  .peek-for { font-weight: 600; margin-bottom: 8px !important; }
+  .peek-res { color: var(--suave); }
+}
