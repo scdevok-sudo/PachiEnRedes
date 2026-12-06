@@ -38,13 +38,17 @@ export function Hero() {
           <p className="m-0 max-w-[560px] font-display text-[clamp(22px,2.4vw,30px)] leading-[1.2] text-balance text-rosado">
             Tu marca tiene algo propio. Hagamos que se sepa.
           </p>
-          <div className="flex max-w-[520px] flex-col gap-4 text-[clamp(16px,1.5vw,18px)] font-light text-suave">
-            <p className="m-0">
-              Cada marca y organización tiene algo que la hace diferente. Mi trabajo es descubrirlo, darle dirección y convertirlo en una comunicación con identidad, estrategia y creatividad.
-            </p>
-            <p className="m-0">
-              Analizo, planifico y desarrollo estrategias de comunicación que conectan lo que una organización es con lo que necesita transmitir.
-            </p>
+          <div className="flex max-w-[520px] flex-col gap-3 text-[clamp(16px,1.5vw,18px)] font-light text-suave">
+            <p className="m-0">Cada marca y organización tiene algo que la hace diferente.</p>
+            <details className="more">
+              <summary className="navlink cursor-pointer text-[15px] font-semibold">Leer más</summary>
+              <div className="mt-3 flex flex-col gap-4">
+                <p className="m-0">Mi trabajo es descubrirlo, darle dirección y convertirlo en una comunicación con identidad, estrategia y creatividad.</p>
+                <p className="m-0">
+                  Analizo, planifico y desarrollo estrategias de comunicación que conectan lo que una organización es con lo que necesita transmitir.
+                </p>
+              </div>
+            </details>
           </div>
           <div className="flex flex-wrap gap-3">
             <a className="btn btn-lima inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold bg-lima text-ciruela" href={whatsappLink()} target="_blank" rel="noopener" data-contact="hero" data-magnet>
