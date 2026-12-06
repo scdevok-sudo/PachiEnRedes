@@ -12,6 +12,15 @@ const QUESTIONS = [
 const VISIBLE = 2
 const CLOSING = 'A veces, el problema no es la falta de contenido, de canales o de presencia. Es que todavía no encontramos qué queremos comunicar, a quién y para qué.'
 
+/* Burbuja de chat. Sin JS o con reduced-motion se ve completa; extras.ts las va "escribiendo" con el scroll. */
+function Bubble({ text }: { text: string }) {
+  return (
+    <li className="bubble" data-bubble>
+      <span className="b-text">{text}</span>
+    </li>
+  )
+}
+
 export function Situations() {
   return (
     <section id="situaciones" aria-labelledby="situaciones-t" className="stack claro bg-rosado text-ciruela">
@@ -23,24 +32,22 @@ export function Situations() {
               Situaciones que quizás te resulten <em>familiares</em>.
             </KTitle>
           </div>
-          <div className="flex flex-col">
-            <ul className="m-0 flex list-none flex-col p-0">
-              {QUESTIONS.slice(0, VISIBLE).map((q) => (
-                <li key={q} className="border-t border-linea-clara py-5 font-display text-[clamp(20px,2vw,24px)] leading-[1.3]">{q}</li>
-              ))}
+          <div className="flex flex-col gap-5">
+            <ul className="chat m-0 flex list-none flex-col gap-3 p-0">
+              {QUESTIONS.slice(0, VISIBLE).map((q) => <Bubble key={q} text={q} />)}
             </ul>
-            <details className="more border-t border-linea-clara pt-4">
+            <details className="more">
               <summary className="navlink cursor-pointer text-[15px] font-semibold">Ver las otras situaciones</summary>
-              <ul className="m-0 mt-2 flex list-none flex-col p-0">
-                {QUESTIONS.slice(VISIBLE).map((q) => (
-                  <li key={q} className="border-t border-linea-clara py-5 font-display text-[clamp(20px,2vw,24px)] leading-[1.3] first:border-t-0 last:border-b">{q}</li>
-                ))}
+              <ul className="chat m-0 mt-4 flex list-none flex-col gap-3 p-0">
+                {QUESTIONS.slice(VISIBLE).map((q) => <Bubble key={q} text={q} />)}
               </ul>
               <p className="mt-6 mb-0 font-display text-[clamp(22px,2.6vw,32px)] leading-[1.2] text-balance">{CLOSING}</p>
             </details>
+            <p className="bubble bubble-out m-0 self-end" data-bubble>
+              <span className="b-text">Ahí es donde empieza mi trabajo</span>
+            </p>
           </div>
         </div>
-        <p className="m-0 text-[clamp(20px,2.2vw,26px)] font-display">Ahí es donde empieza mi trabajo</p>
       </div>
     </section>
   )

@@ -133,10 +133,41 @@ function peek() {
   })
 }
 
+/** Situaciones como conversación: cada burbuja que todavía no se vio muestra "escribiendo…" y después aparece su texto.
+    Solo cambia opacity y transform sobre cajas que ya ocupan su lugar (CLS 0). Las burbujas visibles al cargar no se
+    tocan, así que no hay parpadeo; sin este código (o con reduced-motion) todas se ven completas. */
+function chat() {
+  const bubbles = Array.from(document.querySelectorAll<HTMLElement>('[data-bubble]'))
+  if (!bubbles.length) return
+  const vh = window.innerHeight
+  const pending = bubbles.filter((b) => {
+    const r = b.getBoundingClientRect()
+    return r.height === 0 || r.top > vh
+  })
+  pending.forEach((b) => { b.dataset.chat = 'pre' })
+  let chain: Promise<void> = Promise.resolve()
+  const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue
+      io.unobserve(e.target)
+      const b = e.target as HTMLElement
+      chain = chain.then(async () => {
+        b.dataset.chat = 'typing'
+        await wait(650)
+        b.dataset.chat = 'done'
+        await wait(180)
+      })
+    }
+  }, { threshold: 0.6, rootMargin: '0px 0px -8% 0px' })
+  pending.forEach((b) => io.observe(b))
+}
+
 export function init() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   marquee()
   counters()
   magnet()
   peek()
+  chat()
 }
