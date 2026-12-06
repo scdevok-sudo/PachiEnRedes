@@ -10,9 +10,9 @@
    llegar de golpe a una sección (anclas, scroll rápido); una vez renderizada, `auto` recuerda el alto real. */
 .cv-auto { content-visibility: auto; contain-intrinsic-size: auto var(--cv, 900px); }
 /* Ajuste lineal sobre las medidas: alto ≈ A + B·ancho. A ya descuenta los 32 px de padding superior de .stack. */
-.cv-method { --cv: calc(5298px - 640vw); } .cv-services { --cv: calc(5418px - 618vw); } .cv-about { --cv: calc(4251px - 420vw); } .cv-faq { --cv: 868px; }
-@media (min-width: 768px) { .cv-method { --cv: calc(1750px + 39.4vw); } .cv-services { --cv: calc(2496px - 28vw); } .cv-about { --cv: calc(3051px - 135vw); } .cv-faq { --cv: 768px; } }
-@media (min-width: 1024px) { .cv-about { --cv: calc(1853px - 18vw); } }
+.cv-method { --cv: max(1588px, calc(2648px - 260vw)); } .cv-services { --cv: max(1198px, calc(2004px - 177vw)); } .cv-about { --cv: 1478px; } .cv-faq { --cv: max(768px, calc(1608px - 200vw)); }
+@media (min-width: 768px) { .cv-method { --cv: calc(973px + 47vw); } .cv-services { --cv: 1150px; } .cv-about { --cv: 1290px; } .cv-faq { --cv: 768px; } }
+@media (min-width: 1024px) { .cv-about { --cv: calc(522px + 31vw); } }
 
 /* "Leer más" y desplegables: marcador propio */
 .more summary, .fold summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; }
