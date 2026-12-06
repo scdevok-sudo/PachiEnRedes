@@ -28,7 +28,14 @@ export function Services() {
             </KTitle>
           </div>
           <div className="flex flex-col gap-4 text-[18px] text-suave-ink">
-            {servicesIntro.map((p) => <p key={p} className="m-0">{p}</p>)}
+            <p className="m-0">{servicesIntro[0]}</p>
+            <details className="more">
+              <summary className="navlink cursor-pointer text-[15px] font-semibold">Leer más</summary>
+              <div className="mt-3 flex flex-col gap-4">
+                {servicesIntro.slice(1).map((p) => <p key={p} className="m-0">{p}</p>)}
+                <p className="m-0">{servicesClosing}</p>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -52,15 +59,16 @@ export function Services() {
                     </svg>
                   </a>
                 </div>
-                <div className="svc-body flex flex-col gap-5">
-                  <p className="m-0 font-semibold">{s.forWho}</p>
-                  {s.description.map((p) => <p key={p} className="m-0">{p}</p>)}
-                  <p className="m-0">
-                    <strong className="font-semibold">El resultado:</strong> {s.result}
-                  </p>
+                <div className="svc-body">
                   <details className="fold">
-                    <summary className="navlink cursor-pointer text-[15px] font-semibold">{s.includesLabel}</summary>
+                    <summary className="navlink cursor-pointer text-[15px] font-semibold">Ver detalle<span className="sr-only"> de {s.title}</span></summary>
                     <div className="mt-4 flex flex-col gap-5 text-[17px]">
+                      <p className="m-0 font-semibold">{s.forWho}</p>
+                      {s.description.map((p) => <p key={p} className="m-0">{p}</p>)}
+                      <p className="m-0">
+                        <strong className="font-semibold">El resultado:</strong> {s.result}
+                      </p>
+                      <p className="m-0 font-semibold">{s.includesLabel}</p>
                       {s.groupsIntro && <p className="m-0">{s.groupsIntro}</p>}
                       {s.groups.map((g, k) => <Group key={k} g={g} />)}
                       {s.resultMore?.map((p) => <p key={p} className="m-0">{p}</p>)}
@@ -72,7 +80,6 @@ export function Services() {
           ))}
         </ul>
 
-        <p className="m-0 max-w-[820px] font-display text-[clamp(22px,2.4vw,30px)] leading-[1.25] text-balance">{servicesClosing}</p>
       </div>
     </section>
   )

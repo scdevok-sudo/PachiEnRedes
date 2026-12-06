@@ -15,7 +15,13 @@ export function Method() {
             </KTitle>
           </div>
           <div className="flex max-w-[620px] flex-col gap-4 text-[18px] text-suave">
-            {methodIntro.map((p) => <p key={p} className="m-0">{p}</p>)}
+            <p className="m-0">{methodIntro[0]}</p>
+            <details className="more">
+              <summary className="navlink cursor-pointer text-[15px] font-semibold">Leer más</summary>
+              <div className="mt-3 flex flex-col gap-4">
+                {methodIntro.slice(1).map((p) => <p key={p} className="m-0">{p}</p>)}
+              </div>
+            </details>
           </div>
         </div>
 
@@ -27,16 +33,16 @@ export function Method() {
                 <div className="flex max-w-[680px] min-w-0 flex-col gap-4">
                   <h3 className="m-0 font-display text-[clamp(30px,3.4vw,40px)] leading-[1.1] font-normal">{s.name}</h3>
                   <p className="m-0 font-display text-[22px] italic text-suave">{s.lead}</p>
-                  <p className="m-0 text-[18px]">{s.intro}</p>
                   <details className="more">
                     <summary className="navlink cursor-pointer text-[15px] font-semibold">Leer más</summary>
                     <div className="mt-3 flex flex-col gap-4 text-[18px]">
+                      <p className="m-0">{s.intro}</p>
                       {s.more.map((p) => <p key={p} className="m-0">{p}</p>)}
+                      <p className="m-0 border-l-2 border-linea-fuerte pl-4 text-[17px] text-suave">
+                        <strong className="font-semibold text-rosado">Qué obtenemos:</strong> {s.gets}
+                      </p>
                     </div>
                   </details>
-                  <p className="m-0 border-l-2 border-linea-fuerte pl-4 text-[17px] text-suave">
-                    <strong className="font-semibold text-rosado">Qué obtenemos:</strong> {s.gets}
-                  </p>
                 </div>
               </div>
             </li>
