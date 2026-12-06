@@ -1,5 +1,6 @@
 import { track } from '../lib/analytics'
 import { whatsappLink } from '../lib/consulta'
+import { NECESIDADES, STEP_TITLES } from '../data/form'
 import { balanceHref, email, linkedinHref, site } from '../data/site'
 import { Eyebrow } from './Eyebrow'
 import { KTitle } from './KTitle'
@@ -11,7 +12,7 @@ export function Contact() {
   return (
     <section id="contacto" aria-labelledby="contacto-t" className="stack stack-end bg-ciruela text-rosado">
       <div className="wrap flex flex-col gap-[clamp(40px,6vw,72px)]">
-        <div className="grid items-start gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4">
               <Eyebrow className="text-suave">Contacto</Eyebrow>
@@ -19,25 +20,50 @@ export function Contact() {
                 Tu marca tiene algo propio. Empecemos por descubrir cómo <em>comunicarlo</em>.
               </KTitle>
             </div>
-            <div className="flex max-w-[560px] flex-col gap-4 text-[18px] text-suave">
-              <p className="m-0">Contame un poco sobre tu proyecto y qué estás buscando. A partir de ahí, podemos pensar el próximo paso.</p>
-              <details className="more">
-                <summary className="navlink cursor-pointer text-[15px] font-semibold">Leer más</summary>
-                <p className="mt-3 mb-0">
-                  Si sentís que tu comunicación necesita una dirección, si estás por iniciar un proyecto o si querés encontrar nuevas oportunidades para tu marca u organización, me gustaría conocerlo.
-                </p>
-              </details>
+            <div className="flex max-w-[600px] flex-col gap-5">
+              <div className="bubble bubble-dark text-[18px]">
+                <p className="m-0">Contame un poco sobre tu proyecto y qué estás buscando. A partir de ahí, podemos pensar el próximo paso.</p>
+                <details className="more mt-3 text-[17px] text-suave">
+                  <summary className="navlink cursor-pointer text-[15px] font-semibold">Leer más</summary>
+                  <p className="mt-3 mb-0">
+                    Si sentís que tu comunicación necesita una dirección, si estás por iniciar un proyecto o si querés encontrar nuevas oportunidades para tu marca u organización, me gustaría conocerlo.
+                  </p>
+                </details>
+              </div>
+              {/* Respuestas rápidas: abren el pop-up con la necesidad ya elegida. Sin JS son enlaces a WhatsApp con ese mensaje. */}
+              <div role="group" aria-label={STEP_TITLES[1]} className="flex flex-col items-end gap-2">
+                <p className="m-0 text-[13px] font-semibold tracking-[0.18em] text-suave uppercase">{STEP_TITLES[1]}</p>
+                <ul className="m-0 flex list-none flex-wrap justify-end gap-2 p-0">
+                  {NECESIDADES.slice(0, 6).map((n) => (
+                    <li key={n.value}>
+                      <a
+                        className="quick"
+                        href={whatsappLink({ necesidades: [n.value] })}
+                        target="_blank"
+                        rel="noopener"
+                        data-contact="contacto-respuesta"
+                        data-necesidad={n.value}
+                      >
+                        {n.value}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="composer">
+                <span className="composer-text" aria-hidden="true">Hola Paz, quiero contarte sobre mi proyecto</span>
+                <a
+                  className="btn btn-lima inline-flex min-h-12 flex-none items-center rounded-full bg-lima px-7 text-[17px] font-semibold text-ciruela"
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener"
+                  data-contact="contacto"
+                  data-magnet
+                >
+                  Contactar
+                </a>
+              </div>
             </div>
-            <a
-              className="btn btn-lima inline-flex min-h-14 items-center self-start rounded-full bg-lima px-8 text-[17px] font-semibold text-ciruela"
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener"
-              data-contact="contacto"
-              data-magnet
-            >
-              Contactar
-            </a>
           </div>
 
           <ul className="m-0 flex list-none flex-col gap-1 p-0 lg:pt-14">

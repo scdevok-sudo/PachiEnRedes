@@ -14,10 +14,12 @@ const ORDER: Step[] = [1, 2, 3]
    Los 3 pasos (y la confirmación) están siempre en el DOM apilados en la misma celda de una grilla:
    el pop-up toma el alto del más alto y no cambia al avanzar. Los que no están activos van con `inert` y
    visibility hidden. `onDone` avisa al pop-up que la consulta se envió (para limpiar el formulario al cerrar). */
-export function ConsultaForm({ onDone }: { onDone?: () => void }) {
+export function ConsultaForm({ onDone, initialNecesidad }: { onDone?: () => void; initialNecesidad?: string }) {
   const uid = useId().replace(/:/g, '')
-  const [data, setData] = useState<ConsultaData>(emptyConsulta)
-  const [step, setStep] = useState<Step>(1)
+  // Una respuesta rápida de Contacto ya contesta el paso 1: el formulario arranca con esa necesidad y en el paso 2.
+  const preset = initialNecesidad && NECESIDADES.some((n) => n.value === initialNecesidad) ? initialNecesidad : ''
+  const [data, setData] = useState<ConsultaData>(preset ? { ...emptyConsulta, necesidades: [preset] } : emptyConsulta)
+  const [step, setStep] = useState<Step>(preset ? 2 : 1)
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<Status>('idle')
 

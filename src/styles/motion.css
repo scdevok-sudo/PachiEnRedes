@@ -44,3 +44,26 @@
 }
 @keyframes typingDots { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 @keyframes bubbleText { from { opacity: 0; } to { opacity: 1; } }
+
+/* Contacto como mensaje: burbuja de Paz, respuestas rápidas y una barra de redacción. */
+.bubble-dark { background: var(--ciruela-medio); border-color: var(--linea); color: var(--blanco-rosado); font-family: var(--body); }
+.quick {
+  display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 8px 18px; border-radius: 999px;
+  border: 1.5px solid var(--linea-fuerte); color: var(--blanco-rosado); font-size: 15px; font-weight: 600; line-height: 1.25; text-decoration: none;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.quick:hover { background: var(--blanco-rosado); border-color: var(--blanco-rosado); color: var(--ciruela); }
+.quick:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
+.composer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 6px 22px; border-radius: 999px;
+  border: 1.5px solid var(--linea-fuerte);
+}
+.composer-text { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--suave); font-size: 16px; }
+@media (max-width: 480px) { .composer { padding-left: 16px; } .composer-text { font-size: 14px; } }
+/* La frase se escribe sola cuando la barra entra en pantalla (scroll-driven; sin soporte queda escrita). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .composer-text { animation: composeIn linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+  }
+}
+@keyframes composeIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
