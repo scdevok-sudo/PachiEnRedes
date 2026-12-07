@@ -14,6 +14,27 @@ function siteMeta(): Plugin {
   }
 }
 
+// En dev no hay prerender: /privacidad se arma al vuelo con el mismo documento que genera el build.
+function devPrivacy(): Plugin {
+  return {
+    name: 'dev-privacy',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        if (!/^\/privacidad\/?(\?.*)?$/.test(req.url ?? '')) return next()
+        try {
+          const m = await server.ssrLoadModule('/src/entry-server.tsx')
+          const assetLinks = ['<link rel="stylesheet" href="/src/styles/index.css" />']
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.end(m.buildPrivacyDocument({ body: m.renderPrivacy(), assetLinks }))
+        } catch (e) {
+          next(e)
+        }
+      })
+    },
+  }
+}
+
 // Precarga las fuentes que pintan el primer viewport (título y texto).
 // Vite hashea los archivos, así que se buscan en el bundle por nombre.
 function preloadFonts(): Plugin {
@@ -63,7 +84,7 @@ function preloadHeroImage(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), siteMeta(), preloadFonts(), preloadHeroImage()],
+  plugins: [react(), tailwindcss(), siteMeta(), devPrivacy(), preloadFonts(), preloadHeroImage()],
   // El botón del currículum aparece solo si existe public/cv-paz-frisenberg.pdf
   define: { __HAS_CV__: JSON.stringify(existsSync('public/cv-paz-frisenberg.pdf')) },
   build: { target: 'es2022' },
