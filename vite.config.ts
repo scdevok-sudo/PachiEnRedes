@@ -19,6 +19,13 @@ function devPrivacy(): Plugin {
   return {
     name: 'dev-privacy',
     apply: 'serve',
+    // preview: /privacidad redirige a /privacidad/ como en el servidor (sin esto muestra la portada)
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url !== '/privacidad') return next()
+        res.writeHead(301, { Location: '/privacidad/' }).end()
+      })
+    },
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         if (!/^\/privacidad\/?(\?.*)?$/.test(req.url ?? '')) return next()
