@@ -27,8 +27,7 @@
     "pendiente": "Logos originales en SVG (color, reversa y símbolo)"
   },
   "politicaPrivacidad": {
-    "confirmado": false,
-    "detectadoPorBuild": true,
-    "pendiente": "Política de privacidad, o confirmar que alcanza con la línea del formulario"
+    "confirmado": true,
+    "nota": "Texto aprobado, publicado en /privacidad/ (src/components/PrivacyPage.tsx)."
   }
 }

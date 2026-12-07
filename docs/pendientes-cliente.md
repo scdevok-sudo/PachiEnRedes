@@ -14,7 +14,7 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 - **Rangos de inversión del formulario**: ¿son por mes o por proyecto?, y si los quiere visibles así. Hasta que lo confirme el sitio solo dice "inversión aproximada".
 - **Foto para Sobre mí**: un retrato distinto del hero, según la dirección fotográfica del manual.
 - **Capturas de los proyectos**: opcionales y con permiso de cada cliente. Hoy las ventanas no llevan imágenes.
-- **Logos en SVG, licencia de Blacker Sans Text (o OK a EB Garamond) y política de privacidad.**
+- **Logos en SVG, y licencia de Blacker Sans Text (o OK a EB Garamond).**
 
 ## Fotos e imágenes
 
@@ -33,7 +33,7 @@ Los cuatro proyectos (Cruz del Sur Consultorios, Grow Prevención, Bye Henry 44 
 ## Textos
 
 - ~~Apellido confirmado~~: **recibido, es Frisenberg.**
-- **Política de privacidad o texto de uso de datos**: el formulario dice "Uso tus datos solo para responderte." y deja el enlace a la política como pendiente (`[Enlace a la política de privacidad: pendiente]`, en `placeholders.privacy` de `src/data/site.ts`). Hace falta el texto, o confirmar que alcanza con esa línea.
+- ~~Política de privacidad~~: **recibida y publicada** en `/privacidad/`, enlazada desde el pie y el paso 3 del formulario. Si cambia el texto, actualizar también la fecha (`privacy.updated` en `src/data/site.ts`).
 - **Textos nuevos del formulario**: los pasos, las preguntas y los mensajes (confirmación, errores, mensaje de WhatsApp) los redactó el desarrollo siguiendo el brief; Paz los tiene que aprobar. Están en `src/components/ConsultaForm.tsx` y `src/lib/consulta.ts`.
 - **Testimonios**: solo si tiene. Con nombre y permiso de quien lo dio.
 - **Métricas o cifras de prueba**: solo datos que ella confirme (por ejemplo, años de trabajo o cantidad de marcas). Si no hay, no se muestra ninguna.

@@ -105,7 +105,10 @@ curl -s https://staging.midominio.com/robots.txt        # debe decir Disallow: /
 # 3. Asset con hash: un año e immutable
 curl -sI https://staging.midominio.com/assets/$(curl -s https://staging.midominio.com/ | grep -oE 'index-[A-Za-z0-9_-]+\.js' | head -1) | grep -iE "cache-control|content-encoding"
 
-# 4. 404 propia
+# 4. Política de privacidad: /privacidad redirige a /privacidad/ (200)
+curl -sI -L https://staging.midominio.com/privacidad | grep -iE "HTTP/|location"
+
+# 5. 404 propia
 curl -s -o /dev/null -w "%{http_code}\n" https://staging.midominio.com/no-existe     # 404
 curl -s https://staging.midominio.com/no-existe | grep -o "<title>[^<]*</title>"
 ```

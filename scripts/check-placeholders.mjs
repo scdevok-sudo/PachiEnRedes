@@ -3,7 +3,7 @@
 //  - el número de WhatsApp (VITE_WHATSAPP_NUMBER) y el endpoint del formulario (VITE_FORM_ENDPOINT)
 //  - recuadros de foto que todavía no tienen imagen, el PDF del currículum y los logos en SVG
 //  - decisiones de Paz sin confirmar (scripts/confirmaciones-paz.json)
-//  - política de privacidad: el enlace pendiente es un texto entre corchetes
+//  - política de privacidad: que el build tenga la página /privacidad/
 //  - SEO que depende del deploy o del cliente: VITE_SITE_URL y og-image
 // Uso:
 //   node scripts/check-placeholders.mjs            -> revisa dist/ (producción). Sale con 1 si hay pendientes
@@ -74,6 +74,9 @@ if (existsSync('scripts/confirmaciones-paz.json')) {
 // Currículum: el botón "Descargar mi currículum" se oculta hasta que exista el PDF.
 if (!existsSync('public/cv-paz-frisenberg.pdf')) found.push({ file: 'public/', kind: 'currículum', value: 'falta public/cv-paz-frisenberg.pdf (el botón "Descargar mi currículum" no se muestra)' })
 
+// Política de privacidad: página propia generada por el prerender.
+if (!warnOnly && !existsSync('dist/privacidad/index.html')) found.push({ file: 'dist/', kind: 'privacidad', value: 'falta la página /privacidad/ (la enlazan el pie y el formulario)' })
+
 // SEO que depende de datos del cliente o del deploy.
 {
   const env = loadEnv('production', process.cwd(), 'VITE_')
@@ -85,13 +88,16 @@ if (!existsSync('public/cv-paz-frisenberg.pdf')) found.push({ file: 'public/', k
 // Protecciones de staging: un staging indexable es un error, y un staging en producción también.
 const problems = []
 if (!warnOnly && existsSync('dist/index.html')) {
-  const html = readFileSync('dist/index.html', 'utf8')
   const robots = existsSync('dist/robots.txt') ? readFileSync('dist/robots.txt', 'utf8') : ''
-  const hasNoindex = /<meta name="robots" content="noindex/i.test(html)
+  // Todas las páginas indexables (la 404 lleva noindex a propósito)
+  const pages = walk('dist').filter((f) => extname(f) === '.html' && !f.endsWith('404.html'))
+  const noindex = pages.map((f) => /<meta name="robots" content="noindex/i.test(readFileSync(f, 'utf8')))
+  const hasNoindex = noindex.some(Boolean)
+  const allNoindex = noindex.every(Boolean)
   const disallowAll = /^Disallow:\s*\/\s*$/m.test(robots)
   const hasPlausible = walk('dist').some((f) => extname(f) === '.js' && readFileSync(f, 'utf8').includes('plausible.io'))
   if (staging) {
-    if (!hasNoindex) problems.push('el HTML no tiene <meta name="robots" content="noindex, nofollow">')
+    if (!allNoindex) problems.push('hay HTML que no tiene <meta name="robots" content="noindex, nofollow">')
     if (!disallowAll) problems.push('robots.txt no tiene "Disallow: /"')
     if (hasPlausible) problems.push('el build carga Plausible (debe estar desactivado en staging)')
   } else {
