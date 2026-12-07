@@ -21,3 +21,14 @@
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress { display: none; }
 }
+
+/* ---- Revelado de fotos: se descubren de arriba hacia abajo al entrar ---- */
+@keyframes clipReveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal='clip'] { view-timeline: --reveal block; }
+    [data-reveal='clip'] > * { animation: clipReveal linear both; animation-timeline: --reveal; animation-range: entry 10% entry 90%; }
+  }
+  html[data-io] [data-reveal='clip'] > * { clip-path: inset(0 0 100% 0); transition: clip-path .9s var(--ease-out); }
+  html[data-io] [data-reveal='clip'][data-in] > * { clip-path: inset(0 0 0 0); }
+}

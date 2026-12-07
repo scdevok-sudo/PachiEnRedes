@@ -36,8 +36,3 @@ export const privacy = {
 } as const
 
 export const fullName = `${site.givenName} ${site.familyName}`
-
-// Placeholders del cliente: se muestran tal cual, entre corchetes.
-export const placeholders = {
-  aboutPhoto: 'Foto de Paz · trabajando',
-} as const

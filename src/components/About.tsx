@@ -1,6 +1,16 @@
-import { balanceHref, cv, placeholders } from '../data/site'
+import { balanceHref, cv, fullName } from '../data/site'
+import avif480 from '../assets/fotos/paz-trabajando-sonriendo-480.avif'
+import avif800 from '../assets/fotos/paz-trabajando-sonriendo-800.avif'
+import avif1200 from '../assets/fotos/paz-trabajando-sonriendo-1200.avif'
+import webp480 from '../assets/fotos/paz-trabajando-sonriendo-480.webp'
+import webp800 from '../assets/fotos/paz-trabajando-sonriendo-800.webp'
+import webp1200 from '../assets/fotos/paz-trabajando-sonriendo-1200.webp'
 import { Eyebrow } from './Eyebrow'
 import { KTitle } from './KTitle'
+
+const srcSet = (a: string, b: string, c: string) => `${a} 480w, ${b} 800w, ${c} 1200w`
+/** La columna de la foto mide como máximo 440 px */
+const PHOTO_SIZES = '(min-width: 480px) 440px, calc(100vw - 32px)'
 
 const STATS: { value: string; label: string; small?: boolean; count?: number }[] = [
   { value: '+6', count: 6, label: 'años de experiencia en comunicación digital' },
@@ -32,8 +42,21 @@ export function About() {
         </div>
 
         <div className="flex flex-wrap items-start gap-x-[72px] gap-y-12">
-          <div className="box-border aspect-[4/5] max-w-[440px] flex-[1_1_320px] rounded-[22px] border border-linea-clara bg-rosado p-[18px]">
-            <span className="text-[13px] tracking-[0.06em] text-suave-ink uppercase">{placeholders.aboutPhoto}</span>
+          {/* data-reveal va en el contenedor y el recorte en <picture>: así el observador siempre lo ve */}
+          <div data-reveal="clip" className="max-w-[440px] flex-[1_1_320px]">
+            <picture className="block">
+              <source type="image/avif" srcSet={srcSet(avif480, avif800, avif1200)} sizes={PHOTO_SIZES} />
+              <source type="image/webp" srcSet={srcSet(webp480, webp800, webp1200)} sizes={PHOTO_SIZES} />
+              <img
+                src={webp800}
+                alt={`${fullName} trabajando con su notebook`}
+                width={800}
+                height={1000}
+                loading="lazy"
+                decoding="async"
+                className="block aspect-[4/5] h-auto w-full rounded-[22px] object-cover"
+              />
+            </picture>
           </div>
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
             <Eyebrow className="text-suave-ink">Sobre mí</Eyebrow>
