@@ -5,9 +5,8 @@ export const site = {
   familyName: 'Frisenberg',
   /** Nombre y descriptor de la marca, como en el logo */
   name: 'Paz Frisenberg',
+  /** Descriptor confirmado por Paz: único para logo, hero, cierre y metadatos. */
   role: 'Comunicadora estratégica',
-  /** Etiqueta del hero y del cierre: es la que usa Paz en su documento. El logo dice 'Comunicadora estratégica' (ver pendientes-cliente.md). */
-  tagline: 'Estratega de comunicación',
   /** Título de la pestaña, Open Graph y Twitter. Única fuente: index.html y el prerender la toman de acá. */
   title: 'Paz Frisenberg | Comunicadora estratégica',
   /** Meta description, Open Graph, Twitter y JSON-LD. Única fuente (basada en el hero de Paz). Tope razonable: 160 caracteres. */

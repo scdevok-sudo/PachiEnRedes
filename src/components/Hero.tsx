@@ -26,7 +26,7 @@ export function Hero() {
     <section className="mx-auto box-border max-w-[1320px] px-[clamp(16px,4vw,56px)] pt-[clamp(96px,10vw,128px)] pb-[clamp(56px,7vw,96px)]">
       <div className="flex flex-wrap items-center gap-x-16 gap-y-12">
         <div className="flex min-w-0 flex-[1_1_440px] flex-col items-start gap-7">
-          <Eyebrow className="text-suave">{site.tagline}</Eyebrow>
+          <Eyebrow className="text-suave">{site.role}</Eyebrow>
           <h1 className="m-0 font-display text-[clamp(44px,5.6vw,72px)] leading-[1.04] font-normal tracking-[-0.01em]">
             <span className="line">
               <span className="line-in" style={vars({ '--i': 0 })}>No todo está</span>
