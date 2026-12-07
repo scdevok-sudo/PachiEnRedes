@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { track } from '../lib/analytics'
 import { emptyConsulta, sendConsulta, validate, whatsappLink, type ConsultaData, type Errors } from '../lib/consulta'
 import { ETAPAS, FIELD_LABELS, INVERSIONES, LIMITS, NECESIDADES, NEXT_STEPS, STEP_TITLES } from '../data/form'
-import { placeholders } from '../data/site'
+import { privacy } from '../data/site'
 
 type Step = 1 | 2 | 3
 type Status = 'idle' | 'sending' | 'ok' | 'error'
@@ -242,7 +242,9 @@ export function ConsultaForm({ onDone, initialNecesidad }: { onDone?: () => void
               </button>
             </div>
             <p className="consulta-privacy">
-              Uso tus datos solo para responderte. <span className="consulta-pending">{placeholders.privacy}</span>
+              Uso tus datos solo para responderte. Al enviar, aceptás la{' '}
+              {/* En pestaña nueva: así no se pierde lo que ya está cargado en el formulario */}
+              <a href={privacy.href} target="_blank" rel="noopener">política de privacidad<span className="sr-only"> (se abre en una pestaña nueva)</span></a>.
             </p>
             <a className="consulta-wa" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
               Prefiero seguir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>

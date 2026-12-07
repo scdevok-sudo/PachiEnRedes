@@ -78,7 +78,7 @@
 .cbtn:disabled { opacity: .6; cursor: progress; transform: none; }
 .consulta-actions-3 { margin-top: 2px; }
 .consulta-privacy { margin: 0; font-size: 14px; color: var(--suave); }
-.consulta-pending { color: var(--blanco-rosado); }
+.consulta-privacy a { color: var(--blanco-rosado); text-decoration: underline; text-underline-offset: 3px; }
 .consulta-error { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--blanco-rosado); border-radius: 14px; }
 .consulta-error p { margin: 0; }
 

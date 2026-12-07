@@ -1,4 +1,4 @@
-import { site } from '../data/site'
+import { privacy, site } from '../data/site'
 import { Logo } from './Logo'
 
 /** `home` es adónde lleva el logo: el ancla en la portada, "/" desde otras páginas. */
@@ -9,6 +9,7 @@ export function Footer({ home = '#inicio' }: { home?: string }) {
         <a href={home} aria-label={`${site.name}, ${site.role}. Volver al inicio`} className="inline-flex min-h-11 items-center">
           <Logo variant="horizontal" tone="reversa" className="h-12" />
         </a>
+        <a className="navlink" href={privacy.href}>{privacy.title}</a>
         <span>
           Diseño y desarrollo:{' '}
           <a className="navlink text-rosado" href="https://scdev.com.ar" target="_blank" rel="noopener">
