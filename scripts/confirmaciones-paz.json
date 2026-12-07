@@ -1,11 +1,34 @@
 {
-  "_leeme": "Decisiones de Paz que no se pueden detectar mirando el build. Cuando las confirme, cambiar \"confirmado\" a true. Mientras haya alguna en false, check:placeholders falla en producción y avisa en staging.",
-  "correoRecepcion": {
-    "confirmado": false,
-    "pendiente": "Correo donde Paz recibe las consultas (propiedad NOTIFY_EMAIL del Apps Script; propuesto: Frisenbergpaz@gmail.com)"
-  },
+  "_leeme": "Decisiones de Paz. Cuando confirme una, cambiar \"confirmado\" a true. Mientras haya alguna en false, check:placeholders falla en producción y avisa en staging. Las que tienen \"detectadoPorBuild\" ya las detecta el chequeo mirando los archivos: quedan acá como registro y no se listan dos veces.",
   "descriptor": {
+    "confirmado": true,
+    "valor": "Comunicadora estratégica"
+  },
+  "correoRecepcion": {
+    "confirmado": true,
+    "nota": "Es el correo público del sitio (src/data/site.ts). Cargarlo también en la propiedad NOTIFY_EMAIL del Apps Script."
+  },
+  "whatsapp": {
+    "confirmado": true,
+    "nota": "El número no se escribe en el repo: va en VITE_WHATSAPP_NUMBER (variable de build)."
+  },
+  "curriculum": {
+    "confirmado": true,
+    "nota": "PDF en public/cv-paz-frisenberg.pdf, fuera de git."
+  },
+  "fotoSobreMi": {
     "confirmado": false,
-    "pendiente": "Descriptor final: \"Estratega de comunicación\" (su documento) o \"Comunicadora estratégica\" (logo y manual). Se usa en site.tagline, site.role y el logo"
+    "detectadoPorBuild": true,
+    "pendiente": "Foto de Paz para Sobre mí"
+  },
+  "logosSvg": {
+    "confirmado": false,
+    "detectadoPorBuild": true,
+    "pendiente": "Logos originales en SVG (color, reversa y símbolo)"
+  },
+  "politicaPrivacidad": {
+    "confirmado": false,
+    "detectadoPorBuild": true,
+    "pendiente": "Política de privacidad, o confirmar que alcanza con la línea del formulario"
   }
 }

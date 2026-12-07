@@ -2,7 +2,7 @@
 //  - textos entre corchetes, por ejemplo "[Cliente 1]" o "[Bio breve: ...]"
 //  - el número de WhatsApp (VITE_WHATSAPP_NUMBER) y el endpoint del formulario (VITE_FORM_ENDPOINT)
 //  - recuadros de foto que todavía no tienen imagen, el PDF del currículum y los logos en SVG
-//  - decisiones de Paz sin confirmar (scripts/confirmaciones-paz.json): descriptor final y correo de recepción
+//  - decisiones de Paz sin confirmar (scripts/confirmaciones-paz.json)
 //  - política de privacidad: el enlace pendiente es un texto entre corchetes
 //  - SEO que depende del deploy o del cliente: VITE_SITE_URL y og-image
 // Uso:
@@ -66,7 +66,7 @@ for (const file of walk(root)) {
 if (existsSync('scripts/confirmaciones-paz.json')) {
   const conf = JSON.parse(readFileSync('scripts/confirmaciones-paz.json', 'utf8'))
   for (const [k, v] of Object.entries(conf)) {
-    if (k.startsWith('_') || v.confirmado === true) continue
+    if (k.startsWith('_') || v.confirmado === true || v.detectadoPorBuild) continue
     found.push({ file: 'scripts/confirmaciones-paz.json', kind: 'confirmación de Paz', value: v.pendiente ?? k })
   }
 }
