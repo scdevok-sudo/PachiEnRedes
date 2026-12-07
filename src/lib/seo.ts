@@ -43,21 +43,33 @@ export function buildHeadTags(opts: { siteUrl?: string; ogFile?: string; staging
   return tags
 }
 
-/** Documento completo de /privacidad/. Reutiliza del index compilado los íconos, el CSS y las fuentes
-    (`assetLinks`); no incluye ningún script. */
-export function buildPrivacyDocument(opts: { body: string; assetLinks: string[]; siteUrl?: string; ogFile?: string; staging?: boolean }): string {
-  const { body, assetLinks, ...head } = opts
-  const title = `${privacy.title} | ${site.name}`
+/** Documento de las páginas estáticas (privacidad y 404). Reutiliza del index compilado los íconos, el CSS y las
+    fuentes (`assetLinks`); no incluye ningún script. */
+function staticDocument(title: string, assetLinks: string[], headTags: string[], body: string): string {
   const tags = [
     '<meta charset="UTF-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />',
     '<meta name="theme-color" content="#210209" />',
     `<title>${attr(title)}</title>`,
-    `<meta name="description" content="${attr(privacy.description)}" />`,
     ...assetLinks,
-    ...buildHeadTags({ ...head, path: privacy.href, title, description: privacy.description }),
+    ...headTags,
   ]
   return `<!doctype html>\n<html lang="es">\n  <head>\n    ${tags.join('\n    ')}\n  </head>\n  <body>\n    ${body}\n  </body>\n</html>\n`
+}
+
+export function buildPrivacyDocument(opts: { body: string; assetLinks: string[]; siteUrl?: string; ogFile?: string; staging?: boolean }): string {
+  const { body, assetLinks, ...head } = opts
+  const title = `${privacy.title} | ${site.name}`
+  const tags = [
+    `<meta name="description" content="${attr(privacy.description)}" />`,
+    ...buildHeadTags({ ...head, path: privacy.href, title, description: privacy.description }),
+  ]
+  return staticDocument(title, assetLinks, tags, body)
+}
+
+/** La 404 nunca se indexa: sin canonical ni Open Graph. */
+export function buildNotFoundDocument(opts: { body: string; assetLinks: string[] }): string {
+  return staticDocument(`No encontramos esa página | ${site.name}`, opts.assetLinks, ['<meta name="robots" content="noindex" />'], opts.body)
 }
 
 /** Datos estructurados (schema.org) en un solo @graph: Person, ProfessionalService con los 4 servicios y

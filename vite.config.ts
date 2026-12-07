@@ -14,10 +14,10 @@ function siteMeta(): Plugin {
   }
 }
 
-// En dev no hay prerender: /privacidad se arma al vuelo con el mismo documento que genera el build.
-function devPrivacy(): Plugin {
+// En dev no hay prerender: /privacidad y /404.html se arman al vuelo con los mismos documentos que genera el build.
+function devStaticPages(): Plugin {
   return {
-    name: 'dev-privacy',
+    name: 'dev-static-pages',
     apply: 'serve',
     // preview: /privacidad redirige a /privacidad/ como en el servidor (sin esto muestra la portada)
     configurePreviewServer(server) {
@@ -28,12 +28,14 @@ function devPrivacy(): Plugin {
     },
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
-        if (!/^\/privacidad\/?(\?.*)?$/.test(req.url ?? '')) return next()
+        const path = (req.url ?? '').split('?')[0]
+        const notFound = path === '/404.html'
+        if (!notFound && path !== '/privacidad' && path !== '/privacidad/') return next()
         try {
           const m = await server.ssrLoadModule('/src/entry-server.tsx')
           const assetLinks = ['<link rel="stylesheet" href="/src/styles/index.css" />']
           res.setHeader('Content-Type', 'text/html; charset=utf-8')
-          res.end(m.buildPrivacyDocument({ body: m.renderPrivacy(), assetLinks }))
+          res.end(notFound ? m.buildNotFoundDocument({ body: m.renderNotFound(), assetLinks }) : m.buildPrivacyDocument({ body: m.renderPrivacy(), assetLinks }))
         } catch (e) {
           next(e)
         }
@@ -91,7 +93,7 @@ function preloadHeroImage(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), siteMeta(), devPrivacy(), preloadFonts(), preloadHeroImage()],
+  plugins: [react(), tailwindcss(), siteMeta(), devStaticPages(), preloadFonts(), preloadHeroImage()],
   // El botón del currículum aparece solo si existe public/cv-paz-frisenberg.pdf
   define: { __HAS_CV__: JSON.stringify(existsSync('public/cv-paz-frisenberg.pdf')) },
   build: { target: 'es2022' },
