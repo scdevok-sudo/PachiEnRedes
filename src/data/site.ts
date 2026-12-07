@@ -25,7 +25,7 @@ export const site = {
 export const cv = { href: '/cv-paz-frisenberg.pdf', available: typeof __HAS_CV__ !== 'undefined' && __HAS_CV__ } as const
 export const balanceHref = 'https://www.somosbalance.com.ar'
 export const linkedinHref = 'https://linkedin.com/in/mpazfrisenberg'
-export const email = 'Frisenbergpaz@gmail.com'
+export const email = 'frisenbergpaz@gmail.com'
 
 export const fullName = `${site.givenName} ${site.familyName}`
 
