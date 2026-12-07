@@ -132,7 +132,7 @@ Con Cloudflare por delante, `cf-cache-status` puede mostrar `HIT` en los assets 
 1. En Cloudflare: **Caching > Configuration > Purge Everything** (o purgá solo `/` y `/robots.txt`). Los assets con hash nuevo no necesitan purga.
 2. Abrí el sitio en una ventana privada y revisá la consola: no tiene que haber errores.
 3. En la pestaña Red no debe aparecer ningún pedido a `plausible.io`.
-4. Probá en el celular: ventanas de Trabajos, marquee, el pop-up de contacto (abre desde cualquier botón "Contactar" y con `#contacto`) y el botón de WhatsApp (hoy sin número).
+4. Probá en el celular: ventanas de Trabajos, marquee, el pop-up de contacto (abre desde cualquier botón "Contactar" y con `#contacto`) el botón de WhatsApp (que abra el chat con el número correcto) y la descarga del currículum.
 
 ## 9. Volver atrás
 
@@ -149,10 +149,14 @@ y purgá la caché de Cloudflare.
 El build de producción **no es** el de staging: se compila sin `build:staging`, con la URL real y, si corresponde, el dominio de Plausible.
 
 ```bash
-VITE_SITE_URL=https://www.midominio.com VITE_WHATSAPP_NUMBER=549XXXXXXXXXX VITE_FORM_ENDPOINT=https://script.google.com/macros/s/XXXX/exec VITE_PLAUSIBLE_DOMAIN=midominio.com npm run build:prod
+VITE_SITE_URL=https://www.midominio.com VITE_FORM_ENDPOINT=https://script.google.com/macros/s/XXXX/exec VITE_PLAUSIBLE_DOMAIN=midominio.com npm run build:prod
 ```
 
-`build:prod` hace `npm run build` y después `check:placeholders`, y **sale con error** si queda algún pendiente: textos entre corchetes, `VITE_WHATSAPP_NUMBER` o `VITE_FORM_ENDPOINT` sin definir, `VITE_SITE_URL`, `og-image`, logos SVG, currículum, y las decisiones de Paz sin confirmar en `scripts/confirmaciones-paz.json` (descriptor final y correo de recepción). También falla si el build trae `noindex` o `Disallow: /`, para no publicar por error uno de staging.
+`build:prod` hace `npm run build` y después `check:placeholders`, y **sale con error** si queda algún pendiente: textos entre corchetes, `VITE_WHATSAPP_NUMBER` o `VITE_FORM_ENDPOINT` sin definir, `VITE_SITE_URL`, `og-image`, logos SVG, currículum, y las decisiones de Paz sin confirmar en `scripts/confirmaciones-paz.json`. También falla si el build trae `noindex` o `Disallow: /`, para no publicar por error uno de staging.
+
+**El número de WhatsApp va en las variables de build**: `VITE_WHATSAPP_NUMBER`, definida en `.env.local` o `.env.production.local` (ignorados por git) o en el entorno donde se compila. No se escribe en ningún archivo versionado. Vale igual para `build:staging`.
+
+**El currículum no está en git** (incluye datos personales): antes de compilar, copiá el PDF a `public/cv-paz-frisenberg.pdf`. Si falta, el build sale sin el botón de descarga.
 
 `VITE_FORM_ENDPOINT` y `VITE_WHATSAPP_NUMBER` se incrustan en el JS al compilar: si cambian, hay que volver a compilar. Para ver el estado sin publicar, `npm run build:staging` lista lo pendiente sin bloquear. Lo que falta del cliente está en `docs/pendientes-cliente.md`.
 

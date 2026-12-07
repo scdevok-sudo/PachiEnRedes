@@ -6,12 +6,12 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 
 ## Pendientes de la Fase B (contenido real de Paz)
 
-- **Descriptor**: el documento de Paz dice "Estratega de comunicación" (etiqueta del hero y cierre) y el logo y el manual dicen "Comunicadora estratégica". El sitio usa su texto en la etiqueta y deja el logo como está. Paz tiene que elegir uno para todo.
-- **Número de WhatsApp**: es el WhatsApp Business compartido con Balance. Se carga en `VITE_WHATSAPP_NUMBER`. Los mensajes arrancan con "Hola Paz, te escribo desde tu web." para distinguir estas consultas.
+- ~~Descriptor~~: **confirmado, "Comunicadora estratégica"** en todo el sitio.
+- ~~Número de WhatsApp~~: **confirmado.** Va en `VITE_WHATSAPP_NUMBER` (variable de build, no se versiona). Los mensajes arrancan con "Hola Paz, te escribo desde tu web." para distinguir estas consultas.
+- ~~Correo~~: **confirmado, frisenbergpaz@gmail.com** (público y de recepción). Falta cargarlo en la propiedad `NOTIFY_EMAIL` del Apps Script (ver `docs/formulario-setup.md`).
+- ~~PDF del currículum~~: **recibido** (`public/cv-paz-frisenberg.pdf`, fuera de git). A corregir en el original: dice "Estratega de comunicación" y "Eduación", se ve un recuadro de selección sobre el nombre, y la licenciatura figura desde 2022 (el sitio dice 2023).
 - **Instagram @pachionline**: no figura en su documento y se sacó del sitio. Confirmar si va o no.
 - **Rangos de inversión del formulario**: ¿son por mes o por proyecto?, y si los quiere visibles así. Hasta que lo confirme el sitio solo dice "inversión aproximada".
-- **Correo de aviso de las consultas**: propuesto Frisenbergpaz@gmail.com, a confirmar. Ese mismo correo figura hoy en los datos estructurados (JSON-LD) del sitio: si Paz prefiere otro o no quiere publicarlo, se cambia en `src/data/site.ts`.
-- **PDF del currículum** (`public/cv-paz-frisenberg.pdf`): el botón "Descargar mi currículum" se muestra solo cuando el archivo existe. Formación complementaria, herramientas, habilidades e idiomas van en el CV, no en la página.
 - **Foto para Sobre mí**: un retrato distinto del hero, según la dirección fotográfica del manual.
 - **Capturas de los proyectos**: opcionales y con permiso de cada cliente. Hoy las ventanas no llevan imágenes.
 - **Logos en SVG, licencia de Blacker Sans Text (o OK a EB Garamond) y política de privacidad.**
@@ -52,8 +52,6 @@ Los cuatro proyectos (Cruz del Sur Consultorios, Grow Prevención, Bye Henry 44 
 
 | Qué | Quién | Para qué | Dónde se carga |
 |---|---|---|---|
-| Confirmar el número de WhatsApp, con código de país y sin signos ni espacios (para Argentina móvil: 549 + área + número) | Paz | Botones de WhatsApp y mensaje armado del formulario. Hoy el enlace va a `https://wa.me/` sin número | Variable `VITE_WHATSAPP_NUMBER` (ver `.env.example`) |
-| Correo donde Paz quiere recibir las consultas | Paz | Aviso por correo de cada consulta nueva del formulario | Propiedad `NOTIFY_EMAIL` del Apps Script (ver `docs/formulario-setup.md`) |
 | Planilla de Google y Apps Script desplegado | Santi | Guardar las consultas del formulario | Variable `VITE_FORM_ENDPOINT`, con la URL `/exec` (ver `docs/formulario-setup.md`) |
 | Dominio definitivo | Paz y Santi | Canonical, sitemap, imagen para redes y publicación | Variable `VITE_SITE_URL` (ver `.env.example`) |
 | Dominio dado de alta en Plausible | Santi | Medición de visitas, clics en WhatsApp y aperturas de trabajos | Variable `VITE_PLAUSIBLE_DOMAIN`, o se toma del host de `VITE_SITE_URL` |
@@ -62,6 +60,6 @@ Los cuatro proyectos (Cruz del Sur Consultorios, Grow Prevención, Bye Henry 44 
 ## Cómo se revisa que esté todo
 
 1. Se carga lo entregado en los archivos de la columna "Dónde se carga".
-2. Cuando Paz confirme el descriptor y el correo de recepción, pasar a `true` lo que corresponda en `scripts/confirmaciones-paz.json`.
+2. Cuando Paz confirme algo, pasar a `true` lo que corresponda en `scripts/confirmaciones-paz.json`.
 3. `npm run build:prod` con las variables reales de producción (`VITE_SITE_URL`, `VITE_WHATSAPP_NUMBER`, `VITE_FORM_ENDPOINT`). Corre el build y `check:placeholders`; tiene que terminar en **"sin pendientes"**. Si lista algo, es que falta, y el comando sale con error.
 4. Si cambia el logo o el ícono: `npm run brand` regenera favicon, apple-touch-icon e `og-image.png` desde `src/assets/brand/`.
