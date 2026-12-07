@@ -19,3 +19,6 @@ docs/identidad/
 
 # Original de Paz (la copia versionada es docs/contenido-paz-fuente.md)
 Info paz comunicadora.md
+
+# CV de Paz: trae su teléfono, no se versiona. Copiarlo a public/ en la máquina que compila.
+public/cv-paz-frisenberg.pdf
