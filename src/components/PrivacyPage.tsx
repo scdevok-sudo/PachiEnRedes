@@ -34,7 +34,7 @@ export function PrivacyPage() {
 
           <h2 className={H2}>Qué datos recopilamos</h2>
           <p className="m-0">
-            Cuando completás el formulario de contacto, guardamos tu nombre, tu correo o WhatsApp, lo que necesitás, la etapa de tu proyecto, tu sitio o redes, el rango de inversión que elijas y tu mensaje. Solo es obligatorio lo que figura como tal en el formulario.
+            Cuando completás el formulario de contacto, guardamos tu nombre, tu correo o WhatsApp, lo que necesitás, la etapa de tu proyecto, tu sitio o redes, el rango de inversión que elijas y tu mensaje. Para enviar la consulta necesitamos tu nombre y apellido, al menos una necesidad y un medio de contacto (correo o WhatsApp). El resto es opcional.
           </p>
 
           <h2 className={H2}>Para qué los usamos</h2>
@@ -42,7 +42,7 @@ export function PrivacyPage() {
 
           <h2 className={H2}>Dónde se guardan</h2>
           <p className="m-0">
-            Las consultas se guardan en una planilla de Google (Google Sheets) a la que acceden Paz y SCdev, que desarrolló y mantiene el sitio. Si elegís seguir por WhatsApp, el mensaje se envía por esa aplicación, que tiene sus propias políticas.
+            Al enviar el formulario, tus datos se guardan en una planilla de Google (Google Sheets) a la que acceden Paz y SCdev, que desarrolló y mantiene el sitio, y Paz recibe un aviso por correo. Después se abre WhatsApp con un mensaje que ya incluye lo que completaste. Ese mensaje solo se envía si vos lo mandás desde esa aplicación, que tiene sus propias políticas.
           </p>
 
           <h2 className={H2}>Medición de visitas</h2>
