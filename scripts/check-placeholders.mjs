@@ -52,7 +52,7 @@ for (const file of walk(root)) {
 // El número de WhatsApp y el endpoint del formulario salen de variables de build (VITE_*): se revisan en el entorno.
 {
   const env = loadEnv('production', process.cwd(), 'VITE_')
-  if (!env.VITE_WHATSAPP_NUMBER?.replace(/D/g, '')) found.push({ file: '.env', kind: 'wa.me sin número', value: 'falta VITE_WHATSAPP_NUMBER (botones y mensaje de WhatsApp)' })
+  if (!env.VITE_WHATSAPP_NUMBER?.replace(/\D/g, '')) found.push({ file: '.env', kind: 'wa.me sin número', value: 'falta VITE_WHATSAPP_NUMBER (botones y mensaje de WhatsApp)' })
   if (!env.VITE_FORM_ENDPOINT?.trim()) found.push({ file: '.env', kind: 'formulario', value: 'falta VITE_FORM_ENDPOINT (URL de la Web App de Apps Script; sin ella el formulario no guarda)' })
 }
 
