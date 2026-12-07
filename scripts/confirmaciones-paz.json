@@ -17,9 +17,8 @@
     "nota": "PDF en public/cv-paz-frisenberg.pdf, fuera de git."
   },
   "fotoSobreMi": {
-    "confirmado": false,
-    "detectadoPorBuild": true,
-    "pendiente": "Foto de Paz para Sobre mí"
+    "confirmado": true,
+    "nota": "paz-trabajando-sonriendo. Otras tres procesadas sin usar en src/assets/fotos/."
   },
   "logosSvg": {
     "confirmado": false,

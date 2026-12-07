@@ -12,7 +12,7 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 - ~~PDF del currículum~~: **recibido** (`public/cv-paz-frisenberg.pdf`, fuera de git). A corregir en el original: dice "Estratega de comunicación" y "Eduación", se ve un recuadro de selección sobre el nombre, y la licenciatura figura desde 2022 (el sitio dice 2023).
 - **Instagram @pachionline**: no figura en su documento y se sacó del sitio. Confirmar si va o no.
 - **Rangos de inversión del formulario**: ¿son por mes o por proyecto?, y si los quiere visibles así. Hasta que lo confirme el sitio solo dice "inversión aproximada".
-- **Foto para Sobre mí**: un retrato distinto del hero, según la dirección fotográfica del manual.
+- ~~Foto para Sobre mí~~: **recibida y publicada.** Hay tres fotos más ya procesadas y sin usar en `src/assets/fotos/` (retrato beige, perfil y serio).
 - **Capturas de los proyectos**: opcionales y con permiso de cada cliente. Hoy las ventanas no llevan imágenes.
 - **Logos en SVG, y licencia de Blacker Sans Text (o OK a EB Garamond).**
 
@@ -21,7 +21,7 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 | Qué | Detalle | Dónde se carga | Hoy |
 |---|---|---|---|
 | ~~Retrato del hero~~ | **Recibido.** Retrato vertical (1792 × 2392 px) con fondo transparente. El hero lo usa a color sobre un panel ciruela (`npm run images`). | Hero (`src/components/Hero.tsx`) | Listo |
-| Foto para Sobre mí | Vertical 4:5. Para "Soy Paz. Me interesa lo que pasa antes de comunicar.". | Sobre mí (`src/components/About.tsx`) | Recuadro "Foto de Paz · trabajando" |
+| ~~Foto para Sobre mí~~ | **Recibida.** `paz-trabajando-sonriendo`, recorte 4:5 (`npm run images`). El original va en `src/assets/originals/`, fuera de git. | Sobre mí (`src/components/About.tsx`) | Listo |
 | Capturas de los proyectos (opcional) | Con permiso de cada cliente. Vertical 4:5 sirve mejor. | `src/data/works.ts` (hoy sin campo de imagen) | No hay recuadros: las ventanas van sin imágenes |
 | Imagen para compartir en redes | 1200 × 630 px. Es la que se ve al pegar el link en WhatsApp o Instagram. | `public/og-image.png` (se genera con `npm run brand`) | Generada con la identidad; Paz puede reemplazarla por una con foto |
 | Logo en SVG | Los originales en SVG: color, reversa y símbolo. Hoy se usan PNG de baja resolución extraídos del manual (alcanzan hasta unos 240 px de ancho a 2x). El símbolo reversa es un derivado nuestro: que Paz lo apruebe. | `src/assets/brand/` y `src/components/Logo.tsx` | PNG provisorios, no bloquea |
