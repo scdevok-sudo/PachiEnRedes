@@ -70,7 +70,7 @@ export function About() {
             </a>
 
             {cv.available && (
-              <a className="btn btn-solid inline-flex min-h-14 items-center self-start rounded-full bg-ciruela px-8 text-[17px] font-semibold text-rosado" href={cv.href} download>
+              <a className="btn btn-solid inline-flex min-h-14 items-center self-start rounded-full bg-ciruela px-8 text-[17px] font-semibold text-rosado" href={cv.href} download={cv.filename}>
                 Descargar mi currículum
               </a>
             )}

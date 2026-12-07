@@ -22,7 +22,7 @@ export const site = {
 } as const
 
 /** PDF del currículum: el botón se muestra solo si el archivo existe al compilar. */
-export const cv = { href: '/cv-paz-frisenberg.pdf', available: typeof __HAS_CV__ !== 'undefined' && __HAS_CV__ } as const
+export const cv = { href: '/cv-paz-frisenberg.pdf', filename: 'CV-Paz-Frisenberg.pdf', available: typeof __HAS_CV__ !== 'undefined' && __HAS_CV__ } as const
 export const balanceHref = 'https://www.somosbalance.com.ar'
 export const linkedinHref = 'https://linkedin.com/in/mpazfrisenberg'
 export const email = 'frisenbergpaz@gmail.com'
