@@ -87,12 +87,15 @@ const WORK_IMAGES = {
   ],
 }
 // `cuts`: tramos del original (segundos) que se conservan. Con 700 kbps entran unos 15 s en 1,5 MB.
+// `crossfade`: segundos de fundido cruzado entre tramos.
+// `ending`: congela la imagen en `holdAt`, completa con silencio hasta `length` y funde a negro los últimos `fade` segundos.
 // `poster`: segundo del original que se usa como portada.
 const WORK_VIDEOS = {
   // Cortes de apertura + el resultado final. El archivo original además llega truncado en el último medio segundo.
-  mirey: { file: 'Mirey/Reel.mp4', cuts: [[0, 8.3], [15.13, 22.23]], poster: 19.5 },
-  // Termina en una pausa del habla
-  'dermoestetica-city-bell': { file: 'Dermoestetica/Reel.mp4', cuts: [[0, 15.55]], poster: 1.5 },
+  mirey: { file: 'Mirey/Reel.mp4', cuts: [[0, 8.3], [15.13, 22.23]], crossfade: 0.3, poster: 19.5 },
+  // Primera frase completa ("...cambios en la calidad de piel."), que termina en 10,82 s. La imagen se congela
+  // antes del destello de transición (10,73 s) y el fundido cae sobre la pausa, sin pisar la última palabra.
+  'dermoestetica-city-bell': { file: 'Dermoestetica/Reel.mp4', cuts: [[0, 10.95]], ending: { holdAt: 10.68, length: 11.2, fade: 0.4 }, poster: 1.5 },
 }
 const VIDEO_KBPS = 700
 const MAX_VIDEO = 1_500_000
@@ -125,32 +128,47 @@ for (const [slug, images] of Object.entries(WORK_IMAGES)) {
 }
 
 /** MP4 H.264 540x960 en dos pasadas, AAC mono 64 kbps, faststart y sin metadatos. */
-function encodeVideo(input, out, cuts) {
+function encodeVideo(input, out, { cuts, crossfade, ending }) {
   const end = cuts.at(-1)[1]
-  // Cada tramo con un fundido de audio de 0,15 s en las puntas, para que el empalme no haga "clic"
-  const parts = cuts.map(([from, to], i) =>
-    `[0:v]trim=${from}:${to},setpts=PTS-STARTPTS[v${i}];[0:a]atrim=${from}:${to},asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=${(to - from - 0.15).toFixed(2)}:d=0.15[a${i}]`)
-  const joined = `${cuts.map((_, i) => `[v${i}][a${i}]`).join('')}concat=n=${cuts.length}:v=1:a=1[vc][a]`
-  const graph = `${parts.join(';')};${joined};[vc]scale=540:960:out_range=tv,format=yuv420p[v]`
+  const graph = cuts.map(([from, to], i) =>
+    `[0:v]trim=${from}:${to},setpts=PTS-STARTPTS,fps=30,settb=AVTB[v${i}];[0:a]atrim=${from}:${to},asetpts=PTS-STARTPTS[a${i}]`)
+  // Une los tramos de a dos con fundido cruzado de imagen y sonido
+  let [video, audio, length] = ['v0', 'a0', cuts[0][1] - cuts[0][0]]
+  for (let i = 1; i < cuts.length; i++) {
+    graph.push(`[${video}][v${i}]xfade=transition=fade:duration=${crossfade}:offset=${(length - crossfade).toFixed(3)}[vx${i}]`,
+      `[${audio}][a${i}]acrossfade=d=${crossfade}[ax${i}]`)
+    ;[video, audio, length] = [`vx${i}`, `ax${i}`, length + cuts[i][1] - cuts[i][0] - crossfade]
+  }
+  if (ending) {
+    const { holdAt, fade } = ending
+    length = ending.length
+    const start = (length - fade).toFixed(3)
+    graph.push(`[${video}]trim=0:${holdAt},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=${(length - holdAt).toFixed(3)},fade=t=out:st=${start}:d=${fade}[vend]`,
+      `[${audio}]apad=whole_dur=${length},atrim=0:${length},afade=t=out:st=${start}:d=${fade}[aend]`)
+    ;[video, audio] = ['vend', 'aend']
+  }
+  graph.push(`[${video}]scale=540:960:out_range=tv,format=yuv420p[v]`, `[${audio}]anull[a]`)
   const log = mkdtempSync(join(tmpdir(), 'x264-'))
   const common = [
-    '-v', 'error', '-y', '-t', String(end + 0.1), '-i', input, '-filter_complex', graph, '-map', '[v]', '-map', '[a]',
+    '-v', 'error', '-y', '-t', String(end + 0.1), '-i', input, '-filter_complex', graph.join(';'), '-map', '[v]', '-map', '[a]',
     '-c:v', 'libx264', '-preset', 'slow', '-b:v', `${VIDEO_KBPS}k`, '-maxrate', '900k', '-bufsize', '1400k', '-passlogfile', join(log, 'pass'),
   ]
   execFileSync(ffmpeg, [...common, '-pass', '1', '-f', 'null', '-'], { stdio: 'inherit' })
   execFileSync(ffmpeg, [...common, '-pass', '2', '-c:a', 'aac', '-ac', '1', '-b:a', '64k', '-map_metadata', '-1', '-movflags', '+faststart', out], { stdio: 'inherit' })
   rmSync(log, { recursive: true, force: true })
+  return length
 }
 
-for (const [slug, { file, cuts, poster }] of Object.entries(WORK_VIDEOS)) {
+for (const [slug, spec] of Object.entries(WORK_VIDEOS)) {
+  const { file, poster } = spec
   const input = `${CLIENTS}/${file}`
   if (!has(input)) continue
   const dir = `${WORKS_OUT}/${slug}`
   mkdirSync(dir, { recursive: true })
   const out = `${dir}/reel.mp4`
-  encodeVideo(input, out, cuts)
+  const length = encodeVideo(input, out, spec)
   const bytes = statSync(out).size
-  console.log(`${out}  ${cuts.reduce((t, [a, b]) => t + b - a, 0).toFixed(1)} s  ${kb(out)}`)
+  console.log(`${out}  ${length.toFixed(1)} s  ${kb(out)}`)
   if (bytes > MAX_VIDEO) throw new Error(`${out} pesa ${bytes} bytes (tope ${MAX_VIDEO}): acortar los tramos`)
   const frame = execFileSync(ffmpeg, ['-v', 'error', '-ss', String(poster), '-i', input, '-frames:v', '1', '-f', 'image2pipe', '-c:v', 'png', '-'], { maxBuffer: 32 * 1024 * 1024 })
   await variants(frame, dir, 'reel-poster')

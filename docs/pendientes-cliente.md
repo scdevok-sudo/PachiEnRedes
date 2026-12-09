@@ -37,7 +37,7 @@ A confirmar con Paz:
 - **Grow, última lámina**: dice "08 / 08" y el carrusel tiene 7. ¿Falta una?
 - **Grow, última lámina**: muestra el número de WhatsApp del centro.
 - **Balance, lámina de llamados a la acción**: dice "Escríbinos" (va "Escribinos"). Se corrige en el diseño original.
-- **Reels recortados** a unos 15 segundos por peso: el de Mirey une el comienzo con el resultado final; el de Dermoestética termina en una pausa, antes de que cierre la idea. Si prefiere otros tramos, se cambian en `scripts/build-images.mjs` (`cuts`).
+- **Reels recortados** por peso: el de Mirey (15 s) une el comienzo con el resultado final con un fundido; el de Dermoestética (11 s) termina al final de la primera frase ("…cambios en la calidad de piel."). La frase siguiente, sobre fotorejuvenecimiento, terminaba a los 18 s y no entraba en 1,5 MB. Si prefiere otros tramos, se cambian en `scripts/build-images.mjs` (`cuts`).
 - **Reel de Mirey**: el archivo llegó con el último medio segundo dañado. No afecta (queda fuera del recorte).
 
 **Para publicar desde otra máquina** hay que copiar `src/assets/originals/clientes/` y correr `npm run images`; si falta, `check:placeholders` lo marca.
