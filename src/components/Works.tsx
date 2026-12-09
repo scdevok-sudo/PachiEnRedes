@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { AnimatePresence, LazyMotion, m, type FeatureBundle, type Transition, type Variants } from 'motion/react'
 import { works, worksIntro, type Work } from '../data/works'
 import { track } from '../lib/analytics'
@@ -31,23 +32,6 @@ const bodyV: Variants = {
 const rowV: Variants = {
   hidden: { opacity: 0, y: 14 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] } },
-}
-
-/** Deja el elemento donde está en pantalla mientras cambia lo que tiene arriba. En el acordeón de mobile,
-    cerrar una ventana alta mandaría la que se acaba de tocar fuera de la vista. Se suelta si la persona scrollea. */
-function holdInPlace(el: Element) {
-  const top = el.getBoundingClientRect().top
-  const until = performance.now() + 700
-  let held = true
-  const release = () => { held = false }
-  for (const type of ['touchstart', 'wheel', 'keydown']) window.addEventListener(type, release, { once: true, passive: true })
-  const step = () => {
-    if (!held) return
-    const delta = el.getBoundingClientRect().top - top
-    if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' })
-    if (performance.now() < until) requestAnimationFrame(step)
-  }
-  requestAnimationFrame(step)
 }
 
 /** Contenido de una ventana. Se usa animado (abierta) y dentro de <noscript> (cerrada, para quien no tiene JS). */
@@ -101,12 +85,14 @@ interface WindowProps {
   work: Work
   open: boolean
   anim: boolean
+  /** Acordeón de mobile: abrir y cerrar es instantáneo, sin animar posiciones ni salidas */
+  exclusive: boolean
   onToggle: () => void
   onClose: () => void
   onHover: (id: string | null) => void
 }
 
-function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProps) {
+function WorkWindow({ work, open, anim, exclusive, onToggle, onClose, onHover }: WindowProps) {
   const titleId = `win-title-${work.id}`
   const bodyId = `win-body-${work.id}`
   const btn = useRef<HTMLButtonElement>(null)
@@ -121,17 +107,34 @@ function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProp
 
   // Sin animación (primer render, reduced motion, chunk sin cargar) los props quedan en su estado final.
   const initial = anim ? 'hidden' : false
+  const move = anim && !exclusive
+
+  const body = open && (
+    <m.div
+      key="body"
+      id={bodyId}
+      role="region"
+      aria-labelledby={titleId}
+      layout={move ? 'position' : false}
+      variants={bodyV}
+      initial={initial}
+      animate="visible"
+      exit={anim ? 'exit' : undefined}
+    >
+      <WindowContent work={work} animated />
+    </m.div>
+  )
 
   return (
     <m.article
-      layout={anim}
+      layout={move}
       transition={{ layout: spring }}
       style={{ borderRadius: 16 }}
       className="overflow-hidden border border-linea bg-medio"
       onKeyDown={onKeyDown}
     >
       <m.div
-        layout={anim ? 'position' : false}
+        layout={move ? 'position' : false}
         className="win-bar box-border flex min-h-16 items-start gap-x-4 gap-y-2.5 py-4 pr-3.5 pl-5"
         data-closed={!open}
         onClick={onToggle}
@@ -160,23 +163,7 @@ function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProp
           <span aria-hidden="true">{open ? '−' : '+'}</span>
         </button>
       </m.div>
-      <AnimatePresence initial={false}>
-        {open && (
-          <m.div
-            key="body"
-            id={bodyId}
-            role="region"
-            aria-labelledby={titleId}
-            layout={anim ? 'position' : false}
-            variants={bodyV}
-            initial={initial}
-            animate="visible"
-            exit={anim ? 'exit' : undefined}
-          >
-            <WindowContent work={work} animated />
-          </m.div>
-        )}
-      </AnimatePresence>
+      {exclusive ? body : <AnimatePresence initial={false}>{body}</AnimatePresence>}
       {/* Sin JS no hay forma de abrir la ventana: el HTML trae su contenido dentro de <noscript>. */}
       {!open && (
         <noscript>
@@ -235,9 +222,20 @@ export function Works() {
   const toggle = useCallback((id: string) => {
     const willOpen = !open[id]
     if (willOpen) track('work_open', { work: id })
+    const next = exclusive ? (willOpen ? { [id]: true } : {}) : { ...open, [id]: willOpen }
     const title = document.getElementById(`win-title-${id}`)
-    if (willOpen && exclusive && title) holdInPlace(title)
-    setOpen(exclusive ? (willOpen ? { [id]: true } : {}) : { ...open, [id]: willOpen })
+    if (exclusive && willOpen && title) {
+      // Al cerrarse la ventana de arriba (puede medir más de 1000 px), la que se tocó se iría fuera de la vista.
+      // Se cambia todo dentro del mismo toque y se corrige el scroll antes de pintar: nada salta.
+      const top = title.getBoundingClientRect().top
+      flushSync(() => setOpen(next))
+      const keep = () => window.scrollBy({ top: title.getBoundingClientRect().top - top, behavior: 'instant' })
+      keep()
+      // El apilado de secciones (escala atada al scroll) se recalcula recién en el cuadro siguiente
+      requestAnimationFrame(() => { keep(); requestAnimationFrame(keep) })
+    } else {
+      setOpen(next)
+    }
     setHoverId(null)
   }, [open, exclusive])
 
@@ -287,6 +285,7 @@ export function Works() {
                 work={w}
                 open={!!open[w.id]}
                 anim={anim}
+                exclusive={exclusive}
                 onToggle={() => toggle(w.id)}
                 onClose={() => close(w.id)}
                 onHover={setHoverId}
