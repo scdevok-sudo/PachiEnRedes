@@ -1,5 +1,8 @@
 /* Texto de Paz (versión breve), sin cambios. La línea de rol sale de la versión extendida y solo donde hay un dato duro.
+   Balance no tiene subtítulo en la versión breve: usa la línea de rubro de la extendida.
    El resto del texto extendido queda en docs/contenido-paz-fuente.md. */
+import { balanceHref } from './site'
+
 export interface Work {
   id: string
   n: string
@@ -9,8 +12,11 @@ export interface Work {
   whatIDid: string
   /** Áreas de trabajo: chips en la tarjeta cerrada */
   areas: string[]
-  /** Dato duro de la versión extendida (una línea) */
+  /** Línea de rol de la versión extendida (va adentro de la ventana) */
   role?: string
+  /** Rubro y ejes, también de la versión extendida */
+  tags?: string
+  link?: { href: string; label: string }
 }
 
 /* El primer párrafo de Paz arranca con "Cada proyecto es un desafío diferente.": esa oración es el titular. */
@@ -18,8 +24,6 @@ export const worksIntro = [
   'Algunos necesitan ordenar su comunicación, otros encontrar un posicionamiento, desarrollar una estrategia de contenidos o transformar una identidad en acciones concretas.',
   'Estos son algunos de los proyectos en los que participé, desde la planificación estratégica hasta la producción y ejecución.',
 ]
-export const worksClosing =
-  'Cada proyecto tiene su propio contexto, sus objetivos y sus decisiones. Lo importante no es solamente lo que se publica, sino todo lo que hace que esa comunicación tenga sentido.'
 
 export const works: Work[] = [
   {
@@ -29,7 +33,7 @@ export const works: Work[] = [
     subtitle: 'Comunicación institucional en el sector de la salud',
     challenge: 'Fortalecer la comunicación digital de una institución de salud, organizar la información de sus servicios y construir una presencia coherente con su identidad institucional.',
     whatIDid: 'Planificación de la comunicación digital, desarrollo de estrategias de contenido y producción de piezas gráficas y audiovisuales para fortalecer la identidad institucional.',
-    areas: ['Comunicación institucional', 'Estrategia digital', 'Planificación', 'Producción de contenidos', 'Diseño'],
+    areas: ['Comunicación institucional', 'Estrategia', 'Planificación', 'Producción de contenidos', 'Diseño'],
     role: 'Me desempeño como responsable de comunicación y contenidos digitales.',
   },
   {
@@ -43,13 +47,15 @@ export const works: Work[] = [
     role: 'Trabajo en el proyecto desde 2021.',
   },
   {
-    id: 'bye-henry-44',
+    id: 'mirey',
     n: '03',
-    name: 'Bye Henry 44',
-    subtitle: 'Contenido audiovisual e interacción en Instagram y TikTok',
-    challenge: 'Desarrollar propuestas de contenido que conectaran con las dinámicas de la plataforma y generaran oportunidades de interacción con la audiencia.',
-    whatIDid: 'Gestión de redes sociales, planificación de contenidos y producción audiovisual. Desarrollo de videos interactivos para Instagram y TikTok y propuestas creativas orientadas a generar interacción.',
-    areas: ['Social media', 'Creatividad', 'Producción audiovisual', 'Contenido interactivo'],
+    name: 'Mirey',
+    subtitle: 'Comunicación digital y comunidad de marca',
+    challenge: 'Mostrar el verdadero valor del trabajo de una peluquería, Mirey Boutique, y lograr que sus clientas presenciales formaran parte de su comunidad virtual.',
+    whatIDid: 'Planificación de la comunicación digital, definición del tono de marca, desarrollo de contenidos y producción de piezas gráficas y audiovisuales, con foco en la interacción y en el vínculo entre la experiencia en el local y las redes.',
+    areas: ['Estrategia digital', 'Comunicación de marca', 'Gestión de comunidad', 'Contenidos', 'Producción gráfica y audiovisual'],
+    role: 'Social media manager',
+    tags: 'Comunicación digital · Belleza · Comunidad y diferencial',
   },
   {
     id: 'dermoestetica-city-bell',
@@ -59,5 +65,16 @@ export const works: Work[] = [
     challenge: 'Trabajar la presencia digital de una marca del sector de la dermoestética mediante una comunicación planificada y contenidos coherentes con su propuesta.',
     whatIDid: 'Planificación de la comunicación digital, desarrollo de contenidos y producción de piezas gráficas y audiovisuales para el posicionamiento de marca.',
     areas: ['Estrategia digital', 'Comunicación de marca', 'Contenidos', 'Producción gráfica y audiovisual'],
+  },
+  {
+    id: 'balance',
+    n: '05',
+    name: 'Balance',
+    subtitle: 'Comunicación · Marketing · Estrategia de marca · Tecnología',
+    challenge: 'Acompañar a empresas, instituciones, organizaciones y profesionales integrando comunicación, marketing, estrategia de marca y tecnología en una propuesta colaborativa.',
+    whatIDid: 'Cofundé Balance junto a dos colegas y, dentro del equipo de comunicación, participo en el desarrollo e implementación de propuestas para distintos proyectos, articulando las decisiones de comunicación con los objetivos de cada cliente y con el trabajo de otras áreas. Además, diseño y edito videos para los contenidos de cada proyecto.',
+    areas: ['Estrategia digital', 'Planificación estratégica', 'Conceptualización de propuestas', 'Contenidos digitales', 'Diseño y edición de video', 'Trabajo interdisciplinario'],
+    role: 'Creé Balance junto a dos colegas.',
+    link: { href: balanceHref, label: 'Conocé mi agencia' },
   },
 ]

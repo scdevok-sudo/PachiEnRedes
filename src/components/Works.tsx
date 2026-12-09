@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, LazyMotion, m, type FeatureBundle, type Transition, type Variants } from 'motion/react'
-import { works, worksClosing, worksIntro, type Work } from '../data/works'
+import { works, worksIntro, type Work } from '../data/works'
 import { track } from '../lib/analytics'
 import { useMedia } from '../lib/useMedia'
 import { Eyebrow } from './Eyebrow'
@@ -55,6 +55,16 @@ function WindowContent({ work, animated }: { work: Work; animated: boolean }) {
       {work.role && (
         <Row {...(animated ? { variants: rowV } : {})}>
           <dd className="m-0 border-t border-linea pt-4 font-display text-[20px] text-rosado italic">{work.role}</dd>
+          {work.tags && <dd className="m-0 mt-1.5 text-[15px] text-suave">{work.tags}</dd>}
+        </Row>
+      )}
+      {work.link && (
+        <Row {...(animated ? { variants: rowV } : {})}>
+          <dd className="m-0">
+            <a className="navlink font-semibold text-rosado" href={work.link.href} target="_blank" rel="noopener">
+              {work.link.label}<span className="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+          </dd>
         </Row>
       )}
     </dl>
@@ -238,7 +248,6 @@ export function Works() {
                 <summary className="navlink cursor-pointer text-[15px] font-semibold">Leer más</summary>
                 <div className="mt-3 flex flex-col gap-4">
                   {worksIntro.slice(1).map((p) => <p key={p} className="m-0">{p}</p>)}
-                  <p className="m-0">{worksClosing}</p>
                 </div>
               </details>
             </div>

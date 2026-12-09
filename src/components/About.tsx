@@ -1,4 +1,4 @@
-import { balanceHref, cv, fullName } from '../data/site'
+import { cv, fullName } from '../data/site'
 import avif480 from '../assets/fotos/paz-trabajando-sonriendo-480.avif'
 import avif800 from '../assets/fotos/paz-trabajando-sonriendo-800.avif'
 import avif1200 from '../assets/fotos/paz-trabajando-sonriendo-1200.avif'
@@ -81,16 +81,9 @@ export function About() {
                       <br />Universidad Nacional de La Plata. En curso desde 2023.
                     </p>
                   </div>
-                  <p className="m-0 font-display text-[22px] leading-[1.3]">
-                    Creé Balance junto a dos colegas, una agencia que integra comunicación, marketing, estrategia de marca y tecnología para acompañar a empresas, instituciones, organizaciones y profesionales.
-                  </p>
                 </div>
               </details>
             </div>
-
-            <a className="navlink font-semibold" href={balanceHref} target="_blank" rel="noopener">
-              Conocé mi agencia<span className="sr-only"> (se abre en una pestaña nueva)</span>
-            </a>
 
             {cv.available && (
               <a className="btn btn-solid inline-flex min-h-14 items-center self-start rounded-full bg-ciruela px-8 text-[17px] font-semibold text-rosado" href={cv.href} download={cv.filename}>
