@@ -42,7 +42,7 @@ export function PrivacyPage() {
 
           <h2 className={H2}>Dónde se guardan</h2>
           <p className="m-0">
-            Al enviar el formulario, tus datos se guardan en una planilla de Google (Google Sheets) a la que acceden Paz y SCdev, que desarrolló y mantiene el sitio, y Paz recibe un aviso por correo. Después se abre WhatsApp con un mensaje que ya incluye lo que completaste, por lo que WhatsApp recibe ese texto al abrirse. El mensaje solo le llega a Paz si vos lo enviás desde esa aplicación, que tiene sus propias políticas.
+            Al enviar el formulario, tus datos se guardan en una planilla de Google (Google Sheets) a la que acceden Paz y SCdev, que desarrolló y mantiene el sitio, y Paz recibe un aviso por correo. Si elegís enviarlo por WhatsApp, además se abre esa aplicación con un mensaje que ya incluye lo que completaste, por lo que WhatsApp recibe ese texto al abrirse. El mensaje solo le llega a Paz si vos lo enviás desde esa aplicación, que tiene sus propias políticas.
           </p>
 
           <h2 className={H2}>Medición de visitas</h2>

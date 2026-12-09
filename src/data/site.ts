@@ -32,7 +32,7 @@ export const privacy = {
   href: '/privacidad/',
   title: 'Política de privacidad',
   description: 'Qué datos guarda el formulario de contacto de Paz Frisenberg, para qué se usan y cómo pedir que se corrijan o eliminen.',
-  updated: { iso: '2026-12-07', label: '7 de diciembre de 2026' },
+  updated: { iso: '2026-12-09', label: '9 de diciembre de 2026' },
 } as const
 
 export const fullName = `${site.givenName} ${site.familyName}`
