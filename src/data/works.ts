@@ -8,6 +8,8 @@ export interface WorkMediaSpec {
   /** main: pieza principal y otra al lado · pair: dos iguales · single: un vertical · stack: una arriba de otra · duo: dos que en mobile se apilan */
   layout: 'main' | 'pair' | 'single' | 'stack' | 'duo'
   slots: [name: string, ratio: string][]
+  /** Pieza que se ve en la vista previa flotante (variante de 320 px) */
+  thumb: 'identidad' | 'mockup' | 'reel-poster'
 }
 
 export interface Work {
@@ -43,7 +45,7 @@ export const works: Work[] = [
     whatIDid: 'Planificación de la comunicación digital, desarrollo de estrategias de contenido y producción de piezas gráficas y audiovisuales para fortalecer la identidad institucional.',
     areas: ['Comunicación institucional', 'Estrategia', 'Planificación', 'Producción de contenidos', 'Diseño'],
     role: 'Me desempeño como responsable de comunicación y contenidos digitales.',
-    media: { layout: 'main', slots: [['identidad', '2400 / 4382'], ['feed', '1290 / 2293']] },
+    media: { thumb: 'identidad', layout: 'main', slots: [['identidad', '2400 / 4382'], ['feed', '1290 / 2293']] },
   },
   {
     id: 'grow-prevencion',
@@ -54,7 +56,7 @@ export const works: Work[] = [
     whatIDid: 'Desarrollo de estrategias digitales, planificación, conceptualización creativa, producción de contenidos, gestión de redes sociales y análisis de métricas.',
     areas: ['Estrategia digital', 'Marketing de contenidos', 'Storytelling', 'Gestión de redes', 'Análisis de métricas'],
     role: 'Trabajo en el proyecto desde 2021.',
-    media: { layout: 'stack', slots: [['mockup', '2800 / 1500'], ['laminas', '4 / 5']] },
+    media: { thumb: 'mockup', layout: 'stack', slots: [['mockup', '2800 / 1500'], ['laminas', '4 / 5']] },
   },
   {
     id: 'mirey',
@@ -66,7 +68,7 @@ export const works: Work[] = [
     areas: ['Estrategia digital', 'Comunicación de marca', 'Gestión de comunidad', 'Contenidos', 'Producción gráfica y audiovisual'],
     role: 'Social media manager',
     tags: 'Comunicación digital · Belleza · Comunidad y diferencial',
-    media: { layout: 'single', slots: [['reel', '9 / 16']] },
+    media: { thumb: 'reel-poster', layout: 'single', slots: [['reel', '9 / 16']] },
   },
   {
     id: 'dermoestetica-city-bell',
@@ -76,7 +78,7 @@ export const works: Work[] = [
     challenge: 'Trabajar la presencia digital de una marca del sector de la dermoestética mediante una comunicación planificada y contenidos coherentes con su propuesta.',
     whatIDid: 'Planificación de la comunicación digital, desarrollo de contenidos y producción de piezas gráficas y audiovisuales para el posicionamiento de marca.',
     areas: ['Estrategia digital', 'Comunicación de marca', 'Contenidos', 'Producción gráfica y audiovisual'],
-    media: { layout: 'pair', slots: [['reel', '9 / 16'], ['feed', '9 / 16']] },
+    media: { thumb: 'reel-poster', layout: 'pair', slots: [['reel', '9 / 16'], ['feed', '9 / 16']] },
   },
   {
     id: 'balance',
@@ -88,6 +90,6 @@ export const works: Work[] = [
     areas: ['Estrategia digital', 'Planificación estratégica', 'Conceptualización de propuestas', 'Contenidos digitales', 'Diseño y edición de video', 'Trabajo interdisciplinario'],
     role: 'Creé Balance junto a dos colegas.',
     link: { href: balanceHref, label: 'Conocé mi agencia' },
-    media: { layout: 'duo', slots: [['mockup', '4 / 5'], ['laminas', '4 / 5']] },
+    media: { thumb: 'mockup', layout: 'duo', slots: [['mockup', '4 / 5'], ['laminas', '4 / 5']] },
   },
 ]

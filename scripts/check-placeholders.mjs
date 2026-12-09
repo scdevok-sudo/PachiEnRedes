@@ -79,7 +79,7 @@ if (!existsSync('public/cv-paz-frisenberg.pdf')) found.push({ file: 'public/', k
 {
   const missing = [
     'cruz-del-sur/identidad-800.avif', 'cruz-del-sur/feed-800.avif', 'grow-prevencion/mockup-800.avif', 'grow-prevencion/lamina-7-800.avif',
-    'mirey/reel.mp4', 'dermoestetica-city-bell/reel.mp4', 'dermoestetica-city-bell/feed-800.avif', 'balance/mockup-800.avif', 'balance/lamina-7-800.avif',
+    'mirey/reel.mp4', 'dermoestetica-city-bell/reel.mp4', 'dermoestetica-city-bell/feed-800.avif', 'balance/mockup-800.avif', 'balance/lamina-7-800.avif', 'balance/mockup-320.avif',
   ].filter((f) => !existsSync(`src/assets/proyectos/${f}`))
   if (missing.length) found.push({ file: 'src/assets/proyectos/', kind: 'material de proyectos', value: `faltan ${missing.join(', ')}: copiar los originales a src/assets/originals/clientes/ y correr npm run images` })
 }

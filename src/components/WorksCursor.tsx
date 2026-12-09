@@ -1,5 +1,19 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Work } from '../data/works'
+
+// Solo las direcciones: la imagen se descarga cuando se monta, o sea al pasar por la barra de ese proyecto.
+const thumbs = import.meta.glob<string>('../assets/proyectos/*/*-320.{avif,webp}', { eager: true, query: '?url&no-inline', import: 'default' })
+
+function Thumb({ work }: { work: Work }) {
+  const src = (ext: string) => thumbs[`../assets/proyectos/${work.id}/${work.media?.thumb}-320.${ext}`]
+  if (!src('webp')) return null
+  return (
+    <picture>
+      <source type="image/avif" srcSet={src('avif')} />
+      <img src={src('webp')} alt="" width={170} height={150} decoding="async" data-thumb={work.media?.thumb} />
+    </picture>
+  )
+}
 
 /* Cursor circular con "Abrir" y vista previa flotante de la pieza, solo dentro de Trabajos,
    solo con puntero fino y solo sobre una barra cerrada. Sigue al cursor con retraso suave (rAF)
@@ -13,6 +27,9 @@ export function WorksCursor({ work, active }: { work: Work | null; active: boole
   const raf = useRef(0)
   const activeRef = useRef(active)
   const loop = useRef<() => void>(() => {})
+  // Último proyecto señalado: la tarjeta conserva su contenido mientras se desvanece
+  const [shown, setShown] = useState<Work | null>(null)
+  if (work && work !== shown) setShown(work)
 
   useEffect(() => {
     loop.current = () => {
@@ -59,8 +76,10 @@ export function WorksCursor({ work, active }: { work: Work | null; active: boole
       </div>
       <div ref={preview} aria-hidden="true" className="works-preview-pos">
         <div className="works-preview" data-on={active}>
-          <span>Proyecto {work?.n}</span>
-          <strong>{work?.name}</strong>
+          <span>Proyecto {shown?.n}</span>
+          {/* `key`: al cambiar de proyecto no queda la imagen anterior mientras llega la nueva */}
+          <div className="works-thumb">{shown && <Thumb key={shown.id} work={shown} />}</div>
+          <strong>{shown?.name}</strong>
         </div>
       </div>
     </>

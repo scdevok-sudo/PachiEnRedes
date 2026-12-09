@@ -98,10 +98,12 @@ const WORK_VIDEOS = {
   'dermoestetica-city-bell': { file: 'Dermoestetica/Reel.mp4', cuts: [[0, 10.95]], ending: { holdAt: 10.68, length: 11.2, fade: 0.4 }, poster: 1.5 },
 }
 const VIDEO_KBPS = 700
+// Pieza de cada proyecto que además sale en 320 px, para la vista previa flotante (`thumb` en src/data/works.ts)
+const THUMBS = { 'cruz-del-sur': 'identidad', 'grow-prevencion': 'mockup', mirey: 'reel-poster', 'dermoestetica-city-bell': 'reel-poster', balance: 'mockup' }
 const MAX_VIDEO = 1_500_000
 
-/** 480, 800 y 1200 px en AVIF y WebP. `input` es una ruta o un buffer. */
-async function variants(input, dir, name, region) {
+/** 480, 800 y 1200 px en AVIF y WebP (más 320 si es la miniatura). `input` es una ruta o un buffer. */
+async function variants(input, dir, name, region, thumb) {
   const at = (w) => {
     const img = sharp(input)
     return (region ? img.extract(region) : img).flatten({ background: '#ffffff' }).resize({ width: w, withoutEnlargement: true })
@@ -110,7 +112,7 @@ async function variants(input, dir, name, region) {
     const encode = (w, quality) => at(w)[format]({ quality, effort: format === 'avif' ? 7 : 6 })
     let quality = start
     while (quality > 24 && (await encode(800, quality).toBuffer()).length > MAX_WORK_800) quality -= 4
-    for (const w of WIDTHS) {
+    for (const w of thumb ? [320, ...WIDTHS] : WIDTHS) {
       const out = `${dir}/${name}-${w}.${format}`
       const info = await encode(w, quality).toFile(out)
       console.log(`${out}  ${info.width}x${info.height}  q${quality} ${kb(out)}`)
@@ -123,7 +125,7 @@ for (const [slug, images] of Object.entries(WORK_IMAGES)) {
   for (const { name, file, region } of images) {
     if (!has(`${CLIENTS}/${file}`)) continue
     mkdirSync(dir, { recursive: true })
-    await variants(`${CLIENTS}/${file}`, dir, name, region)
+    await variants(`${CLIENTS}/${file}`, dir, name, region, THUMBS[slug] === name)
   }
 }
 
@@ -171,5 +173,5 @@ for (const [slug, spec] of Object.entries(WORK_VIDEOS)) {
   console.log(`${out}  ${length.toFixed(1)} s  ${kb(out)}`)
   if (bytes > MAX_VIDEO) throw new Error(`${out} pesa ${bytes} bytes (tope ${MAX_VIDEO}): acortar los tramos`)
   const frame = execFileSync(ffmpeg, ['-v', 'error', '-ss', String(poster), '-i', input, '-frames:v', '1', '-f', 'image2pipe', '-c:v', 'png', '-'], { maxBuffer: 32 * 1024 * 1024 })
-  await variants(frame, dir, 'reel-poster')
+  await variants(frame, dir, 'reel-poster', undefined, THUMBS[slug] === 'reel-poster')
 }
