@@ -2,9 +2,15 @@
 // Genera las variantes web desde src/assets/originals/ (carpeta ignorada por git: los originales no se commitean).
 //  - Retrato del hero: a color, con el canal alfa intacto (el fondo lo pone el panel ciruela). 640, 960 y 1280 px.
 //  - Fotos: 480, 800 y 1200 px; la variante de 800 px no pasa de 120 KB (si pasa, baja la calidad).
+//  - Proyectos (originals/clientes/): imágenes en 480, 800 y 1200 px (≤90 KB la de 800) y videos MP4 con póster.
+//    La salida (src/assets/proyectos/) tampoco se commitea mientras el repo sea público.
 // AVIF y WebP, sin metadatos: sharp los descarta (EXIF con GPS incluido) y convierte el color a sRGB.
-// Si falta un original se avisa y se saltea: las variantes ya generadas están commiteadas.
-import { mkdirSync, existsSync, statSync } from 'node:fs'
+// Si falta un original se avisa y se saltea.
+import { mkdirSync, existsSync, statSync, mkdtempSync, rmSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import ffmpeg from 'ffmpeg-static'
 import sharp from 'sharp'
 
 const SRC = 'src/assets/originals'
@@ -54,4 +60,98 @@ for (const { name, crop, top = 0.5 } of PHOTOS) {
       console.log(`${name} ${w}w  ${info.width}x${info.height}  ${format} q${quality} ${kb(out)}`)
     }
   }
+}
+
+// ---- Proyectos ----
+const CLIENTS = `${SRC}/clientes`
+const WORKS_OUT = 'src/assets/proyectos'
+const MAX_WORK_800 = 90 * 1024
+// Capturas del perfil: quedan solo 4 filas completas de la grilla. Afuera la barra de estado del
+// celular, el encabezado con "Seguir", las pestañas y la barra de navegación de Instagram.
+const slides = (dir, prefix, first) => Array.from({ length: 7 }, (_, i) => ({ name: `lamina-${i + 1}`, file: `${dir}/${prefix}${first + i}.png` }))
+const WORK_IMAGES = {
+  'cruz-del-sur': [
+    { name: 'identidad', file: 'Cruz/Identidad visual.png' },
+    { name: 'feed', file: 'Cruz/Feed.png', region: { left: 0, top: 159, width: 1290, height: 2293 } },
+  ],
+  'grow-prevencion': [
+    { name: 'mockup', file: 'Grow/Carrusel.PNG' },
+    ...slides('Grow/Carrusel desarmado', 'Historias - Grow - ', 10),
+  ],
+  'dermoestetica-city-bell': [
+    { name: 'feed', file: 'Dermoestetica/Feeddermo.PNG', region: { left: 0, top: 464, width: 1290, height: 2292 } },
+  ],
+  balance: [
+    { name: 'mockup', file: 'Balance/Carrusel.PNG' },
+    ...slides('Balance/Carrrusel desarmado', 'Contenido balance - ', 30), // "Carrrusel": así se llama la carpeta
+  ],
+}
+// `cuts`: tramos del original (segundos) que se conservan. Con 700 kbps entran unos 15 s en 1,5 MB.
+// `poster`: segundo del original que se usa como portada.
+const WORK_VIDEOS = {
+  // Cortes de apertura + el resultado final. El archivo original además llega truncado en el último medio segundo.
+  mirey: { file: 'Mirey/Reel.mp4', cuts: [[0, 8.3], [15.13, 22.23]], poster: 19.5 },
+  // Termina en una pausa del habla
+  'dermoestetica-city-bell': { file: 'Dermoestetica/Reel.mp4', cuts: [[0, 15.55]], poster: 1.5 },
+}
+const VIDEO_KBPS = 700
+const MAX_VIDEO = 1_500_000
+
+/** 480, 800 y 1200 px en AVIF y WebP. `input` es una ruta o un buffer. */
+async function variants(input, dir, name, region) {
+  const at = (w) => {
+    const img = sharp(input)
+    return (region ? img.extract(region) : img).flatten({ background: '#ffffff' }).resize({ width: w, withoutEnlargement: true })
+  }
+  for (const [format, start] of [['avif', 58], ['webp', 80]]) {
+    const encode = (w, quality) => at(w)[format]({ quality, effort: format === 'avif' ? 7 : 6 })
+    let quality = start
+    while (quality > 24 && (await encode(800, quality).toBuffer()).length > MAX_WORK_800) quality -= 4
+    for (const w of WIDTHS) {
+      const out = `${dir}/${name}-${w}.${format}`
+      const info = await encode(w, quality).toFile(out)
+      console.log(`${out}  ${info.width}x${info.height}  q${quality} ${kb(out)}`)
+    }
+  }
+}
+
+for (const [slug, images] of Object.entries(WORK_IMAGES)) {
+  const dir = `${WORKS_OUT}/${slug}`
+  for (const { name, file, region } of images) {
+    if (!has(`${CLIENTS}/${file}`)) continue
+    mkdirSync(dir, { recursive: true })
+    await variants(`${CLIENTS}/${file}`, dir, name, region)
+  }
+}
+
+/** MP4 H.264 540x960 en dos pasadas, AAC mono 64 kbps, faststart y sin metadatos. */
+function encodeVideo(input, out, cuts) {
+  const end = cuts.at(-1)[1]
+  // Cada tramo con un fundido de audio de 0,15 s en las puntas, para que el empalme no haga "clic"
+  const parts = cuts.map(([from, to], i) =>
+    `[0:v]trim=${from}:${to},setpts=PTS-STARTPTS[v${i}];[0:a]atrim=${from}:${to},asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=${(to - from - 0.15).toFixed(2)}:d=0.15[a${i}]`)
+  const joined = `${cuts.map((_, i) => `[v${i}][a${i}]`).join('')}concat=n=${cuts.length}:v=1:a=1[vc][a]`
+  const graph = `${parts.join(';')};${joined};[vc]scale=540:960:out_range=tv,format=yuv420p[v]`
+  const log = mkdtempSync(join(tmpdir(), 'x264-'))
+  const common = [
+    '-v', 'error', '-y', '-t', String(end + 0.1), '-i', input, '-filter_complex', graph, '-map', '[v]', '-map', '[a]',
+    '-c:v', 'libx264', '-preset', 'slow', '-b:v', `${VIDEO_KBPS}k`, '-maxrate', '900k', '-bufsize', '1400k', '-passlogfile', join(log, 'pass'),
+  ]
+  execFileSync(ffmpeg, [...common, '-pass', '1', '-f', 'null', '-'], { stdio: 'inherit' })
+  execFileSync(ffmpeg, [...common, '-pass', '2', '-c:a', 'aac', '-ac', '1', '-b:a', '64k', '-map_metadata', '-1', '-movflags', '+faststart', out], { stdio: 'inherit' })
+  rmSync(log, { recursive: true, force: true })
+}
+
+for (const [slug, { file, cuts, poster }] of Object.entries(WORK_VIDEOS)) {
+  const input = `${CLIENTS}/${file}`
+  if (!has(input)) continue
+  const dir = `${WORKS_OUT}/${slug}`
+  mkdirSync(dir, { recursive: true })
+  const out = `${dir}/reel.mp4`
+  encodeVideo(input, out, cuts)
+  const bytes = statSync(out).size
+  console.log(`${out}  ${cuts.reduce((t, [a, b]) => t + b - a, 0).toFixed(1)} s  ${kb(out)}`)
+  if (bytes > MAX_VIDEO) throw new Error(`${out} pesa ${bytes} bytes (tope ${MAX_VIDEO}): acortar los tramos`)
+  const frame = execFileSync(ffmpeg, ['-v', 'error', '-ss', String(poster), '-i', input, '-frames:v', '1', '-f', 'image2pipe', '-c:v', 'png', '-'], { maxBuffer: 32 * 1024 * 1024 })
+  await variants(frame, dir, 'reel-poster')
 }
