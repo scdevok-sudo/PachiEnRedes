@@ -220,7 +220,7 @@ El desafío: fortalecer la comunicación digital de una institución de salud, o
 
 Mi trabajo: planificación de la comunicación digital, desarrollo de estrategias de contenido y producción de piezas gráficas y audiovisuales para fortalecer la identidad institucional.
 
-Áreas de trabajo: comunicación institucional · estrategia digital · planificación · producción de contenidos · diseño.
+Áreas de trabajo: comunicación institucional · estrategia · planificación · producción de contenidos · diseño.
 
 PROYECTO 02\. GROW PREVENCIÓN
 
@@ -232,15 +232,17 @@ Mi trabajo: desarrollo de estrategias digitales, planificación, conceptualizaci
 
 Áreas de trabajo: estrategia digital · marketing de contenidos · storytelling · gestión de redes · análisis de métricas.
 
-PROYECTO 03\. BYE HENRY 44
+PROYECTO 03\. MIREY 
 
-Contenido audiovisual e interacción en Instagram y TikTok.
+Social media manager
 
-El desafío: desarrollar propuestas de contenido que conectaran con las dinámicas de la plataforma y generaran oportunidades de interacción con la audiencia.
+Comunicación digital y comunidad de marca.
 
-Mi trabajo: gestión de redes sociales, planificación de contenidos y producción audiovisual. Desarrollo de videos interactivos para Instagram y TikTok y propuestas creativas orientadas a generar interacción.
+El desafío: mostrar el verdadero valor del trabajo de una peluquería, Mirey Boutique, y lograr que sus clientas presenciales formaran parte de su comunidad virtual.
 
-Áreas de trabajo: social media · creatividad · producción audiovisual · contenido interactivo.
+Mi trabajo: planificación de la comunicación digital, definición del tono de marca, desarrollo de contenidos y producción de piezas gráficas y audiovisuales, con foco en la interacción y en el vínculo entre la experiencia en el local y las redes.
+
+Áreas de trabajo: estrategia digital · comunicación de marca · gestión de comunidad · contenidos · producción gráfica y audiovisual.
 
 PROYECTO 04\. DERMOESTÉTICA CITY BELL
 
@@ -252,7 +254,13 @@ Mi trabajo: planificación de la comunicación digital, desarrollo de contenidos
 
 Áreas de trabajo: estrategia digital · comunicación de marca · contenidos · producción gráfica y audiovisual.
 
-Cada proyecto tiene su propio contexto, sus objetivos y sus decisiones. Lo importante no es solamente lo que se publica, sino todo lo que hace que esa comunicación tenga sentido.
+PROYECTO 05\. BALANCE
+
+El desafío: acompañar a empresas, instituciones, organizaciones y profesionales integrando comunicación, marketing, estrategia de marca y tecnología en una propuesta colaborativa.
+
+Mi trabajo: cofundé Balance junto a dos colegas y, dentro del equipo de comunicación, participo en el desarrollo e implementación de propuestas para distintos proyectos, articulando las decisiones de comunicación con los objetivos de cada cliente y con el trabajo de otras áreas. Además, diseño y edito videos para los contenidos de cada proyecto.
+
+Áreas de trabajo: estrategia digital · planificación estratégica · conceptualización de propuestas · contenidos digitales · diseño y edición de video · trabajo interdisciplinario.
 
 ***SINO, MÁS EXTENSO:***
 
@@ -282,6 +290,26 @@ Participo en la organización y conceptualización de contenidos para comunicar 
 
 Desde mi rol, trabajo en la planificación y el desarrollo de propuestas comunicacionales, articulando las necesidades de la institución con los recursos y formatos propios de los canales digitales.
 
+Áreas de trabajo: comunicación institucional · estrategia · planificación · producción de contenidos · diseño.
+
+---
+
+**MIREY**
+
+**Comunicación digital . Belleza . Comunidad y Diferencial**
+
+Estuve a cargo de la estrategia y la gestión de las redes sociales de Mirey Boutique, una peluquería, con el objetivo de mostrar el verdadero valor de su trabajo y trasladarlo al entorno digital.
+
+Mi participación comprendió la planificación de la comunicación, la definición del tono de la marca, la creación de contenidos y la producción de piezas gráficas y audiovisuales que reflejaran la calidad de sus servicios y el trabajo del equipo.
+
+Trabajé en la organización de un plan de contenidos coherente con la identidad del salón y en la construcción de mensajes que permitieron comunicar sus servicios de manera clara, cercana y profesional.
+
+Desde mi rol, me propuse que las clientas que visitaban el local formaran parte de la comunidad virtual. Para eso impulsé la interacción, generé contenidos que las involucraran y fortalecí el vínculo entre la experiencia presencial y la presencia digital, de modo que cada contenido respondiera a una intención comunicacional y contribuyera a construir una imagen consistente de la marca.
+
+Áreas de trabajo: estrategia digital · comunicación de marca · gestión de comunidad · contenidos · producción gráfica y audiovisual.
+
+---
+
 ## **GROW PREVENCIÓN**
 
 **Comunicación digital · Deporte · Entrenamiento y prevención**
@@ -296,17 +324,9 @@ El trabajo requiere comprender las particularidades de una propuesta que integra
 
 A lo largo del proyecto, la planificación y la producción se articulan para sostener una comunicación coherente, que no se limite a mostrar actividades, sino que también permita transmitir el valor y el enfoque del centro.
 
-## **BYE HENRY 44**
+Áreas de trabajo: estrategia digital · gestión de redes · análisis de métricas.
 
-**Comunicación digital · Instagram y TikTok · Producción audiovisual**
-
-Gestión de redes sociales y desarrollo de contenidos con foco en la creatividad, los formatos audiovisuales y la interacción.
-
-Durante mi participación en el proyecto trabajé en la gestión de Instagram y TikTok, involucrándome en la planificación de contenidos, el desarrollo de propuestas creativas y la producción audiovisual.
-
-Uno de los ejes del trabajo fue explorar formatos dinámicos y participativos, especialmente a través de videos interactivos con personas para TikTok. Esto implicó pensar contenidos que captaran la atención, invitaran a participar y aprovecharan las posibilidades expresivas de cada plataforma.
-
-Mi aporte estuvo orientado a transformar ideas en propuestas concretas, considerando los lenguajes, las dinámicas y los formatos propios de cada red social. Una experiencia que me permitió profundizar en la creación de contenidos digitales desde una perspectiva creativa y adaptada a los hábitos de consumo de las audiencias.
+---
 
 ## **DERMOESTÉTICA CITY BELL**
 
@@ -314,11 +334,13 @@ Mi aporte estuvo orientado a transformar ideas en propuestas concretas, consider
 
 Planificación y desarrollo de contenidos digitales para una marca del sector de la dermoestética.
 
-Mi participación comprende la planificación de la comunicación digital, el desarrollo de contenidos y la producción de piezas gráficas y audiovisuales orientadas al posicionamiento de la marca.
+Mi participación comprendió la planificación de la comunicación digital, el desarrollo de contenidos y la producción de piezas gráficas y audiovisuales orientadas al posicionamiento de la marca.
 
-Trabajo en la organización de propuestas de contenido y en la construcción de mensajes que permitan comunicar sus servicios de manera clara y mantener una presencia digital coherente con su identidad.
+Trabajé en la organización de propuestas de contenido y en la construcción de mensajes que permitieron comunicar sus servicios de manera clara y mantener una presencia digital coherente con su identidad.
 
-Desde mi rol, integro la planificación editorial con la conceptualización y producción de materiales para redes sociales, buscando que cada contenido responda a una intención comunicacional y contribuya a construir una imagen consistente de la marca.
+Desde mi rol, integré la planificación con la conceptualización y producción de materiales para redes sociales, buscando que cada contenido respondiera a una intención comunicacional y contribuyera a construir una imagen consistente de la marca.
+
+---
 
 ## **BALANCE**
 
@@ -333,6 +355,8 @@ El trabajo se construye de manera colaborativa con profesionales de distintas á
 Mi participación incluye el trabajo sobre estrategias y contenidos digitales, la conceptualización de propuestas y su desarrollo, articulando las decisiones de comunicación con los objetivos de cada proyecto y con el trabajo del resto del equipo.
 
 Esta experiencia amplía mi mirada profesional y fortalece una forma de entender la comunicación que va más allá de los canales: como una herramienta para construir identidad, transmitir valor y acompañar el crecimiento de las organizaciones.
+
+Áreas de trabajo: estrategia digital · planificación estratégica · conceptualización de propuestas · contenidos digitales · diseño y edición de video · trabajo interdisciplinario.
 
 ---
 
