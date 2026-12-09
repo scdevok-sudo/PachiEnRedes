@@ -76,7 +76,16 @@
 .cbtn-primary { background: var(--lima); color: var(--ciruela); border: 1.5px solid var(--lima); }
 .cbtn-secondary { background: transparent; color: var(--blanco-rosado); border: 1.5px solid var(--linea-fuerte); }
 .cbtn:disabled { opacity: .6; cursor: progress; transform: none; }
-.consulta-actions-3 { margin-top: 2px; }
+/* Paso 3: WhatsApp es la acción principal (más grande; en mobile a todo el ancho), debajo las otras dos */
+.consulta-send { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 2px; }
+.cbtn-wa { gap: 10px; min-height: 60px; padding: 0 36px; font-size: 19px; }
+.consulta-send .consulta-actions { align-items: center; width: 100%; margin-top: 8px; }
+.cbtn-tertiary {
+  min-height: 44px; padding: 0 14px; background: none; border: 0; color: var(--suave); font-size: 16px;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) { .cbtn-tertiary:hover { color: var(--blanco-rosado); } }
+@media (max-width: 767px) { .cbtn-wa { align-self: stretch; padding: 0 16px; } }
 .consulta-privacy { margin: 0; font-size: 14px; color: var(--suave); }
 .consulta-privacy a { color: var(--blanco-rosado); text-decoration: underline; text-underline-offset: 3px; }
 .consulta-error { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--blanco-rosado); border-radius: 14px; }

@@ -107,7 +107,7 @@ Si el cambio agrega permisos (por ejemplo un servicio de Google nuevo), Google p
 
 - El sitio manda `Content-Type: text/plain` con el JSON en el body: es una "request simple" y no dispara preflight CORS, que Apps Script no soporta.
 - Si el guardado falla (script caído, cuota, sin conexión), el sitio muestra el error y ofrece **seguir por WhatsApp** con el mensaje armado, así la consulta no se pierde. "Enviar y abrir WhatsApp" abre el chat aunque el guardado falle.
-- La inversión, la etapa y el sitio son opcionales: ninguno bloquea el guardado. La regla es nombre y al menos un medio de contacto (correo o WhatsApp).
+- La inversión, la etapa y el sitio son opcionales: ninguno bloquea el guardado. La regla es nombre, al menos una necesidad y un medio de contacto (correo o WhatsApp). La excepción es el botón "Enviarlo por WhatsApp": la columna Origen dice `pop-up · WhatsApp` y el contacto es opcional. Con "Enviar consulta" dice `pop-up · correo`.
 - Las celdas que empiezan con `=`, `+`, `-` o `@` se guardan con un apóstrofo delante para que Sheets no las interprete como fórmulas (un WhatsApp con `+54` se ve igual).
 - Cuota del correo: una cuenta gratuita de Google envía hasta ~100 correos por día desde Apps Script; sobra para este volumen. Si el correo falla, la fila igual se guarda.
 - La columna **Estado** arranca en `Nuevo`; Paz la puede cambiar a mano (por ejemplo `Contactado`, `Cerrado`).

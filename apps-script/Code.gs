@@ -132,7 +132,8 @@ function necesidades_(v) {
 
 function validate_(c) {
   if (!c.nombre) return 'Falta el nombre';
-  if (!c.whatsapp && !c.correo) return 'Falta un medio de contacto (WhatsApp o correo)';
+  // Por WhatsApp (Origen "pop-up · WhatsApp") el contacto es opcional: el número llega con el mensaje.
+  if (!c.whatsapp && !c.correo && !/WhatsApp$/.test(c.origen)) return 'Falta un medio de contacto (WhatsApp o correo)';
   if (c.whatsapp) {
     var digits = c.whatsapp.replace(/\D/g, '').length;
     if (!/^\+?[\d\s().-]+$/.test(c.whatsapp) || digits < 8 || digits > 15) return 'WhatsApp inválido';
