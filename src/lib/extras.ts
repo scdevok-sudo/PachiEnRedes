@@ -40,8 +40,11 @@ function marquee() {
 }
 
 /** Conteo de +6 años y +20 redes desde 0 al entrar en pantalla. El valor final ya está en el HTML: si este código
-    no corre (sin JS, reduced-motion) se ve el número final. Se fija el ancho antes de contar para no mover el layout. */
+    no corre (sin JS, reduced-motion, Save-Data) se ve el número final desde el primer cuadro. El final sale de
+    `data-count`, nunca del texto en pantalla (que puede estar a mitad de la cuenta). Se fija el ancho antes de
+    contar para no mover el layout. */
 function counters() {
+  if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return
   const els = document.querySelectorAll<HTMLElement>('[data-count]')
   if (!els.length) return
   const io = new IntersectionObserver((entries) => {
@@ -49,20 +52,22 @@ function counters() {
       if (!e.isIntersecting) continue
       io.unobserve(e.target)
       const el = e.target as HTMLElement
-      const final = el.textContent ?? ''
       const to = Number(el.dataset.count)
-      const prefix = final.replace(/[0-9].*$/, '')
+      const show = (n: number) => { el.textContent = `+${n}` }
       el.style.display = 'inline-block'
       el.style.minWidth = `${el.getBoundingClientRect().width}px`
       const t0 = performance.now()
+      let done = false
       const step = (t: number) => {
-        const p = Math.min(1, (t - t0) / 1300)
-        el.textContent = `${prefix}${Math.round(to * (1 - Math.pow(1 - p, 3)))}`
+        if (done) return
+        const p = Math.max(0, Math.min(1, (t - t0) / 1300))
+        show(Math.round(to * (1 - Math.pow(1 - p, 3))))
         if (p < 1) requestAnimationFrame(step)
-        else el.textContent = final
       }
-      el.textContent = `${prefix}0`
+      show(0)
       requestAnimationFrame(step)
+      // Si el navegador frena los cuadros (pestaña en segundo plano, ahorro de batería), igual llega al final
+      setTimeout(() => { done = true; show(to) }, 1500)
     }
   }, { threshold: 0.6 })
   els.forEach((el) => io.observe(el))
@@ -163,8 +168,12 @@ function chat() {
   pending.forEach((b) => io.observe(b))
 }
 
+let started = false
+
 export function init() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  // Una sola vez: en desarrollo React corre los efectos dos veces y cada extra quedaba duplicado
+  if (started || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  started = true
   marquee()
   counters()
   magnet()
