@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { track } from '../lib/analytics'
-import { emptyConsulta, sendConsulta, validate, whatsappLink, type ConsultaData, type Errors } from '../lib/consulta'
+import { emptyConsulta, whatsappLink, type ConsultaData } from '../lib/consulta'
+import { sendConsulta, validate, type Errors } from '../lib/envio'
 import { ETAPAS, FIELD_LABELS, INVERSIONES, LIMITS, NECESIDADES, NEXT_STEPS, STEP_TITLES } from '../data/form'
 import { privacy } from '../data/site'
 
