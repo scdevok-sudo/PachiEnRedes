@@ -105,7 +105,8 @@ function Carousel({ id, ratio, item }: { id: string; ratio: string; item: Extrac
   const track = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
   const target = useRef(0) // destino pedido: dos toques seguidos avanzan dos láminas aunque el scroll no haya llegado
-  const total = item.alts.length
+  const slides = item.visible.map((n) => ({ n, alt: item.alts[n - 1] }))
+  const total = slides.length
   const folder = id.split('/')[0]
 
   const go = (i: number) => {
@@ -136,16 +137,16 @@ function Carousel({ id, ratio, item }: { id: string; ratio: string; item: Extrac
           if (Math.abs(el.scrollLeft - i * el.clientWidth) < 2) target.current = i
         }}
       >
-        {item.alts.map((alt, i) => (
-          <div key={alt} role="group" aria-roledescription="lámina" aria-label={`${i + 1} de ${total}`}>
-            <Picture {...item} path={`${folder}/lamina-${i + 1}`} alt={alt} />
+        {slides.map(({ n, alt }, i) => (
+          <div key={n} role="group" aria-roledescription="lámina" aria-label={`${i + 1} de ${total}`}>
+            <Picture {...item} path={`${folder}/lamina-${n}`} alt={alt} />
           </div>
         ))}
       </div>
       <div className="media-bar">
         <button type="button" className="media-btn" aria-label="Lámina anterior" aria-disabled={index === 0} onClick={() => go(target.current - 1)}><Icon name="prev" /></button>
         <div className="media-dots" aria-hidden="true">
-          {item.alts.map((alt, i) => <span key={alt} data-on={i === index} />)}
+          {slides.map(({ n }, i) => <span key={n} data-on={i === index} />)}
         </div>
         <p className="sr-only" aria-live="polite">Lámina {index + 1} de {total}</p>
         <button type="button" className="media-btn" aria-label="Lámina siguiente" aria-disabled={index === total - 1} onClick={() => go(target.current + 1)}><Icon name="next" /></button>

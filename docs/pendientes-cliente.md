@@ -34,9 +34,10 @@ A confirmar con Paz:
 
 - **Permiso de cada cliente** para mostrar su material.
 - **Cruz del Sur, grilla de Instagram**: se ven las visualizaciones de cada publicación (el ojo con el número). ¿Se pueden mostrar? Si no, hace falta otra captura.
-- **Grow, última lámina**: dice "08 / 08" y el carrusel tiene 7. ¿Falta una?
-- **Grow, última lámina**: muestra el número de WhatsApp del centro.
-- **Balance, lámina de llamados a la acción**: dice "Escríbinos" (va "Escribinos"). Se corrige en el diseño original.
+- **Grow, última lámina (la 7): oculta.** Dice "08 / 08" y el carrusel tiene 7. ¿Falta una? También muestra el número de WhatsApp del centro.
+- **Balance, lámina de llamados a la acción (la 5): oculta.** Dice "Escríbinos" (va "Escribinos"). Se corrige en el diseño original.
+- **Las portadas (mockups) todavía muestran esas dos láminas**, en chico: la de Balance deja ver "Escríbinos" y la de Grow, la de cierre. Si hace falta, pedirle los mockups corregidos.
+- Para reactivar una lámina: agregar su número en `VISIBLE_SLIDES` (`src/data/media.ts`). Si Paz manda el archivo corregido, reemplazar el original y correr `npm run images`.
 - **Reels recortados** por peso: el de Mirey (15 s) une el comienzo con el resultado final con un fundido; el de Dermoestética (11 s) termina al final de la primera frase ("…cambios en la calidad de piel."). La frase siguiente, sobre fotorejuvenecimiento, terminaba a los 18 s y no entraba en 1,5 MB. Si prefiere otros tramos, se cambian en `scripts/build-images.mjs` (`cuts`).
 - **Reel de Mirey**: el archivo llegó con el último medio segundo dañado. No afecta (queda fuera del recorte).
 

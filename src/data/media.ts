@@ -1,6 +1,13 @@
 /* Textos alternativos y tamaños del material de proyectos. Los archivos los genera `npm run images` en
    src/assets/proyectos/ (fuera de git mientras el repo sea público). Solo lo importa el chunk de WorkMedia. */
 
+/** Láminas que se muestran en cada carrusel, en orden (el número es el de `lamina-N`).
+    Para reactivar una, agregar su número. Ver docs/pendientes-cliente.md. */
+const VISIBLE_SLIDES = {
+  grow: [1, 2, 3, 4, 5, 6], // oculta la 7: dice "08 / 08" y son siete
+  balance: [1, 2, 3, 4, 6, 7], // oculta la 5: dice "Escríbinos"
+}
+
 /** `width` y `height` son los de la variante más grande; `sizes`, el ancho real en pantalla. */
 interface Image { alt: string; width: number; height: number; sizes: string }
 
@@ -8,8 +15,8 @@ export type Media =
   | ({ kind: 'image' } & Image)
   /** El video es `reel.mp4` y su portada `reel-poster` */
   | ({ kind: 'video' } & Image)
-  /** Láminas `lamina-1` a `lamina-N`, en el orden de `alts` */
-  | ({ kind: 'carousel'; label: string; alts: string[] } & Omit<Image, 'alt'>)
+  /** `alts` describe todas las láminas (`lamina-1` en adelante); `visible` dice cuáles se muestran */
+  | ({ kind: 'carousel'; label: string; alts: string[]; visible: number[] } & Omit<Image, 'alt'>)
 
 const SLIDE = { width: 1200, height: 1500, sizes: '(min-width: 1024px) 360px, (min-width: 440px) 360px, calc(100vw - 74px)' }
 const HALF = '(min-width: 1024px) 234px, (min-width: 600px) 254px, calc(50vw - 43px)'
@@ -28,7 +35,7 @@ export const media: Record<string, Media> = {
     alt: 'Carrusel de la guía de actividades de Grow Prevención: la lámina de Pilates en un celular y las demás a los costados.',
   },
   'grow-prevencion/laminas': {
-    kind: 'carousel', label: 'Guía de actividades de Grow Prevención', ...SLIDE,
+    kind: 'carousel', label: 'Guía de actividades de Grow Prevención', visible: VISIBLE_SLIDES.grow, ...SLIDE,
     alts: [
       'Portada: todo lo que podés hacer en Grow. Kinesiología, fútbol, alto rendimiento, pilates, nutrición y stretching.',
       'Kinesiología, para todos: lunes y miércoles mañana y tarde, viernes tarde. Prevención, tratamiento y vuelta al entrenamiento después de una lesión.',
@@ -56,7 +63,7 @@ export const media: Record<string, Media> = {
     alt: 'Carrusel de Balance sobre qué tiene que tener la cuenta de Instagram de una marca, montado sobre un celular.',
   },
   'balance/laminas': {
-    kind: 'carousel', label: 'Cinco cosas que tiene que tener la cuenta de tu marca', ...SLIDE,
+    kind: 'carousel', label: 'Cinco cosas que tiene que tener la cuenta de tu marca', visible: VISIBLE_SLIDES.balance, ...SLIDE,
     alts: [
       'Portada: cinco cosas que tiene que tener la cuenta de tu marca en Instagram.',
       'Uno, biografía: una bio que diga qué hacés y para quién, con un perfil de ejemplo.',
