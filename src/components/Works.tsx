@@ -5,6 +5,7 @@ import { track } from '../lib/analytics'
 import { useMedia } from '../lib/useMedia'
 import { Eyebrow } from './Eyebrow'
 import { KTitle } from './KTitle'
+import { MediaSlots } from './MediaSlots'
 import { WorksCursor } from './WorksCursor'
 
 // `layout` está en domMax. El chunk de Motion no se pide al cargar: se pide cuando la sección
@@ -39,7 +40,7 @@ function WindowContent({ work, animated }: { work: Work; animated: boolean }) {
     ['El desafío', work.challenge],
     ['Mi trabajo', work.whatIDid],
   ]
-  return (
+  const text = (
     <dl className="m-0 box-border flex max-w-[760px] flex-col gap-[22px] px-5 pt-2 pb-7">
       {rows.map(([term, text]) => (
         <Row key={term} {...(animated ? { variants: rowV } : {})}>
@@ -68,6 +69,14 @@ function WindowContent({ work, animated }: { work: Work; animated: boolean }) {
         </Row>
       )}
     </dl>
+  )
+  // El material va solo en la ventana abierta con JS (`animated`); la copia de <noscript> es texto.
+  const media = animated ? work.media : undefined
+  return (
+    <div className="work-body" data-media={media?.layout}>
+      {media && <MediaSlots workId={work.id} media={media} />}
+      {text}
+    </div>
   )
 }
 

@@ -2,6 +2,7 @@
 //  - textos entre corchetes, por ejemplo "[Cliente 1]" o "[Bio breve: ...]"
 //  - el número de WhatsApp (VITE_WHATSAPP_NUMBER) y el endpoint del formulario (VITE_FORM_ENDPOINT)
 //  - recuadros de foto que todavía no tienen imagen, el PDF del currículum y los logos en SVG
+//  - el material de los proyectos (no está en git: se genera con npm run images)
 //  - decisiones de Paz sin confirmar (scripts/confirmaciones-paz.json)
 //  - política de privacidad: que el build tenga la página /privacidad/
 //  - SEO que depende del deploy o del cliente: VITE_SITE_URL y og-image
@@ -73,6 +74,15 @@ if (existsSync('scripts/confirmaciones-paz.json')) {
 
 // Currículum: el botón "Descargar mi currículum" se oculta hasta que exista el PDF.
 if (!existsSync('public/cv-paz-frisenberg.pdf')) found.push({ file: 'public/', kind: 'currículum', value: 'falta public/cv-paz-frisenberg.pdf (el botón "Descargar mi currículum" no se muestra)' })
+
+// Material de proyectos: no está en git, así que un build hecho en otra máquina saldría con los huecos vacíos.
+{
+  const missing = [
+    'cruz-del-sur/identidad-800.avif', 'cruz-del-sur/feed-800.avif', 'grow-prevencion/mockup-800.avif', 'grow-prevencion/lamina-7-800.avif',
+    'mirey/reel.mp4', 'dermoestetica-city-bell/reel.mp4', 'dermoestetica-city-bell/feed-800.avif', 'balance/mockup-800.avif', 'balance/lamina-7-800.avif',
+  ].filter((f) => !existsSync(`src/assets/proyectos/${f}`))
+  if (missing.length) found.push({ file: 'src/assets/proyectos/', kind: 'material de proyectos', value: `faltan ${missing.join(', ')}: copiar los originales a src/assets/originals/clientes/ y correr npm run images` })
+}
 
 // Política de privacidad: página propia generada por el prerender.
 if (!warnOnly && !existsSync('dist/privacidad/index.html')) found.push({ file: 'dist/', kind: 'privacidad', value: 'falta la página /privacidad/ (la enlazan el pie y el formulario)' })
