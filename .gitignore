@@ -22,3 +22,7 @@ Info paz comunicadora.md
 
 # CV de Paz: trae su teléfono, no se versiona. Copiarlo a public/ en la máquina que compila.
 public/cv-paz-frisenberg.pdf
+
+# Material de clientes (originales y procesados): no se versiona mientras el repo sea público
+src/assets/originals/clientes/
+src/assets/proyectos/
