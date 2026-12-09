@@ -24,7 +24,12 @@ export function MediaSlots({ workId, media }: { workId: string; media: WorkMedia
       import('./WorkMedia').then((m) => { if (alive) setContent(() => m.Piece) }).catch(() => {})
     }
     window.addEventListener('scroll', check, { passive: true })
-    frame = requestAnimationFrame(check)
+    // Al cargar la página arriba de todo no se mide nada: alcanza con esperar el scroll. Se mide enseguida solo
+    // si la persona abrió la ventana o si la página arranca a mitad de camino (ancla, recarga o "atrás").
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    if (navigator.userActivation?.hasBeenActive !== false || location.hash || (nav && nav.type !== 'navigate')) {
+      frame = requestAnimationFrame(check)
+    }
     return () => { alive = false; cancelAnimationFrame(frame); stop() }
   }, [])
 
