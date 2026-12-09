@@ -33,6 +33,23 @@ const rowV: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] } },
 }
 
+/** Deja el elemento donde está en pantalla mientras cambia lo que tiene arriba. En el acordeón de mobile,
+    cerrar una ventana alta mandaría la que se acaba de tocar fuera de la vista. Se suelta si la persona scrollea. */
+function holdInPlace(el: Element) {
+  const top = el.getBoundingClientRect().top
+  const until = performance.now() + 700
+  let held = true
+  const release = () => { held = false }
+  for (const type of ['touchstart', 'wheel', 'keydown']) window.addEventListener(type, release, { once: true, passive: true })
+  const step = () => {
+    if (!held) return
+    const delta = el.getBoundingClientRect().top - top
+    if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' })
+    if (performance.now() < until) requestAnimationFrame(step)
+  }
+  requestAnimationFrame(step)
+}
+
 /** Contenido de una ventana. Se usa animado (abierta) y dentro de <noscript> (cerrada, para quien no tiene JS). */
 function WindowContent({ work, animated }: { work: Work; animated: boolean }) {
   const Row = animated ? m.div : 'div'
@@ -218,6 +235,8 @@ export function Works() {
   const toggle = useCallback((id: string) => {
     const willOpen = !open[id]
     if (willOpen) track('work_open', { work: id })
+    const title = document.getElementById(`win-title-${id}`)
+    if (willOpen && exclusive && title) holdInPlace(title)
     setOpen(exclusive ? (willOpen ? { [id]: true } : {}) : { ...open, [id]: willOpen })
     setHoverId(null)
   }, [open, exclusive])
