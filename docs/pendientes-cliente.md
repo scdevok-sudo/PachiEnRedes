@@ -13,7 +13,7 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 - **Instagram @pachionline**: no figura en su documento y se sacó del sitio. Confirmar si va o no.
 - **Rangos de inversión del formulario**: ¿son por mes o por proyecto?, y si los quiere visibles así. Hasta que lo confirme el sitio solo dice "inversión aproximada".
 - ~~Foto para Sobre mí~~: **recibida y publicada.** Hay tres fotos más ya procesadas y sin usar en `src/assets/fotos/` (retrato beige, perfil y serio).
-- **Capturas de los proyectos**: opcionales y con permiso de cada cliente. Hoy las ventanas no llevan imágenes.
+- ~~Material de los proyectos~~: **recibido y publicado** en las cinco ventanas (ver "Proyectos").
 - **Logos en SVG, y licencia de Blacker Sans Text (o OK a EB Garamond).**
 
 ## Fotos e imágenes
@@ -22,13 +22,25 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 |---|---|---|---|
 | ~~Retrato del hero~~ | **Recibido.** Retrato vertical (1792 × 2392 px) con fondo transparente. El hero lo usa a color sobre un panel ciruela (`npm run images`). | Hero (`src/components/Hero.tsx`) | Listo |
 | ~~Foto para Sobre mí~~ | **Recibida.** `paz-trabajando-sonriendo`, recorte 4:5 (`npm run images`). El original va en `src/assets/originals/`, fuera de git. | Sobre mí (`src/components/About.tsx`) | Listo |
-| Capturas de los proyectos (opcional) | Con permiso de cada cliente. Vertical 4:5 sirve mejor. | `src/data/works.ts` (hoy sin campo de imagen) | No hay recuadros: las ventanas van sin imágenes |
+| ~~Material de los proyectos~~ | **Recibido.** Originales en `src/assets/originals/clientes/`; `npm run images` genera `src/assets/proyectos/`. Ninguno se versiona mientras el repo sea público. | Ventanas de Proyectos (`src/data/works.ts` y `src/data/media.ts`) | Listo |
 | Imagen para compartir en redes | 1200 × 630 px. Es la que se ve al pegar el link en WhatsApp o Instagram. | `public/og-image.png` (se genera con `npm run brand`) | Generada con la identidad; Paz puede reemplazarla por una con foto |
 | Logo en SVG | Los originales en SVG: color, reversa y símbolo. Hoy se usan PNG de baja resolución extraídos del manual (alcanzan hasta unos 240 px de ancho a 2x). El símbolo reversa es un derivado nuestro: que Paz lo apruebe. | `src/assets/brand/` y `src/components/Logo.tsx` | PNG provisorios, no bloquea |
 
 ## Proyectos
 
-Los cuatro proyectos (Cruz del Sur Consultorios, Grow Prevención, Bye Henry 44 y Dermoestética City Bell) ya tienen el texto de Paz en `src/data/works.ts`. No se publican resultados numéricos: solo datos que ella confirme.
+Los cinco proyectos (Cruz del Sur Consultorios, Grow Prevención, Mirey, Dermoestética City Bell y Balance) tienen el texto de Paz en `src/data/works.ts` y su material. No se publican resultados numéricos: solo datos que ella confirme.
+
+A confirmar con Paz:
+
+- **Permiso de cada cliente** para mostrar su material.
+- **Cruz del Sur, grilla de Instagram**: se ven las visualizaciones de cada publicación (el ojo con el número). ¿Se pueden mostrar? Si no, hace falta otra captura.
+- **Grow, última lámina**: dice "08 / 08" y el carrusel tiene 7. ¿Falta una?
+- **Grow, última lámina**: muestra el número de WhatsApp del centro.
+- **Balance, lámina de llamados a la acción**: dice "Escríbinos" (va "Escribinos"). Se corrige en el diseño original.
+- **Reels recortados** a unos 15 segundos por peso: el de Mirey une el comienzo con el resultado final; el de Dermoestética termina en una pausa, antes de que cierre la idea. Si prefiere otros tramos, se cambian en `scripts/build-images.mjs` (`cuts`).
+- **Reel de Mirey**: el archivo llegó con el último medio segundo dañado. No afecta (queda fuera del recorte).
+
+**Para publicar desde otra máquina** hay que copiar `src/assets/originals/clientes/` y correr `npm run images`; si falta, `check:placeholders` lo marca.
 
 ## Textos
 
