@@ -1,12 +1,10 @@
 /* Textos alternativos y tamaños del material de proyectos. Los archivos los genera `npm run images` en
    src/assets/proyectos/ (fuera de git mientras el repo sea público). Solo lo importa el chunk de WorkMedia. */
 
-/** Láminas que se muestran en cada carrusel, en orden (el número es el de `lamina-N`).
-    Para reactivar una, agregar su número. Ver docs/pendientes-cliente.md. */
-const VISIBLE_SLIDES = {
-  grow: [1, 2, 3, 4, 5, 6], // oculta la 7: dice "08 / 08" y son siete
-  balance: [1, 2, 3, 4, 6, 7], // oculta la 5: dice "Escríbinos"
-}
+/* Láminas que se muestran en cada carrusel, en orden (el número es el de `lamina-N`). Las que no están en la lista
+   tampoco se generan ni llegan a la web: ocultas la 7 de Grow ("08 / 08") y la 5 de Balance ("Escríbinos").
+   Para reactivar una, agregar su número y correr `npm run images`. Ver docs/pendientes-cliente.md. */
+import visibleSlides from './visible-slides.json'
 
 /** `width` y `height` son los de la variante más grande; `sizes`, el ancho real en pantalla. */
 interface Image { alt: string; width: number; height: number; sizes: string }
@@ -35,7 +33,7 @@ export const media: Record<string, Media> = {
     alt: 'Carrusel de la guía de actividades de Grow Prevención: la lámina de Pilates en un celular y las demás a los costados.',
   },
   'grow-prevencion/laminas': {
-    kind: 'carousel', label: 'Guía de actividades de Grow Prevención', visible: VISIBLE_SLIDES.grow, ...SLIDE,
+    kind: 'carousel', label: 'Guía de actividades de Grow Prevención', visible: visibleSlides['grow-prevencion'], ...SLIDE,
     alts: [
       'Portada: todo lo que podés hacer en Grow. Kinesiología, fútbol, alto rendimiento, pilates, nutrición y stretching.',
       'Kinesiología, para todos: lunes y miércoles mañana y tarde, viernes tarde. Prevención, tratamiento y vuelta al entrenamiento después de una lesión.',
@@ -63,7 +61,7 @@ export const media: Record<string, Media> = {
     alt: 'Carrusel de Balance sobre qué tiene que tener la cuenta de Instagram de una marca, montado sobre un celular.',
   },
   'balance/laminas': {
-    kind: 'carousel', label: 'Cinco cosas que tiene que tener la cuenta de tu marca', visible: VISIBLE_SLIDES.balance, ...SLIDE,
+    kind: 'carousel', label: 'Cinco cosas que tiene que tener la cuenta de tu marca', visible: visibleSlides.balance, ...SLIDE,
     alts: [
       'Portada: cinco cosas que tiene que tener la cuenta de tu marca en Instagram.',
       'Uno, biografía: una bio que diga qué hacés y para quién, con un perfil de ejemplo.',

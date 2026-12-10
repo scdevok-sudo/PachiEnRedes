@@ -77,10 +77,15 @@ if (!existsSync('public/cv-paz-frisenberg.pdf')) found.push({ file: 'public/', k
 
 // Material de proyectos: no está en git, así que un build hecho en otra máquina saldría con los huecos vacíos.
 {
+  const slides = Object.entries(JSON.parse(readFileSync('src/data/visible-slides.json', 'utf8')))
   const missing = [
-    'cruz-del-sur/identidad-800.avif', 'cruz-del-sur/feed-800.avif', 'grow-prevencion/mockup-800.avif', 'grow-prevencion/lamina-7-800.avif',
-    'mirey/reel.mp4', 'dermoestetica-city-bell/reel.mp4', 'dermoestetica-city-bell/feed-800.avif', 'balance/mockup-800.avif', 'balance/lamina-7-800.avif', 'balance/mockup-320.avif',
+    'cruz-del-sur/identidad-800.avif', 'cruz-del-sur/feed-800.avif', 'grow-prevencion/mockup-800.avif',
+    'mirey/reel.mp4', 'dermoestetica-city-bell/reel.mp4', 'dermoestetica-city-bell/feed-800.avif', 'balance/mockup-800.avif', 'balance/mockup-320.avif',
+    ...slides.flatMap(([slug, visible]) => visible.map((n) => `${slug}/lamina-${n}-800.avif`)),
   ].filter((f) => !existsSync(`src/assets/proyectos/${f}`))
+  const hidden = slides.flatMap(([slug, visible]) => [1, 2, 3, 4, 5, 6, 7].filter((n) => !visible.includes(n)).map((n) => `${slug}/lamina-${n}-800.avif`))
+    .filter((f) => existsSync(`src/assets/proyectos/${f}`))
+  if (hidden.length) found.push({ file: 'src/assets/proyectos/', kind: 'láminas ocultas', value: `${hidden.join(', ')} no debería estar: correr npm run images` })
   if (missing.length) found.push({ file: 'src/assets/proyectos/', kind: 'material de proyectos', value: `faltan ${missing.join(', ')}: copiar los originales a src/assets/originals/clientes/ y correr npm run images` })
 }
 

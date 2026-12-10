@@ -6,7 +6,7 @@
 //    La salida (src/assets/proyectos/) tampoco se commitea mientras el repo sea público.
 // AVIF y WebP, sin metadatos: sharp los descarta (EXIF con GPS incluido) y convierte el color a sRGB.
 // Si falta un original se avisa y se saltea.
-import { mkdirSync, existsSync, statSync, mkdtempSync, rmSync } from 'node:fs'
+import { mkdirSync, existsSync, statSync, mkdtempSync, rmSync, readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -69,6 +69,7 @@ const MAX_WORK_800 = 90 * 1024
 // Capturas del perfil: quedan solo 4 filas completas de la grilla. Afuera la barra de estado del
 // celular, el encabezado con "Seguir", las pestañas y la barra de navegación de Instagram.
 const slides = (dir, prefix, first) => Array.from({ length: 7 }, (_, i) => ({ name: `lamina-${i + 1}`, file: `${dir}/${prefix}${first + i}.png` }))
+const VISIBLE_SLIDES = JSON.parse(readFileSync('src/data/visible-slides.json', 'utf8'))
 const WORK_IMAGES = {
   'cruz-del-sur': [
     { name: 'identidad', file: 'Cruz/Identidad visual.png' },
@@ -123,6 +124,12 @@ async function variants(input, dir, name, region, thumb) {
 for (const [slug, images] of Object.entries(WORK_IMAGES)) {
   const dir = `${WORKS_OUT}/${slug}`
   for (const { name, file, region } of images) {
+    // Una lámina oculta no se genera, y se borra si había quedado de antes: así no puede llegar a dist/
+    const slide = Number(name.match(/^lamina-(\d+)$/)?.[1])
+    if (slide && !VISIBLE_SLIDES[slug].includes(slide)) {
+      for (const w of WIDTHS) for (const ext of ['avif', 'webp']) rmSync(`${dir}/${name}-${w}.${ext}`, { force: true })
+      continue
+    }
     if (!has(`${CLIENTS}/${file}`)) continue
     mkdirSync(dir, { recursive: true })
     await variants(`${CLIENTS}/${file}`, dir, name, region, THUMBS[slug] === name)
