@@ -1,6 +1,9 @@
 /* Pop-ups (<dialog> nativo, ver Modal.tsx): formulario de contacto y "Leer más" del Método. Panel ciruela medio;
    el lima queda solo en el botón principal del formulario. En mobile ocupan toda la pantalla. */
-html.dlg-open { overflow: hidden; scrollbar-gutter: stable; }
+/* El hueco de la barra de scroll se reserva siempre. Si se agregara recién al abrir, cambiaría el valor de las
+   unidades vw y toda la página se reacomodaría (y volvería a hacerlo al cerrar). */
+html { scrollbar-gutter: stable; }
+html.dlg-open { overflow: hidden; }
 
 .modal {
   box-sizing: border-box; padding: 0; border: 0; margin: auto; color: var(--blanco-rosado); background: var(--ciruela-medio);
