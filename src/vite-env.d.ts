@@ -15,3 +15,4 @@ interface ImportMetaEnv {
 
 /** true si existe public/cv-paz-frisenberg.pdf al momento del build (lo define vite.config.ts) */
 declare const __HAS_CV__: boolean
+declare const __BUILD_YEAR__: number

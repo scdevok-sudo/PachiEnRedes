@@ -7,13 +7,14 @@ import webp800 from '../assets/fotos/paz-trabajando-sonriendo-800.webp'
 import webp1200 from '../assets/fotos/paz-trabajando-sonriendo-1200.webp'
 import { Eyebrow } from './Eyebrow'
 import { KTitle } from './KTitle'
+import { ANIOS_EXPERIENCIA } from '../data/experiencia'
 
 const srcSet = (a: string, b: string, c: string) => `${a} 480w, ${b} 800w, ${c} 1200w`
 /** La columna de la foto mide como máximo 440 px */
 const PHOTO_SIZES = '(min-width: 480px) 440px, calc(100vw - 32px)'
 
 const STATS: { value: string; label: string; small?: boolean; count?: boolean }[] = [
-  { value: '6', count: true, label: 'años de experiencia en comunicación digital' },
+  { value: String(ANIOS_EXPERIENCIA), count: true, label: 'años de experiencia en comunicación digital' },
   { value: '+20', count: true, label: 'redes sociales administradas' },
   { value: 'Salud, deporte, bienestar, gastronomía, comercio y servicios', label: 'Experiencia en', small: true },
 ]

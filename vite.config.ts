@@ -95,6 +95,10 @@ function preloadHeroImage(): Plugin {
 export default defineConfig({
   plugins: [react(), tailwindcss(), siteMeta(), devStaticPages(), preloadFonts(), preloadHeroImage()],
   // El botón del currículum aparece solo si existe public/cv-paz-frisenberg.pdf
-  define: { __HAS_CV__: JSON.stringify(existsSync('public/cv-paz-frisenberg.pdf')) },
+  define: {
+    __HAS_CV__: JSON.stringify(existsSync('public/cv-paz-frisenberg.pdf')),
+    // Con este año se calculan los años de experiencia (src/data/experiencia.ts)
+    __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
+  },
   build: { target: 'es2022' },
 })

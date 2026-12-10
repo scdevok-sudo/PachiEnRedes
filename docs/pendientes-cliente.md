@@ -79,4 +79,5 @@ A confirmar con Paz:
 
 ## Años de experiencia
 
-- El texto de Paz dice "+6 años" y su CV, "6 años" (la primera experiencia fechada es de 2021). El sitio muestra **"6"** hasta que Paz confirme. Se cambia en `STATS` (`src/components/About.tsx`).
+- El sitio calcula el número: año del build menos `INICIO_EXPERIENCIA` (2020, en `src/data/experiencia.ts`). En 2026 muestra **6**, sin "+".
+- **Se actualiza solo con cada build.** El sitio publicado no cambia por sí mismo: al empezar el año hay que volver a compilar y publicar para que sume uno.
