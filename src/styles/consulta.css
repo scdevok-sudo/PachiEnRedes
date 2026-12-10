@@ -74,7 +74,6 @@
   border-radius: 999px; font: 700 17px/1 var(--body); cursor: pointer; text-align: center;
 }
 .cbtn-primary { background: var(--lima); color: var(--ciruela); border: 1.5px solid var(--lima); }
-.cbtn-secondary { background: transparent; color: var(--blanco-rosado); border: 1.5px solid var(--linea-fuerte); }
 .cbtn:disabled { opacity: .6; cursor: progress; transform: none; }
 /* Paso 3: WhatsApp es la acción principal (más grande; en mobile a todo el ancho), debajo las otras dos */
 .consulta-send { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 2px; }

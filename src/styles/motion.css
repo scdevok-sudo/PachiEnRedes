@@ -49,11 +49,11 @@
 .bubble-dark { background: var(--ciruela-medio); border-color: var(--linea); color: var(--blanco-rosado); font-family: var(--body); }
 .quick {
   display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 8px 18px; border-radius: 999px;
-  border: 1.5px solid var(--linea-fuerte); color: var(--blanco-rosado); font-size: 15px; font-weight: 600; line-height: 1.25; text-decoration: none;
+  border: 1.5px solid var(--sec-borde); color: var(--sec-texto); font-size: 15px; font-weight: 600; line-height: 1.25; text-decoration: none;
   transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
-.quick:hover { background: var(--blanco-rosado); border-color: var(--blanco-rosado); color: var(--ciruela); }
-.quick:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
+@media (hover: hover) { .quick:hover { background: var(--sec-relleno); border-color: var(--sec-relleno); color: var(--sec-relleno-texto); } }
+.quick:active { background: var(--sec-relleno); border-color: var(--sec-relleno); color: var(--sec-relleno-texto); }
 .composer {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 6px 22px; border-radius: 999px;
   border: 1.5px solid var(--linea-fuerte);

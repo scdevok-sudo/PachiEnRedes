@@ -188,7 +188,7 @@ export function ConsultaForm({ onDone, initialNecesidad }: { onDone?: () => void
             </Field>
             <Radios legend={FIELD_LABELS.inversion} name="inversion" options={INVERSIONES} value={data.inversion} onChange={(v) => set('inversion', v)} />
             <div className="consulta-actions">
-              <button type="button" className="btn btn-ghost cbtn cbtn-secondary" onClick={() => goTo(1)}>Atrás</button>
+              <button type="button" className="btn btn-sec cbtn" onClick={() => goTo(1)}>Atrás</button>
               <button type="button" className="btn btn-lima cbtn cbtn-primary" onClick={next}>Siguiente</button>
             </div>
             <a className="consulta-wa" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
@@ -238,7 +238,7 @@ export function ConsultaForm({ onDone, initialNecesidad }: { onDone?: () => void
             {status === 'error' && (
               <div className="consulta-error" role="alert">
                 <p>No pude guardar tu consulta, pero no se pierde: el mensaje ya está armado, seguí por WhatsApp.</p>
-                <a className="btn cbtn cbtn-secondary" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
+                <a className="btn btn-sec cbtn" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
                   Seguir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
                 </a>
               </div>
@@ -250,7 +250,7 @@ export function ConsultaForm({ onDone, initialNecesidad }: { onDone?: () => void
               </button>
               <p id={id('wa-help')} className="field-hint">Se abre WhatsApp con tu mensaje ya armado.</p>
               <div className="consulta-actions">
-                <button type="button" className="btn btn-ghost cbtn cbtn-secondary" onClick={() => void submit('correo')} disabled={sending}>
+                <button type="button" className="btn btn-sec cbtn" onClick={() => void submit('correo')} disabled={sending}>
                   {sending && canal === 'correo' ? 'Enviando' : 'Enviar consulta'}
                 </button>
                 <button type="button" className="cbtn cbtn-tertiary" onClick={() => goTo(2)} disabled={sending}>Atrás</button>

@@ -9,6 +9,7 @@
 @import './consulta.css';
 @import './sections.css';
 @import './dialog.css';
+@import './buttons.css';
 @import './motion.css';
 
 /* Paleta del manual de identidad. Este bloque es el único punto de cambio de color y tipografía. */
@@ -76,9 +77,6 @@ html { scroll-padding-top: 88px; }
   overflow-x: clip;
 }
 
-/* Foco visible en todo */
-a:focus-visible, button:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
-
 .skip {
   position: absolute; left: 16px; top: -60px; z-index: 10;
   background: var(--blanco-rosado); color: var(--ciruela);
@@ -96,18 +94,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--foco); outline-
   background-repeat: no-repeat; background-size: 0% 2px; background-position: 0 70%;
   transition: background-size .3s ease;
 }
-.btn { transition: transform .2s ease, translate .3s var(--ease-out), background-color .2s ease, color .2s ease, border-color .2s ease; }
-.btn:active { transform: scale(.97); }
 .win-toggle { transition: background-color .2s ease, transform .2s ease; }
 .win-toggle:active { transform: scale(.94); }
 
 @media (hover: hover) and (pointer: fine) {
   .navlink:hover { background-size: 100% 2px; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-lima:hover { background-color: var(--blanco-rosado); }
-  .btn-ghost:hover { border-color: var(--blanco-rosado); }
-  .btn-wa:hover { background-color: var(--blanco-rosado); color: var(--ciruela); }
-  .btn-solid:hover { background-color: var(--crema); }
   .win-toggle:hover { background-color: var(--blanco-rosado); color: var(--ciruela); }
 }
 

@@ -54,7 +54,7 @@ export function Hero() {
             <a className="btn btn-lima inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold bg-lima text-ciruela" href={whatsappLink()} target="_blank" rel="noopener" data-contact="hero" data-magnet>
               Contactar
             </a>
-            <a className="btn btn-ghost inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold border-[1.5px] border-linea-fuerte text-rosado" href="#metodo">
+            <a className="btn btn-sec inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold" href="#metodo">
               Ver cómo trabajo
             </a>
           </div>

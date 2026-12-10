@@ -12,8 +12,8 @@ const LINKS = [
   { href: '#sobre-mi', label: 'Sobre mí' },
 ]
 // Relleno blanco rosado con texto ciruela: el único lima de la pantalla es el del hero.
-const CTA = 'btn btn-solid items-center justify-center rounded-full bg-rosado font-semibold text-ciruela'
-const WA = 'btn btn-ghost btn-wa inline-flex h-11 w-11 flex-none items-center justify-center rounded-full border-[1.5px] border-linea-fuerte text-rosado'
+const CTA = 'btn btn-solid items-center justify-center rounded-full font-semibold'
+const WA = 'btn btn-sec inline-flex h-11 w-11 flex-none items-center justify-center rounded-full'
 
 /* Píldora flotante, sólida (el vidrio queda reservado a las notificaciones).
    En mobile: símbolo, WhatsApp, Contactar y menú. El menú es un <details>, así abre también sin JS. */
@@ -50,14 +50,14 @@ export function Header() {
           <a className={WA} {...wa('header')}><WhatsAppIcon /></a>
           <a className={`${CTA} inline-flex min-h-11 px-4 text-[15px] max-[359px]:px-3 md:px-5`} href={whatsappLink()} target="_blank" rel="noopener" data-contact="header" onClick={close}>Contactar</a>
           <details ref={menu} className="menu md:hidden" onKeyDown={onKeyDown}>
-            <summary className="flex min-h-11 cursor-pointer items-center rounded-full border border-linea-fuerte px-4 text-[15px] font-semibold max-[359px]:px-3">Menú</summary>
+            <summary className="btn btn-sec flex min-h-11 cursor-pointer items-center rounded-full px-4 text-[15px] font-semibold max-[359px]:px-3">Menú</summary>
             <nav aria-label="Principal (menú)" className="absolute inset-x-0 top-[calc(100%+8px)] flex flex-col gap-1 rounded-[28px] border border-linea bg-noche p-4">
               {LINKS.map((l) => (
-                <a key={l.href} className="flex min-h-12 items-center px-3" href={l.href} onClick={close}>{l.label}</a>
+                <a key={l.href} className="menu-link flex min-h-12 items-center px-3" href={l.href} onClick={close}>{l.label}</a>
               ))}
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <a className={`${CTA} flex min-h-12`} href={whatsappLink()} target="_blank" rel="noopener" data-contact="menu" onClick={close}>Contactar</a>
-                <a className="btn btn-ghost btn-wa flex min-h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-linea-fuerte font-semibold" {...wa('header')} onClick={() => { track('whatsapp_click', { location: 'header' }); close() }}>
+                <a className="btn btn-sec flex min-h-12 items-center justify-center gap-2 rounded-full font-semibold" {...wa('header')} onClick={() => { track('whatsapp_click', { location: 'header' }); close() }}>
                   <WhatsAppIcon />WhatsApp
                 </a>
               </div>
