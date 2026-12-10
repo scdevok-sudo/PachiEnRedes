@@ -9,7 +9,7 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 - ~~Descriptor~~: **confirmado, "Comunicadora estratégica"** en todo el sitio.
 - ~~Número de WhatsApp~~: **confirmado.** Va en `VITE_WHATSAPP_NUMBER` (variable de build, no se versiona). Los mensajes arrancan con "Hola Paz, te escribo desde tu web." para distinguir estas consultas.
 - ~~Correo~~: **confirmado, frisenbergpaz@gmail.com** (público y de recepción). Falta cargarlo en la propiedad `NOTIFY_EMAIL` del Apps Script (ver `docs/formulario-setup.md`).
-- ~~PDF del currículum~~: **recibido** (`public/cv-paz-frisenberg.pdf`, fuera de git). A corregir en el original: dice "Estratega de comunicación" y "Eduación", se ve un recuadro de selección sobre el nombre. La licenciatura desde 2022 está bien: Paz lo confirmó y el sitio ya lo dice.
+- ~~PDF del currículum~~: **recibido** (`public/cv-paz-frisenberg.pdf`, versionado: el repo es privado). A corregir en el original: dice "Estratega de comunicación" y "Eduación", se ve un recuadro de selección sobre el nombre. La licenciatura desde 2022 está bien: Paz lo confirmó y el sitio ya lo dice.
 - **Instagram @pachionline**: no figura en su documento y se sacó del sitio. Confirmar si va o no.
 - **Rangos de inversión del formulario**: ¿son por mes o por proyecto?, y si los quiere visibles así. Hasta que lo confirme el sitio solo dice "inversión aproximada".
 - ~~Foto para Sobre mí~~: **recibida y publicada.** Hay tres fotos más ya procesadas y sin usar en `src/assets/fotos/` (retrato beige, perfil y serio).
@@ -22,7 +22,7 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 |---|---|---|---|
 | ~~Retrato del hero~~ | **Recibido.** Retrato vertical (1792 × 2392 px) con fondo transparente. El hero lo usa a color sobre un panel ciruela (`npm run images`). | Hero (`src/components/Hero.tsx`) | Listo |
 | ~~Foto para Sobre mí~~ | **Recibida.** `paz-trabajando-sonriendo`, recorte 4:5 (`npm run images`). El original va en `src/assets/originals/`, fuera de git. | Sobre mí (`src/components/About.tsx`) | Listo |
-| ~~Material de los proyectos~~ | **Recibido.** Originales en `src/assets/originals/clientes/`; `npm run images` genera `src/assets/proyectos/`. Ninguno se versiona mientras el repo sea público. | Ventanas de Proyectos (`src/data/works.ts` y `src/data/media.ts`) | Listo |
+| ~~Material de los proyectos~~ | **Recibido.** Originales en `src/assets/originals/clientes/`; `npm run images` genera `src/assets/proyectos/`. Los procesados se versionan (el repo es privado); los originales no. | Ventanas de Proyectos (`src/data/works.ts` y `src/data/media.ts`) | Listo |
 | Imagen para compartir en redes | 1200 × 630 px. Es la que se ve al pegar el link en WhatsApp o Instagram. | `public/og-image.png` (se genera con `npm run brand`) | Generada con la identidad; Paz puede reemplazarla por una con foto |
 | Logo en SVG | Los originales en SVG: color, reversa y símbolo. Hoy se usan PNG de baja resolución extraídos del manual (alcanzan hasta unos 240 px de ancho a 2x). El símbolo reversa es un derivado nuestro: que Paz lo apruebe. | `src/assets/brand/` y `src/components/Logo.tsx` | PNG provisorios, no bloquea |
 

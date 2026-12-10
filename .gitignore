@@ -11,7 +11,8 @@ dist
 dist-ssr
 docs/checkpoint-*/
 
-# Originales pesados (> 1 MB): no se commitean. Quedan en el disco de Santi para P2 (reveal a color).
+# Originales (pesados y material crudo de clientes): no se commitean. Quedan en el disco de Santi.
+# El CV y las versiones procesadas (src/assets/proyectos/) sí se versionan: el repo es privado.
 src/assets/originals/
 
 # Manual de identidad (PDF de 41 MB)
@@ -19,10 +20,3 @@ docs/identidad/
 
 # Original de Paz (la copia versionada es docs/contenido-paz-fuente.md)
 Info paz comunicadora.md
-
-# CV de Paz: trae su teléfono, no se versiona. Copiarlo a public/ en la máquina que compila.
-public/cv-paz-frisenberg.pdf
-
-# Material de clientes (originales y procesados): no se versiona mientras el repo sea público
-src/assets/originals/clientes/
-src/assets/proyectos/

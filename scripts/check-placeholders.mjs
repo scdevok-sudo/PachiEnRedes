@@ -2,7 +2,7 @@
 //  - textos entre corchetes, por ejemplo "[Cliente 1]" o "[Bio breve: ...]"
 //  - el número de WhatsApp (VITE_WHATSAPP_NUMBER) y el endpoint del formulario (VITE_FORM_ENDPOINT)
 //  - recuadros de foto que todavía no tienen imagen, el PDF del currículum y los logos en SVG
-//  - el material de los proyectos (no está en git: se genera con npm run images)
+//  - el material de los proyectos (se genera con npm run images)
 //  - decisiones de Paz sin confirmar (scripts/confirmaciones-paz.json)
 //  - política de privacidad: que el build tenga la página /privacidad/
 //  - SEO que depende del deploy o del cliente: VITE_SITE_URL y og-image
@@ -75,7 +75,7 @@ if (existsSync('scripts/confirmaciones-paz.json')) {
 // Currículum: el botón "Descargar mi currículum" se oculta hasta que exista el PDF.
 if (!existsSync('public/cv-paz-frisenberg.pdf')) found.push({ file: 'public/', kind: 'currículum', value: 'falta public/cv-paz-frisenberg.pdf (el botón "Descargar mi currículum" no se muestra)' })
 
-// Material de proyectos: no está en git, así que un build hecho en otra máquina saldría con los huecos vacíos.
+// Material de proyectos: si falta algún archivo, el build sale con los huecos vacíos.
 {
   const slides = Object.entries(JSON.parse(readFileSync('src/data/visible-slides.json', 'utf8')))
   const missing = [

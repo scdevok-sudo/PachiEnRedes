@@ -3,7 +3,7 @@
 //  - Retrato del hero: a color, con el canal alfa intacto (el fondo lo pone el panel ciruela). 640, 960 y 1280 px.
 //  - Fotos: 480, 800 y 1200 px; la variante de 800 px no pasa de 120 KB (si pasa, baja la calidad).
 //  - Proyectos (originals/clientes/): imágenes en 480, 800 y 1200 px (≤90 KB la de 800) y videos MP4 con póster.
-//    La salida (src/assets/proyectos/) tampoco se commitea mientras el repo sea público.
+//    La salida (src/assets/proyectos/) sí se commitea: el repo es privado.
 // AVIF y WebP, sin metadatos: sharp los descarta (EXIF con GPS incluido) y convierte el color a sRGB.
 // Si falta un original se avisa y se saltea.
 import { mkdirSync, existsSync, statSync, mkdtempSync, rmSync, readFileSync } from 'node:fs'

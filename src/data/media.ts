@@ -1,5 +1,5 @@
 /* Textos alternativos y tamaños del material de proyectos. Los archivos los genera `npm run images` en
-   src/assets/proyectos/ (fuera de git mientras el repo sea público). Solo lo importa el chunk de WorkMedia. */
+   src/assets/proyectos/. Solo lo importa el chunk de WorkMedia. */
 
 /* Láminas que se muestran en cada carrusel, en orden (el número es el de `lamina-N`). Las que no están en la lista
    tampoco se generan ni llegan a la web: ocultas la 7 de Grow ("08 / 08") y la 5 de Balance ("Escríbinos").

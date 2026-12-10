@@ -159,7 +159,7 @@ VITE_SITE_URL=https://www.midominio.com VITE_FORM_ENDPOINT=https://script.google
 
 **El número de WhatsApp va en las variables de build**: `VITE_WHATSAPP_NUMBER`, definida en `.env.local` o `.env.production.local` (ignorados por git) o en el entorno donde se compila. No se escribe en ningún archivo versionado. Vale igual para `build:staging`.
 
-**El currículum no está en git** (incluye datos personales): antes de compilar, copiá el PDF a `public/cv-paz-frisenberg.pdf`. Si falta, el build sale sin el botón de descarga.
+**El currículum y el material de los proyectos están en git** (el repo es privado y tiene que seguir así: el CV trae el teléfono de Paz). Un build desde un clon limpio ya sale completo. Los originales no se versionan: solo hacen falta para volver a correr `npm run images`.
 
 `VITE_FORM_ENDPOINT` y `VITE_WHATSAPP_NUMBER` se incrustan en el JS al compilar: si cambian, hay que volver a compilar. Para ver el estado sin publicar, `npm run build:staging` lista lo pendiente sin bloquear. Lo que falta del cliente está en `docs/pendientes-cliente.md`.
 
