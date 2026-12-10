@@ -74,7 +74,8 @@
 }
 .stack::after { content: ''; position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; pointer-events: none; }
 @keyframes stackBack { from { transform: scale(1); } to { transform: scale(.95); } }
-@keyframes stackDim { from { opacity: 0; } to { opacity: .55; } }
+/* Tope 25 %: la sección tapada todavía se está leyendo y su texto tiene que seguir por encima de 4,5:1 */
+@keyframes stackDim { from { opacity: 0; } to { opacity: .25; } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .stack { timeline-scope: --seam; }
