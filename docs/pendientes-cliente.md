@@ -9,7 +9,7 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 - ~~Descriptor~~: **confirmado, "Comunicadora estratégica"** en todo el sitio.
 - ~~Número de WhatsApp~~: **confirmado.** Va en `VITE_WHATSAPP_NUMBER` (variable de build, no se versiona). Los mensajes arrancan con "Hola Paz, te escribo desde tu web." para distinguir estas consultas.
 - ~~Correo~~: **confirmado, frisenbergpaz@gmail.com** (público y de recepción). Falta cargarlo en la propiedad `NOTIFY_EMAIL` del Apps Script (ver `docs/formulario-setup.md`).
-- ~~PDF del currículum~~: **recibido** (`public/cv-paz-frisenberg.pdf`, fuera de git). A corregir en el original: dice "Estratega de comunicación" y "Eduación", se ve un recuadro de selección sobre el nombre, y la licenciatura figura desde 2022 (el sitio dice 2023).
+- ~~PDF del currículum~~: **recibido** (`public/cv-paz-frisenberg.pdf`, fuera de git). A corregir en el original: dice "Estratega de comunicación" y "Eduación", se ve un recuadro de selección sobre el nombre. La licenciatura desde 2022 está bien: Paz lo confirmó y el sitio ya lo dice.
 - **Instagram @pachionline**: no figura en su documento y se sacó del sitio. Confirmar si va o no.
 - **Rangos de inversión del formulario**: ¿son por mes o por proyecto?, y si los quiere visibles así. Hasta que lo confirme el sitio solo dice "inversión aproximada".
 - ~~Foto para Sobre mí~~: **recibida y publicada.** Hay tres fotos más ya procesadas y sin usar en `src/assets/fotos/` (retrato beige, perfil y serio).

@@ -79,7 +79,7 @@ export function About() {
                     </p>
                     <p className="m-0">
                       <strong className="font-semibold">Licenciatura en Comunicación Social</strong>
-                      <br />Universidad Nacional de La Plata. En curso desde 2023.
+                      <br />Universidad Nacional de La Plata. En curso desde 2022.
                     </p>
                   </div>
                 </div>

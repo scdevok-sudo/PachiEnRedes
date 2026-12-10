@@ -1,5 +1,10 @@
 {
   "_leeme": "Decisiones de Paz. Cuando confirme una, cambiar \"confirmado\" a true. Mientras haya alguna en false, check:placeholders falla en producción y avisa en staging. Las que tienen \"detectadoPorBuild\" ya las detecta el chequeo mirando los archivos: quedan acá como registro y no se listan dos veces.",
+  "licenciatura": {
+    "confirmado": true,
+    "valor": "En curso desde 2022",
+    "nota": "Confirmado por Paz (registrado el 2026-12-09). El texto original decía 2023; el currículum ya decía 2022."
+  },
   "descriptor": {
     "confirmado": true,
     "valor": "Comunicadora estratégica"
