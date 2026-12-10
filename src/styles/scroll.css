@@ -3,48 +3,13 @@
    agrega data-in a cada [data-reveal] al entrar. Sin JS y con prefers-reduced-motion todo queda
    en su estado final, sin nada oculto. */
 
-/* ---- P1 · E. Íconos que dibujan su trazo y tarjetas de servicios ---- */
-.card .icon * { stroke-dasharray: 1; stroke-dashoffset: 0; }
-
-@keyframes cardIn { from { translate: 0 28px; } to { translate: 0 0; } }
-/* El ícono usa `draw` (definido en hero.css): stroke-dashoffset 1 -> 0 */
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .card { view-timeline-name: --card; }
-    .card .icon * {
-      animation: draw linear both;
-      animation-timeline: --card;
-      animation-range: entry 10% entry 100%;
-    }
-    /* Entrada escalonada de las cuatro tarjetas solo en desktop (translate, para no pisar el hover) */
-    @media (min-width: 768px) {
-      .card {
-        animation: cardIn linear both;
-        animation-timeline: view();
-        animation-range: entry calc(var(--i) * 6%) entry calc(60% + var(--i) * 6%);
-      }
-    }
-  }
-
-  html[data-io] .card .icon * { stroke-dashoffset: 1; }
-  html[data-io] .card[data-in] .icon * { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ease-out) .15s; }
-  @media (min-width: 768px) {
-    html[data-io] .card[data-reveal] { translate: 0 28px; }
-    html[data-io] .card[data-in] {
-      translate: 0 0;
-      transition: transform .25s ease, border-color .25s ease, translate .6s var(--ease-out) calc(var(--i) * 80ms);
-    }
-  }
-}
-
-/* ---- P1 · F. Progreso de scroll ---- */
+/* ---- Progreso de scroll: línea fina bajo la píldora del header ----
+   Va dentro de la píldora (posición absoluta, 8 px debajo), con el ancho de la píldora menos las puntas.
+   Solo transform: scaleX. Con animation-timeline: scroll() es CSS puro; sin soporte, useScrollFallback la mueve. */
 .scroll-progress {
-  position: fixed; inset: 0 0 auto 0; z-index: 40;
-  /* 3 px de musgo + 1 px de ciruela noche abajo: se lee sobre secciones claras y oscuras, sin gastar el lima */
-  height: 3px; background: var(--musgo); border-bottom: 1px solid var(--ciruela-noche);
-  transform: scaleX(0); transform-origin: 0 50%;
-  pointer-events: none;
+  position: absolute; left: 28px; right: 28px; top: calc(100% + 7px); z-index: -1;
+  height: 2px; border-radius: 2px; background: var(--blanco-rosado);
+  transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
 }
 @keyframes progressGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
@@ -55,4 +20,15 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress { display: none; }
+}
+
+/* ---- Revelado de fotos: se descubren de arriba hacia abajo al entrar ---- */
+@keyframes clipReveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal='clip'] { view-timeline: --reveal block; }
+    [data-reveal='clip'] > * { animation: clipReveal linear both; animation-timeline: --reveal; animation-range: entry 10% entry 90%; }
+  }
+  html[data-io] [data-reveal='clip'] > * { clip-path: inset(0 0 100% 0); transition: clip-path .9s var(--ease-out); }
+  html[data-io] [data-reveal='clip'][data-in] > * { clip-path: inset(0 0 0 0); }
 }

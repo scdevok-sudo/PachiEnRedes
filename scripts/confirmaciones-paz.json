@@ -1,0 +1,37 @@
+{
+  "_leeme": "Decisiones de Paz. Cuando confirme una, cambiar \"confirmado\" a true. Mientras haya alguna en false, check:placeholders falla en producción y avisa en staging. Las que tienen \"detectadoPorBuild\" ya las detecta el chequeo mirando los archivos: quedan acá como registro y no se listan dos veces.",
+  "licenciatura": {
+    "confirmado": true,
+    "valor": "En curso desde 2022",
+    "nota": "Confirmado por Paz (registrado el 2026-12-09). El texto original decía 2023; el currículum ya decía 2022."
+  },
+  "descriptor": {
+    "confirmado": true,
+    "valor": "Comunicadora estratégica"
+  },
+  "correoRecepcion": {
+    "confirmado": true,
+    "nota": "Es el correo público del sitio (src/data/site.ts). Cargarlo también en la propiedad NOTIFY_EMAIL del Apps Script."
+  },
+  "whatsapp": {
+    "confirmado": true,
+    "nota": "El número no se escribe en el repo: va en VITE_WHATSAPP_NUMBER (variable de build)."
+  },
+  "curriculum": {
+    "confirmado": true,
+    "nota": "PDF en public/cv-paz-frisenberg.pdf (versionado: el repo es privado)."
+  },
+  "fotoSobreMi": {
+    "confirmado": true,
+    "nota": "paz-trabajando-sonriendo. Otras tres procesadas sin usar en src/assets/fotos/."
+  },
+  "logosSvg": {
+    "confirmado": false,
+    "detectadoPorBuild": true,
+    "pendiente": "Logos originales en SVG (color, reversa y símbolo)"
+  },
+  "politicaPrivacidad": {
+    "confirmado": true,
+    "nota": "Texto aprobado, publicado en /privacidad/ (src/components/PrivacyPage.tsx)."
+  }
+}

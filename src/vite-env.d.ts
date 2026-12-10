@@ -12,3 +12,7 @@ interface ImportMetaEnv {
   /** URL de la Web App de Apps Script que guarda las consultas. Obligatoria en producción. */
   readonly VITE_FORM_ENDPOINT?: string
 }
+
+/** true si existe public/cv-paz-frisenberg.pdf al momento del build (lo define vite.config.ts) */
+declare const __HAS_CV__: boolean
+declare const __BUILD_YEAR__: number

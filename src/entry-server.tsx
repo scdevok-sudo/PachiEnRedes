@@ -1,13 +1,20 @@
-import { renderToString } from 'react-dom/server'
+import { renderToStaticMarkup, renderToString } from 'react-dom/server'
 import App from './App'
-import { ConsultaForm } from './components/ConsultaForm'
-import { ssrSlot } from './lib/ssrSlot'
+import { NotFoundPage } from './components/NotFoundPage'
+import { PrivacyPage } from './components/PrivacyPage'
 
-export { buildJsonLd } from './lib/seo'
-export { fullName, site } from './data/site'
-
-ssrSlot.form = ConsultaForm
+export { buildHeadTags, buildJsonLd, buildNotFoundDocument, buildPrivacyDocument } from './lib/seo'
+export { fullName, privacy, site } from './data/site'
 
 export function render(): string {
   return renderToString(<App />)
+}
+
+/** Sin hidratación: la política es HTML puro. */
+export function renderPrivacy(): string {
+  return renderToStaticMarkup(<PrivacyPage />)
+}
+
+export function renderNotFound(): string {
+  return renderToStaticMarkup(<NotFoundPage />)
 }

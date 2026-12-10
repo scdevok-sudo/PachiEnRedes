@@ -1,4 +1,6 @@
-/* h2 de sección. La animación de peso anterior se retiró: la serif de títulos tiene un solo peso. */
-export function KTitle({ children, className = '' }: { children: string; className?: string }) {
-  return <h2 className={className}>{children}</h2>
+import type { ReactNode } from 'react'
+
+/* h2 de sección. La serif de títulos tiene un solo peso; el énfasis es una palabra en cursiva (<em>). */
+export function KTitle({ children, className = '', id }: { children: ReactNode; className?: string; id?: string }) {
+  return <h2 id={id} className={className}>{children}</h2>
 }

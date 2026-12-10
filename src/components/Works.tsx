@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { AnimatePresence, LazyMotion, m, type FeatureBundle, type Transition, type Variants } from 'motion/react'
-import { works, type Work } from '../data/works'
+import { works, worksIntro, type Work } from '../data/works'
 import { track } from '../lib/analytics'
 import { useMedia } from '../lib/useMedia'
+import { Eyebrow } from './Eyebrow'
 import { KTitle } from './KTitle'
+import { MediaSlots } from './MediaSlots'
 import { WorksCursor } from './WorksCursor'
 
 // `layout` está en domMax. El chunk de Motion no se pide al cargar: se pide cuando la sección
@@ -26,10 +29,6 @@ const bodyV: Variants = {
   visible: { transition: { staggerChildren: 0.06, delayChildren: 0.12 } },
   exit: { opacity: 0, transition: { duration: 0.15, ease: [0.2, 0.8, 0.2, 1] } },
 }
-const imageV: Variants = {
-  hidden: { clipPath: 'inset(0 0 100% 0 round 14px)' },
-  visible: { clipPath: 'inset(0 0 0% 0 round 14px)', transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] } },
-}
 const rowV: Variants = {
   hidden: { opacity: 0, y: 14 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] } },
@@ -37,26 +36,47 @@ const rowV: Variants = {
 
 /** Contenido de una ventana. Se usa animado (abierta) y dentro de <noscript> (cerrada, para quien no tiene JS). */
 function WindowContent({ work, animated }: { work: Work; animated: boolean }) {
-  const Box = animated ? m.div : 'div'
   const Row = animated ? m.div : 'div'
   const rows: [string, string][] = [
     ['El desafío', work.challenge],
-    ['Lo que hice', work.whatIDid],
-    ['El resultado', work.result],
+    ['Mi trabajo', work.whatIDid],
   ]
+  const text = (
+    <dl className="m-0 box-border flex max-w-[760px] flex-col gap-[22px] px-5 pt-2 pb-7">
+      {rows.map(([term, text]) => (
+        <Row key={term} {...(animated ? { variants: rowV } : {})}>
+          <dt className="mb-1.5 text-[13px] tracking-[0.06em] font-semibold text-rosado uppercase">{term}</dt>
+          <dd className="m-0 text-suave">{text}</dd>
+        </Row>
+      ))}
+      <Row {...(animated ? { variants: rowV } : {})}>
+        <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+          {work.areas.map((a) => <li key={a} className="rounded-full border border-linea px-3 py-1 text-[13px] text-suave">{a}</li>)}
+        </ul>
+      </Row>
+      {work.role && (
+        <Row {...(animated ? { variants: rowV } : {})}>
+          <dd className="m-0 border-t border-linea pt-4 font-display text-[20px] text-rosado italic">{work.role}</dd>
+          {work.tags && <dd className="m-0 mt-1.5 text-[15px] text-suave">{work.tags}</dd>}
+        </Row>
+      )}
+      {work.link && (
+        <Row {...(animated ? { variants: rowV } : {})}>
+          <dd className="m-0">
+            <a className="navlink font-semibold text-rosado" href={work.link.href} target="_blank" rel="noopener">
+              {work.link.label}<span className="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+          </dd>
+        </Row>
+      )}
+    </dl>
+  )
+  // El material va solo en la ventana abierta con JS (`animated`); la copia de <noscript> es texto.
+  const media = animated ? work.media : undefined
   return (
-    <div className="box-border flex flex-wrap gap-x-10 gap-y-7 px-5 pt-2 pb-7">
-      <Box {...(animated ? { variants: imageV } : {})} className="box-border aspect-[4/5] max-w-[360px] flex-[1_1_260px] rounded-[14px] border border-linea bg-noche p-3.5">
-        <span className="text-[13px] tracking-[0.06em] text-suave uppercase">{work.piecePlaceholder}</span>
-      </Box>
-      <dl className="m-0 flex flex-[1_1_320px] flex-col gap-[22px] self-center">
-        {rows.map(([term, text]) => (
-          <Row key={term} {...(animated ? { variants: rowV } : {})}>
-            <dt className="mb-1.5 text-[13px] tracking-[0.06em] font-semibold text-rosado uppercase">{term}</dt>
-            <dd className="m-0 max-w-[520px] text-suave">{text}</dd>
-          </Row>
-        ))}
-      </dl>
+    <div className="work-body" data-media={media?.layout}>
+      {media && <MediaSlots workId={work.id} media={media} />}
+      {text}
     </div>
   )
 }
@@ -65,12 +85,14 @@ interface WindowProps {
   work: Work
   open: boolean
   anim: boolean
+  /** Acordeón de mobile: abrir y cerrar es instantáneo, sin animar posiciones ni salidas */
+  exclusive: boolean
   onToggle: () => void
   onClose: () => void
   onHover: (id: string | null) => void
 }
 
-function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProps) {
+function WorkWindow({ work, open, anim, exclusive, onToggle, onClose, onHover }: WindowProps) {
   const titleId = `win-title-${work.id}`
   const bodyId = `win-body-${work.id}`
   const btn = useRef<HTMLButtonElement>(null)
@@ -85,35 +107,55 @@ function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProp
 
   // Sin animación (primer render, reduced motion, chunk sin cargar) los props quedan en su estado final.
   const initial = anim ? 'hidden' : false
+  const move = anim && !exclusive
+
+  const body = open && (
+    <m.div
+      key="body"
+      id={bodyId}
+      role="region"
+      aria-labelledby={titleId}
+      layout={move ? 'position' : false}
+      variants={bodyV}
+      initial={initial}
+      animate="visible"
+      exit={anim ? 'exit' : undefined}
+    >
+      <WindowContent work={work} animated />
+    </m.div>
+  )
 
   return (
     <m.article
-      layout={anim}
+      layout={move}
       transition={{ layout: spring }}
       style={{ borderRadius: 16 }}
       className="overflow-hidden border border-linea bg-medio"
       onKeyDown={onKeyDown}
     >
       <m.div
-        layout={anim ? 'position' : false}
-        className="win-bar box-border flex min-h-16 flex-wrap items-center gap-x-4 gap-y-2.5 py-2.5 pr-3.5 pl-5"
+        layout={move ? 'position' : false}
+        className="win-bar box-border flex min-h-16 items-start gap-x-4 gap-y-2.5 py-4 pr-3.5 pl-5"
         data-closed={!open}
         onClick={onToggle}
         onPointerEnter={(e) => { if (!open && e.pointerType === 'mouse') onHover(work.id) }}
         onPointerLeave={() => onHover(null)}
       >
-        <div aria-hidden="true" className="flex gap-1.5">
+        <div aria-hidden="true" className="flex gap-1.5 self-start pt-2">
           <span className="h-[11px] w-[11px] rounded-full bg-rosado" />
           <span className="h-[11px] w-[11px] rounded-full bg-linea-fuerte" />
           <span className="h-[11px] w-[11px] rounded-full bg-linea-fuerte" />
         </div>
-        <h3 id={titleId} className="m-0 font-display text-[24px] font-normal">{work.name}</h3>
-        <span className="rounded-full border border-linea px-3 py-1 text-sm text-suave">{work.format}</span>
+        <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-1.5 py-1">
+          <span className="text-[12px] font-semibold tracking-[0.18em] text-suave" aria-hidden="true">{work.n} / {String(works.length).padStart(2, '0')}</span>
+          <h3 id={titleId} className="m-0 font-display text-[clamp(22px,2.4vw,28px)] leading-[1.15] font-normal">{work.name}</h3>
+          <p className="m-0 text-[15px] text-suave">{work.subtitle}</p>
+        </div>
         <button
           ref={btn}
           type="button"
           data-win-toggle
-          className="win-toggle ml-auto h-11 w-11 cursor-pointer rounded-full border-[1.5px] border-linea-fuerte bg-transparent text-2xl leading-none text-rosado"
+          className="win-toggle ml-auto h-11 w-11 flex-none cursor-pointer rounded-full border-[1.5px] border-linea-fuerte bg-transparent text-2xl leading-none text-rosado"
           aria-expanded={open}
           aria-controls={bodyId}
           aria-labelledby={titleId}
@@ -121,23 +163,7 @@ function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProp
           <span aria-hidden="true">{open ? '−' : '+'}</span>
         </button>
       </m.div>
-      <AnimatePresence initial={false}>
-        {open && (
-          <m.div
-            key="body"
-            id={bodyId}
-            role="region"
-            aria-labelledby={titleId}
-            layout={anim ? 'position' : false}
-            variants={bodyV}
-            initial={initial}
-            animate="visible"
-            exit={anim ? 'exit' : undefined}
-          >
-            <WindowContent work={work} animated />
-          </m.div>
-        )}
-      </AnimatePresence>
+      {exclusive ? body : <AnimatePresence initial={false}>{body}</AnimatePresence>}
       {/* Sin JS no hay forma de abrir la ventana: el HTML trae su contenido dentro de <noscript>. */}
       {!open && (
         <noscript>
@@ -151,8 +177,8 @@ function WorkWindow({ work, open, anim, onToggle, onClose, onHover }: WindowProp
 }
 
 export function Works() {
-  // Como en la maqueta: la primera ventana arranca abierta. En desktop quedan varias abiertas;
-  // en mobile (< 768 px) es un acordeón exclusivo.
+  // La primera ventana arranca abierta en desktop (el HTML prerenderizado la trae así; en mobile se cierra al montar).
+  // En desktop pueden quedar varias abiertas; en mobile (< 768 px) es un acordeón exclusivo.
   const [open, setOpen] = useState<Record<string, boolean>>({ [works[0].id]: true })
   const exclusive = useMedia('(max-width: 767px)')
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
@@ -187,19 +213,29 @@ export function Works() {
     return () => { alive = false; window.removeEventListener('scroll', onScroll) }
   }, [])
 
-  // Al pasar a mobile con varias abiertas se deja solo la primera.
+  // En mobile (acordeón exclusivo) todas arrancan cerradas; en desktop queda abierta la primera.
   useEffect(() => {
     if (!exclusive) return
-    setOpen((o) => {
-      const ids = works.map((w) => w.id).filter((id) => o[id])
-      return ids.length > 1 ? { [ids[0]]: true } : o
-    })
+    setOpen((o) => (Object.values(o).some(Boolean) ? {} : o))
   }, [exclusive])
 
   const toggle = useCallback((id: string) => {
     const willOpen = !open[id]
     if (willOpen) track('work_open', { work: id })
-    setOpen(exclusive ? (willOpen ? { [id]: true } : {}) : { ...open, [id]: willOpen })
+    const next = exclusive ? (willOpen ? { [id]: true } : {}) : { ...open, [id]: willOpen }
+    const title = document.getElementById(`win-title-${id}`)
+    if (exclusive && willOpen && title) {
+      // Al cerrarse la ventana de arriba (puede medir más de 1000 px), la que se tocó se iría fuera de la vista.
+      // Se cambia todo dentro del mismo toque y se corrige el scroll antes de pintar: nada salta.
+      const top = title.getBoundingClientRect().top
+      flushSync(() => setOpen(next))
+      const keep = () => window.scrollBy({ top: title.getBoundingClientRect().top - top, behavior: 'instant' })
+      keep()
+      // El apilado de secciones (escala atada al scroll) se recalcula recién en el cuadro siguiente
+      requestAnimationFrame(() => { keep(); requestAnimationFrame(keep) })
+    } else {
+      setOpen(next)
+    }
     setHoverId(null)
   }, [open, exclusive])
 
@@ -223,11 +259,24 @@ export function Works() {
 
   return (
     <LazyMotion features={loadFeatures}>
-      <section ref={section} id="trabajos" className="bg-ciruela text-rosado" onPointerDown={requestFeatures} onFocus={requestFeatures}>
+      <section ref={section} id="proyectos" aria-labelledby="proyectos-t" className="stack bg-ciruela text-rosado" onPointerDown={requestFeatures} onFocus={requestFeatures}>
         <div className="mx-auto box-border flex max-w-[1320px] flex-col gap-10 px-[clamp(16px,4vw,56px)] py-[clamp(56px,8vw,104px)]">
-          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-            <KTitle className="m-0 font-display text-[clamp(28px,3.6vw,36px)] leading-[1.1] font-normal">Casos</KTitle>
-            <p className="m-0 max-w-[380px] text-suave">Abrí cada ventana para ver cómo se pensó y qué resultó.</p>
+          <div className="grid items-start gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div className="flex flex-col gap-4">
+              <Eyebrow className="text-suave">Proyectos</Eyebrow>
+              <KTitle id="proyectos-t" className="m-0 font-display text-[clamp(32px,4vw,48px)] leading-[1.08] font-normal text-balance">
+                Cada proyecto es un desafío <em>diferente</em>.
+              </KTitle>
+            </div>
+            <div className="flex max-w-[620px] flex-col gap-4 text-[18px] text-suave">
+              <p className="m-0">{worksIntro[0]}</p>
+              <details className="more">
+                <summary className="navlink cursor-pointer text-[15px] font-semibold">Leer más</summary>
+                <div className="mt-3 flex flex-col gap-4">
+                  {worksIntro.slice(1).map((p) => <p key={p} className="m-0">{p}</p>)}
+                </div>
+              </details>
+            </div>
           </div>
           <div ref={list} className="flex flex-col gap-3" onKeyDown={onListKeyDown}>
             {works.map((w) => (
@@ -236,6 +285,7 @@ export function Works() {
                 work={w}
                 open={!!open[w.id]}
                 anim={anim}
+                exclusive={exclusive}
                 onToggle={() => toggle(w.id)}
                 onClose={() => close(w.id)}
                 onHover={setHoverId}

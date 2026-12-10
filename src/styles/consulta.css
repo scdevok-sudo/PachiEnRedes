@@ -1,17 +1,12 @@
 /* Formulario "armá tu consulta". Panel ciruela medio sobre la sección ciruela: inputs en ciruela noche,
    foco y texto en blanco rosado; el lima queda solo en el botón principal. Transiciones solo con
    transform y opacity (+ visibility para el tab order). */
-.consulta { box-sizing: border-box; width: 100%; max-width: 640px; color: var(--blanco-rosado); }
+.consulta { box-sizing: border-box; width: 100%; color: var(--blanco-rosado); }
 .consulta :focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
-.consulta-nojs { margin: 0; color: var(--blanco-rosado); font-weight: 600; }
 
-/* Todas las capas comparten la celda: el alto lo marca la más alta, nunca cambia al avanzar */
-.consulta-stage { display: grid; min-height: 805px; }
-/* El HTML prerenderizado solo trae el paso 1: estos mínimos reservan el alto del paso más alto (medido
-   a 320-1920 px) para que al activarse el formulario la sección no se mueva. */
-@media (min-width: 360px) { .consulta-stage { min-height: 787px; } }
-@media (min-width: 560px) { .consulta-stage { min-height: 698px; } }
-@media (min-width: 1024px) { .consulta-stage { min-height: 726px; } }
+/* Todas las capas comparten la celda: el alto lo marca la más alta, nunca cambia al avanzar. Como el formulario
+   vive en el pop-up (solo cliente), ya no hace falta reservar alto en el HTML prerenderizado. */
+.consulta-stage { display: grid; }
 /* Cada capa dibuja su propio panel (ciruela medio con borde) y se alinea arriba: el panel se ajusta a su
    contenido, pero la celda reserva el alto del paso más alto y la sección no cambia al avanzar. */
 .consulta-step {
@@ -42,8 +37,8 @@
 .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .chip span {
   display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; box-sizing: border-box;
-  border: 1px solid var(--linea-fuerte); border-radius: 999px; background: var(--ciruela-noche); color: var(--blanco-rosado);
-  font-size: 16px; line-height: 1.25; transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  border: 1px solid var(--linea-fuerte); border-radius: 24px; background: var(--ciruela-noche); color: var(--blanco-rosado);
+  font-size: 16px; line-height: 1.25; text-align: left; transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 .chip input:checked + span { background: var(--blanco-rosado); color: var(--ciruela); border-color: var(--blanco-rosado); font-weight: 600; }
 .chip input:focus-visible + span { outline: 2px solid var(--blanco-rosado); outline-offset: 3px; }
@@ -79,11 +74,19 @@
   border-radius: 999px; font: 700 17px/1 var(--body); cursor: pointer; text-align: center;
 }
 .cbtn-primary { background: var(--lima); color: var(--ciruela); border: 1.5px solid var(--lima); }
-.cbtn-secondary { background: transparent; color: var(--blanco-rosado); border: 1.5px solid var(--linea-fuerte); }
 .cbtn:disabled { opacity: .6; cursor: progress; transform: none; }
-.consulta-actions-3 { margin-top: 2px; }
+/* Paso 3: WhatsApp es la acción principal (más grande; en mobile a todo el ancho), debajo las otras dos */
+.consulta-send { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 2px; }
+.cbtn-wa { gap: 10px; min-height: 60px; padding: 0 36px; font-size: 19px; }
+.consulta-send .consulta-actions { align-items: center; width: 100%; margin-top: 8px; }
+.cbtn-tertiary {
+  min-height: 44px; padding: 0 14px; background: none; border: 0; color: var(--suave); font-size: 16px;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) { .cbtn-tertiary:hover { color: var(--blanco-rosado); } }
+@media (max-width: 767px) { .cbtn-wa { align-self: stretch; padding: 0 16px; } }
 .consulta-privacy { margin: 0; font-size: 14px; color: var(--suave); }
-.consulta-pending { color: var(--blanco-rosado); }
+.consulta-privacy a { color: var(--blanco-rosado); text-decoration: underline; text-underline-offset: 3px; }
 .consulta-error { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--blanco-rosado); border-radius: 14px; }
 .consulta-error p { margin: 0; }
 

@@ -1,0 +1,50 @@
+/* Botones y enlaces secundarios, en dos variantes según el fondo. Cada superficie define los colores
+   (oscura por defecto; clara con .claro) y los componentes solo los consumen: no llevan colores propios.
+   - .btn-sec   secundario: borde sin relleno; se rellena al pasar el puntero o al presionar.
+   - .btn-solid lleno, sin lima.
+   - .btn-lima  principal (uno por pantalla, solo sobre oscuro).
+   El hover va siempre bajo (hover: hover): en táctil quedaría pegado después de tocar. Ahí responde :active. */
+:root, .oscuro {
+  --sec-texto: var(--blanco-rosado);
+  --sec-borde: var(--linea-fuerte);
+  --sec-relleno: var(--blanco-rosado);
+  --sec-relleno-texto: var(--ciruela);
+  --solid-hover: var(--crema);
+}
+.claro {
+  --sec-texto: var(--ciruela);
+  --sec-borde: var(--ciruela);
+  --sec-relleno: var(--ciruela);
+  --sec-relleno-texto: var(--blanco-rosado);
+  --solid-hover: var(--ciruela-medio);
+}
+
+.btn { transition: transform .2s ease, translate .3s var(--ease-out), background-color .2s ease, color .2s ease, border-color .2s ease; }
+.btn-sec { background-color: transparent; color: var(--sec-texto); border: 1.5px solid var(--sec-borde); }
+.btn-solid { background-color: var(--sec-relleno); color: var(--sec-relleno-texto); }
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { transform: translateY(-2px); }
+  .btn-sec:hover:not(:disabled) { background-color: var(--sec-relleno); border-color: var(--sec-relleno); color: var(--sec-relleno-texto); }
+  .btn-solid:hover { background-color: var(--solid-hover); }
+  .btn-lima:hover:not(:disabled) { background-color: var(--blanco-rosado); }
+}
+
+/* Presionado: después del hover, para que gane */
+.btn:active:not(:disabled) { transform: scale(.97); }
+.btn-sec:active:not(:disabled) { background-color: var(--sec-relleno); border-color: var(--sec-relleno); color: var(--sec-relleno-texto); }
+.btn-solid:active { background-color: var(--solid-hover); }
+.btn-lima:active:not(:disabled) { background-color: var(--blanco-rosado); }
+
+/* Foco por teclado: aro ciruela sobre claro y blanco rosado sobre oscuro (--foco) */
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
+
+/* El resto de los controles también responde al presionar */
+.navlink:active { background-size: 100% 2px; }
+.faq summary:active { text-decoration: underline; text-underline-offset: 6px; }
+.menu-link { border-radius: 14px; }
+.menu-link:active { background: var(--linea); }
+.win-toggle:active, .modal-close:active, .media-btn:active:not([aria-disabled='true']) { background: var(--sec-relleno); color: var(--sec-relleno-texto); }
+.totop[data-shown]:active { background: var(--blanco-rosado); color: var(--ciruela); }
+.cbtn-tertiary:active:not(:disabled), .consulta-wa:active { color: var(--blanco-rosado); }
+.chip input:active:not(:checked) + span { border-color: var(--blanco-rosado); }

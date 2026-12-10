@@ -1,11 +1,16 @@
 @import 'tailwindcss';
 @import './fonts.css';
 @import './hero.css';
+@import './marquee.css';
 @import './notifications.css';
 @import './works.css';
 @import './scroll.css';
 @import './totop.css';
 @import './consulta.css';
+@import './sections.css';
+@import './dialog.css';
+@import './buttons.css';
+@import './motion.css';
 
 /* Paleta del manual de identidad. Este bloque es el único punto de cambio de color y tipografía. */
 :root {
@@ -36,6 +41,7 @@
   --color-rosado: var(--blanco-rosado);
   --color-crema: var(--crema);
   --color-lima: var(--lima);
+  --color-musgo: var(--musgo);
   --color-suave: var(--suave);
   --color-suave-ink: var(--suave-ink);
   --color-linea: var(--linea);
@@ -56,6 +62,7 @@
 
 html { scroll-padding-top: 88px; }
 
+.stat { font-variant-numeric: tabular-nums; }
 .menu summary { list-style: none; }
 .menu summary::-webkit-details-marker { display: none; }
 
@@ -69,9 +76,6 @@ html { scroll-padding-top: 88px; }
   width: 100%;
   overflow-x: clip;
 }
-
-/* Foco visible en todo */
-a:focus-visible, button:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
 
 .skip {
   position: absolute; left: 16px; top: -60px; z-index: 10;
@@ -90,22 +94,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--foco); outline-
   background-repeat: no-repeat; background-size: 0% 2px; background-position: 0 70%;
   transition: background-size .3s ease;
 }
-.btn { transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
-.btn:active { transform: scale(.97); }
-.card { transition: transform .25s ease, border-color .25s ease; }
 .win-toggle { transition: background-color .2s ease, transform .2s ease; }
 .win-toggle:active { transform: scale(.94); }
 
 @media (hover: hover) and (pointer: fine) {
   .navlink:hover { background-size: 100% 2px; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-lima:hover { background-color: var(--blanco-rosado); }
-  .btn-ghost:hover { border-color: var(--blanco-rosado); }
-  .btn-solid:hover { background-color: var(--crema); }
-  .card:hover { transform: translateY(-2px); border-color: var(--ciruela); }
   .win-toggle:hover { background-color: var(--blanco-rosado); color: var(--ciruela); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn, .card, .win-toggle, .navlink { transition: none; }
+  .btn, .win-toggle, .navlink { transition: none; }
+}
+
+/* Píldora flotante con áreas seguras (notch, barra de gestos): 12 px mínimo de margen */
+.site-header {
+  top: max(12px, env(safe-area-inset-top));
+  padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
 }

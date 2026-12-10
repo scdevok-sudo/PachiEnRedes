@@ -5,14 +5,15 @@ export const site = {
   familyName: 'Frisenberg',
   /** Nombre y descriptor de la marca, como en el logo */
   name: 'Paz Frisenberg',
+  /** Descriptor confirmado por Paz: único para logo, hero, cierre y metadatos. */
   role: 'Comunicadora estratégica',
-  /** Etiqueta del hero (copy a aprobar) */
-  tagline: 'Comunicación estratégica para empresas',
-  /** Meta description y JSON-LD (copy a aprobar). Repetida en index.html: cambiar las dos. */
-  description: 'Comunicación estratégica para empresas: entiendo tu empresa, defino público y objetivo, construyo el mensaje y lo ejecuto con una mirada propia.',
+  /** Título de la pestaña, Open Graph y Twitter. Única fuente: index.html y el prerender la toman de acá. */
+  title: 'Paz Frisenberg | Comunicadora estratégica',
+  /** Meta description, Open Graph, Twitter y JSON-LD. Única fuente (basada en el hero de Paz). Tope razonable: 160 caracteres. */
+  description: 'Descubro lo que hace diferente a tu marca u organización, le doy dirección y lo convierto en una comunicación con identidad, estrategia y creatividad.',
+  locale: 'es_AR',
   /** Número de WhatsApp en formato internacional, sin "+" ni espacios. Sale de VITE_WHATSAPP_NUMBER (pendiente del cliente). */
   whatsappNumber: (import.meta.env?.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
-  instagramHandle: 'pachionline',
   heroNotifications: [
     'Te escribo porque vi que están por lanzar su nueva línea.',
     'Te dejo tres preguntas para ordenar la reunión del jueves.',
@@ -20,13 +21,18 @@ export const site = {
   ],
 } as const
 
-export const fullName = `${site.givenName} ${site.familyName}`
+/** PDF del currículum: el botón se muestra solo si el archivo existe al compilar. */
+export const cv = { href: '/cv-paz-frisenberg.pdf', filename: 'CV-Paz-Frisenberg.pdf', available: typeof __HAS_CV__ !== 'undefined' && __HAS_CV__ } as const
+export const balanceHref = 'https://www.somosbalance.com.ar'
+export const linkedinHref = 'https://linkedin.com/in/mpazfrisenberg'
+export const email = 'frisenbergpaz@gmail.com'
 
-export const instagramHref = `https://instagram.com/${site.instagramHandle}`
-
-// Placeholders del cliente: se muestran tal cual, entre corchetes.
-export const placeholders = {
-  bio: '[Bio breve: tu recorrido, con qué tipo de marcas trabajás y cómo es tu forma de comunicar.]',
-  aboutPhoto: 'Foto de Paz · trabajando',
-  privacy: '[Enlace a la política de privacidad: pendiente]',
+/** Política de privacidad: página estática propia (components/PrivacyPage.tsx). Cambiar la fecha si cambia el texto. */
+export const privacy = {
+  href: '/privacidad/',
+  title: 'Política de privacidad',
+  description: 'Qué datos guarda el formulario de contacto de Paz Frisenberg, para qué se usan y cómo pedir que se corrijan o eliminen.',
+  updated: { iso: '2026-12-09', label: '9 de diciembre de 2026' },
 } as const
+
+export const fullName = `${site.givenName} ${site.familyName}`

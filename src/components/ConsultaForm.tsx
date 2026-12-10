@@ -1,34 +1,31 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { track } from '../lib/analytics'
-import {
-  ETAPAS, LIMITS, NO_SE, PLAZOS, SERVICIOS, emptyConsulta, sendConsulta, validate, whatsappLink,
-  type ConsultaData, type Errors,
-} from '../lib/consulta'
-import { placeholders } from '../data/site'
+import { emptyConsulta, whatsappLink, type ConsultaData } from '../lib/consulta'
+import { sendConsulta, validate, type Canal, type Errors } from '../lib/envio'
+import { ETAPAS, FIELD_LABELS, INVERSIONES, LIMITS, NECESIDADES, NEXT_STEPS, STEP_TITLES } from '../data/form'
+import { privacy } from '../data/site'
+import { WhatsAppIcon } from './Icons'
 
 type Step = 1 | 2 | 3
 type Status = 'idle' | 'sending' | 'ok' | 'error'
-type Mode = 'save' | 'save-wa'
 
-const TITLES: Record<Step, string> = {
-  1: '¿Qué necesitás?',
-  2: 'Sobre tu marca',
-  3: 'Cómo te contacto',
-}
 const MIN_FILL_MS = 3000 // antispam: menos que esto desde que se abrió el formulario = bot
 const ORDER: Step[] = [1, 2, 3]
 
-/* Formulario "armá tu consulta": 3 pasos, una pregunta por pantalla.
+/* Formulario de contacto: 3 pasos, una pregunta por pantalla. Vive dentro del pop-up (ContactDialog).
    Los 3 pasos (y la confirmación) están siempre en el DOM apilados en la misma celda de una grilla:
-   la sección toma el alto del más alto y no cambia al avanzar (CLS 0). Los que no están activos van
-   con `inert` y visibility hidden. El HTML prerenderizado muestra el paso 1. */
-export function ConsultaForm() {
+   el pop-up toma el alto del más alto y no cambia al avanzar. Los que no están activos van con `inert` y
+   visibility hidden. `onDone` avisa al pop-up que la consulta se envió (para limpiar el formulario al cerrar). */
+export function ConsultaForm({ onDone, initialNecesidad }: { onDone?: () => void; initialNecesidad?: string }) {
   const uid = useId().replace(/:/g, '')
-  const [data, setData] = useState<ConsultaData>(emptyConsulta)
-  const [step, setStep] = useState<Step>(1)
+  // Una respuesta rápida de Contacto ya contesta el paso 1: el formulario arranca con esa necesidad y en el paso 2.
+  const preset = initialNecesidad && NECESIDADES.some((n) => n.value === initialNecesidad) ? initialNecesidad : ''
+  const [data, setData] = useState<ConsultaData>(preset ? { ...emptyConsulta, necesidades: [preset] } : emptyConsulta)
+  const [step, setStep] = useState<Step>(preset ? 2 : 1)
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<Status>('idle')
-  const [viaWa, setViaWa] = useState(false)
+  const [canal, setCanal] = useState<Canal>('whatsapp')
+  const [saved, setSaved] = useState(true) // por WhatsApp se llega a la confirmación aunque no se haya guardado
 
   const openedAt = useRef(0)
   const started = useRef(false)
@@ -50,19 +47,18 @@ export function ConsultaForm() {
     legends.current[step]?.focus({ preventScroll: true })
   }, [step])
   useEffect(() => {
-    if (done) doneRef.current?.focus({ preventScroll: true })
-  }, [done])
+    if (!done) return
+    doneRef.current?.focus({ preventScroll: true })
+    onDone?.()
+  }, [done, onDone])
 
   const set = <K extends keyof ConsultaData>(k: K, v: ConsultaData[K]) => {
     setData((d) => ({ ...d, [k]: v }))
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }))
   }
-  const toggleServicio = (v: string) => {
-    const has = data.servicios.includes(v)
-    let next: string[]
-    if (v === NO_SE) next = has ? [] : [NO_SE]
-    else next = has ? data.servicios.filter((x) => x !== v) : [...data.servicios.filter((x) => x !== NO_SE), v]
-    set('servicios', next)
+  const toggleNecesidad = (v: string) => {
+    const has = data.necesidades.includes(v)
+    set('necesidades', has ? data.necesidades.filter((x) => x !== v) : [...data.necesidades, v])
   }
 
   const onStart = () => {
@@ -73,11 +69,11 @@ export function ConsultaForm() {
 
   // Foco al primer campo con error
   const focusError = (errs: Errors) => {
-    const order: (keyof ConsultaData)[] = ['servicios', 'marca', 'nombre', 'whatsapp', 'correo']
+    const order: (keyof ConsultaData)[] = ['necesidades', 'nombre', 'whatsapp', 'correo']
     const first = order.find((k) => errs[k])
     if (!first) return
     requestAnimationFrame(() => {
-      const el = document.getElementById(first === 'servicios' ? id('serv-0') : id(first))
+      const el = document.getElementById(first === 'necesidades' ? id('nec-0') : id(first))
       el?.focus({ preventScroll: false })
     })
   }
@@ -98,11 +94,11 @@ export function ConsultaForm() {
     if (step < 3) goTo((step + 1) as Step)
   }
 
-  const submit = async (mode: Mode) => {
+  const submit = async (via: Canal) => {
     if (status === 'sending') return
     // Se valida todo; si hay error en un paso anterior, se vuelve a ese paso
     for (const s of ORDER) {
-      const errs = validate(s, data)
+      const errs = validate(s, data, via)
       if (Object.keys(errs).length) {
         if (s !== step) { moved.current = true; setStep(s) }
         setErrors(errs)
@@ -110,68 +106,65 @@ export function ConsultaForm() {
         return
       }
     }
-    track('form_submit', { modo: mode === 'save' ? 'guardar' : 'guardar_y_whatsapp' })
-    // window.open va en el mismo tick del click (antes de cualquier await): los navegadores móviles no lo bloquean.
-    if (mode === 'save-wa') {
-      track('whatsapp_click', { location: 'formulario' })
-      window.open(whatsappLink(data), '_blank', 'noopener')
-    }
-    setViaWa(mode === 'save-wa')
-    setStatus('sending')
+    track('form_submit', { canal: via })
     // Antispam: honeypot lleno o formulario completado en menos de 3 s. Parece un éxito, pero no se envía.
     const bot = Boolean(hp.current?.value) || Date.now() - openedAt.current < MIN_FILL_MS
-    const res = bot ? { ok: true } : await sendConsulta(data, { keepalive: mode === 'save-wa' })
-    setStatus(res.ok ? 'ok' : 'error')
+    // 1) El POST sale primero (fetch con keepalive: el navegador lo completa aunque la pestaña se cierre o se
+    //    cambie de inmediato). sendConsulta llama a fetch de forma síncrona, antes de su primer await.
+    const saving = bot ? Promise.resolve({ ok: true }) : sendConsulta(data, via, { keepalive: true })
+    // 2) Después window.open, en el mismo tick del click del usuario: los navegadores móviles no lo bloquean.
+    if (via === 'whatsapp') {
+      onWa()
+      window.open(whatsappLink(data), '_blank', 'noopener')
+    }
+    setCanal(via)
+    setStatus('sending')
+    const res = await saving
+    setSaved(res.ok)
+    // Por WhatsApp lo importante es que el mensaje salga: un fallo al guardar no frena nada
+    setStatus(res.ok || via === 'whatsapp' ? 'ok' : 'error')
   }
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
     if (step < 3) next()
-    else void submit('save')
+    else void submit('whatsapp') // Enter en un campo = botón principal
   }
 
   const sending = status === 'sending'
   const waHref = whatsappLink(data)
-  const onWa = () => track('whatsapp_click', { location: 'formulario' })
   const live =
     status === 'sending' ? 'Enviando tu consulta.' :
-    status === 'ok' ? 'Consulta enviada.' :
+    status === 'ok' ? (saved ? 'Consulta enviada.' : 'Se abrió WhatsApp. Falta que envíes el mensaje.') :
     status === 'error' ? 'No se pudo guardar la consulta. Podés seguir por WhatsApp.' : ''
 
   const pos = (s: number) => (done ? 'before' : s < step ? 'before' : s === step ? 'active' : 'after')
 
   return (
     <div className="consulta" onFocus={onStart}>
-      <noscript>
-        <style>{'.consulta-form{display:none}'}</style>
-        <p className="consulta-nojs">
-          El formulario necesita JavaScript. Escribime por WhatsApp o por Instagram con los botones de al lado.
-        </p>
-      </noscript>
-
       <form className="consulta-form" noValidate onSubmit={onSubmit} aria-label="Armá tu consulta">
         <div className="consulta-stage">
           {/* Paso 1 */}
           <div className="consulta-step" data-pos={pos(1)} inert={pos(1) !== 'active'}>
-          <fieldset className="consulta-fs" aria-describedby={errors.servicios ? id('serv-err') : undefined}>
+          <fieldset className="consulta-fs" aria-describedby={errors.necesidades ? id('nec-err') : undefined}>
             <Legend n={1} refCb={(el) => (legends.current[1] = el)} />
             <div className="chips">
-              {SERVICIOS.map((s, i) => (
-                <label key={s} className="chip">
+              {NECESIDADES.map((o, i) => (
+                <label key={o.value} className="chip">
                   <input
-                    id={id(`serv-${i}`)}
+                    id={id(`nec-${i}`)}
                     type="checkbox"
-                    name="servicios"
-                    value={s}
-                    checked={data.servicios.includes(s)}
-                    onChange={() => toggleServicio(s)}
-                    aria-invalid={errors.servicios ? true : undefined}
+                    name="necesidades"
+                    value={o.value}
+                    checked={data.necesidades.includes(o.value)}
+                    onChange={() => toggleNecesidad(o.value)}
+                    aria-invalid={errors.necesidades ? true : undefined}
                   />
-                  <span>{s}</span>
+                  <span>{o.value}</span>
                 </label>
               ))}
             </div>
-            <ErrorText id={id('serv-err')}>{errors.servicios}</ErrorText>
+            <ErrorText id={id('nec-err')}>{errors.necesidades}</ErrorText>
             <div className="consulta-actions">
               <button type="button" className="btn btn-lima cbtn cbtn-primary" onClick={next}>Siguiente</button>
             </div>
@@ -181,31 +174,21 @@ export function ConsultaForm() {
           </fieldset>
           </div>
 
-          {/* Pasos 2, 3 y confirmación: solo en el cliente. El HTML prerenderizado lleva el paso 1 y la
-              isla lo reemplaza al activarse (ver ConsultaIsland). Menos DOM al cargar = menos estilo/layout. */}
-          {!import.meta.env.SSR && (
-            <>
+          <>
           {/* Paso 2 */}
           <div className="consulta-step" data-pos={pos(2)} inert={pos(2) !== 'active'}>
           <fieldset className="consulta-fs">
             <Legend n={2} refCb={(el) => (legends.current[2] = el)} />
-            <Field label="Nombre de tu marca o emprendimiento" id={id('marca')} error={errors.marca}>
-              <input
-                id={id('marca')} className="input" type="text" name="marca" autoComplete="organization" maxLength={LIMITS.marca}
-                value={data.marca} onChange={(e) => set('marca', e.target.value)}
-                aria-invalid={errors.marca ? true : undefined} aria-describedby={errors.marca ? `${id('marca')}-err` : undefined} aria-required="true"
-              />
-            </Field>
-            <Field label="Instagram o web (opcional)" id={id('web')}>
+            <Radios legend={FIELD_LABELS.etapa} name="etapa" options={ETAPAS} value={data.etapa} onChange={(v) => set('etapa', v)} />
+            <Field label={`${FIELD_LABELS.web} (opcional)`} id={id('web')}>
               <input
                 id={id('web')} className="input" type="text" name="web" inputMode="url" autoComplete="off" maxLength={LIMITS.web}
                 placeholder="@usuario o www.tumarca.com" value={data.web} onChange={(e) => set('web', e.target.value)}
               />
             </Field>
-            <Radios legend="¿En qué etapa estás?" name="etapa" options={ETAPAS.map((o) => o.value)} value={data.etapa} onChange={(v) => set('etapa', v)} />
-            <Radios legend="¿Para cuándo?" name="plazo" options={PLAZOS.map((o) => o.value)} value={data.plazo} onChange={(v) => set('plazo', v)} />
+            <Radios legend={FIELD_LABELS.inversion} name="inversion" options={INVERSIONES} value={data.inversion} onChange={(v) => set('inversion', v)} />
             <div className="consulta-actions">
-              <button type="button" className="btn btn-ghost cbtn cbtn-secondary" onClick={() => goTo(1)}>Atrás</button>
+              <button type="button" className="btn btn-sec cbtn" onClick={() => goTo(1)}>Atrás</button>
               <button type="button" className="btn btn-lima cbtn cbtn-primary" onClick={next}>Siguiente</button>
             </div>
             <a className="consulta-wa" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
@@ -218,7 +201,7 @@ export function ConsultaForm() {
           <div className="consulta-step" data-pos={pos(3)} inert={pos(3) !== 'active'}>
           <fieldset className="consulta-fs">
             <Legend n={3} refCb={(el) => (legends.current[3] = el)} />
-            <Field label="Tu nombre" id={id('nombre')} error={errors.nombre}>
+            <Field label={FIELD_LABELS.nombre} id={id('nombre')} error={errors.nombre}>
               <input
                 id={id('nombre')} className="input" type="text" name="nombre" autoComplete="name" maxLength={LIMITS.nombre}
                 value={data.nombre} onChange={(e) => set('nombre', e.target.value)}
@@ -226,7 +209,7 @@ export function ConsultaForm() {
               />
             </Field>
             <div className="consulta-pair">
-              <Field label="WhatsApp" id={id('whatsapp')} error={errors.whatsapp} hint="Con o sin código de área">
+              <Field label={FIELD_LABELS.whatsapp} id={id('whatsapp')} error={errors.whatsapp} hint="Con o sin código de área">
                 <input
                   id={id('whatsapp')} className="input" type="tel" name="whatsapp" autoComplete="tel" inputMode="tel" maxLength={LIMITS.whatsapp}
                   value={data.whatsapp} onChange={(e) => set('whatsapp', e.target.value)}
@@ -234,7 +217,7 @@ export function ConsultaForm() {
                   aria-describedby={[`${id('whatsapp')}-hint`, errors.whatsapp && `${id('whatsapp')}-err`].filter(Boolean).join(' ')}
                 />
               </Field>
-              <Field label="Correo (opcional)" id={id('correo')} error={errors.correo}>
+              <Field label={FIELD_LABELS.correo} id={id('correo')} error={errors.correo}>
                 <input
                   id={id('correo')} className="input" type="email" name="correo" autoComplete="email" maxLength={LIMITS.correo}
                   value={data.correo} onChange={(e) => set('correo', e.target.value)}
@@ -242,7 +225,7 @@ export function ConsultaForm() {
                 />
               </Field>
             </div>
-            <Field label="Mensaje (opcional)" id={id('mensaje')}>
+            <Field label={`${FIELD_LABELS.mensaje} (opcional)`} id={id('mensaje')}>
               <textarea
                 id={id('mensaje')} className="input input-area" name="mensaje" rows={3} maxLength={LIMITS.mensaje}
                 value={data.mensaje} onChange={(e) => set('mensaje', e.target.value)}
@@ -254,46 +237,57 @@ export function ConsultaForm() {
             </div>
             {status === 'error' && (
               <div className="consulta-error" role="alert">
-                <p>No pude guardar tu consulta, pero no se pierde: seguí por WhatsApp con el mensaje ya armado.</p>
-                <a className="btn cbtn cbtn-secondary" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
+                <p>No pude guardar tu consulta, pero no se pierde: el mensaje ya está armado, seguí por WhatsApp.</p>
+                <a className="btn btn-sec cbtn" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
                   Seguir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
                 </a>
               </div>
             )}
-            <div className="consulta-actions consulta-actions-3">
-              <button type="button" className="btn btn-ghost cbtn cbtn-secondary" onClick={() => goTo(2)} disabled={sending}>Atrás</button>
-              <button type="submit" className="btn btn-lima cbtn cbtn-primary" disabled={sending}>
-                {sending && !viaWa ? 'Enviando' : 'Enviar consulta'}
+            <div className="consulta-send">
+              <button type="submit" className="btn btn-lima cbtn cbtn-primary cbtn-wa" disabled={sending} aria-describedby={id('wa-help')}>
+                <WhatsAppIcon size={22} />
+                {sending && canal === 'whatsapp' ? 'Abriendo WhatsApp' : 'Enviarlo por WhatsApp'}
               </button>
-              <button type="button" className="btn btn-ghost cbtn cbtn-secondary" disabled={sending} onClick={() => void submit('save-wa')}>
-                {sending && viaWa ? 'Enviando' : 'Enviar y abrir WhatsApp'}
-              </button>
+              <p id={id('wa-help')} className="field-hint">Se abre WhatsApp con tu mensaje ya armado.</p>
+              <div className="consulta-actions">
+                <button type="button" className="btn btn-sec cbtn" onClick={() => void submit('correo')} disabled={sending}>
+                  {sending && canal === 'correo' ? 'Enviando' : 'Enviar consulta'}
+                </button>
+                <button type="button" className="cbtn cbtn-tertiary" onClick={() => goTo(2)} disabled={sending}>Atrás</button>
+              </div>
             </div>
             <p className="consulta-privacy">
-              Uso tus datos solo para responderte. <span className="consulta-pending">{placeholders.privacy}</span>
+              Uso tus datos solo para responderte. Al enviar, aceptás la{' '}
+              {/* En pestaña nueva: así no se pierde lo que ya está cargado en el formulario */}
+              <a href={privacy.href} target="_blank" rel="noopener">política de privacidad<span className="sr-only"> (se abre en una pestaña nueva)</span></a>.
             </p>
-            <a className="consulta-wa" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
-              Prefiero seguir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
-            </a>
           </fieldset>
           </div>
 
           {/* Confirmación */}
           <div className="consulta-step consulta-done" data-pos={done ? 'active' : 'after'} inert={!done}>
-            <h3 ref={doneRef} tabIndex={-1} className="consulta-title">Recibí tu consulta.</h3>
-            <p className="consulta-lead">
-              {viaWa
-                ? 'Ya quedó guardada y se abrió WhatsApp en otra pestaña. Si no lo ves, volvé a abrirlo desde acá.'
-                : 'Ya quedó guardada. Te respondo por el medio que dejaste. Si preferís no esperar, seguí por WhatsApp con el mensaje ya armado.'}
-            </p>
-            <div className="consulta-actions">
-              <a className="btn btn-lima cbtn cbtn-primary" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
-                Seguir por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span>
-              </a>
-            </div>
+            <svg className="done-check" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true">
+              <circle className="done-ring" cx="32" cy="32" r="29" pathLength="1" />
+              <path className="done-tick" d="M19 33.5l9.5 9.5L45.5 24" pathLength="1" />
+            </svg>
+            <h3 ref={doneRef} tabIndex={-1} className="consulta-title">{saved ? 'Recibí tu consulta.' : 'Falta un paso.'}</h3>
+            {canal === 'whatsapp' ? (
+              <>
+                {!saved && <p className="consulta-lead">Tocá enviar en WhatsApp para que tu mensaje me llegue.</p>}
+                <a className="consulta-wa" href={waHref} target="_blank" rel="noopener" onClick={onWa}>
+                  Si no se abrió WhatsApp, tocá acá<span className="sr-only"> (se abre en una pestaña nueva)</span>
+                </a>
+              </>
+            ) : (
+              <div className="consulta-next">
+                <h4 className="consulta-next-title">¿Qué pasa después?</h4>
+                <ol>
+                  {NEXT_STEPS.map((t) => <li key={t}>{t}</li>)}
+                </ol>
+              </div>
+            )}
           </div>
-            </>
-          )}
+          </>
         </div>
 
         <p className="sr-only" role="status" aria-live="polite">{live}</p>
@@ -303,11 +297,14 @@ export function ConsultaForm() {
   )
 }
 
+/** Todo clic a WhatsApp desde el formulario */
+const onWa = () => track('whatsapp_click', { origen: 'form' })
+
 function Legend({ n, refCb }: { n: Step; refCb: (el: HTMLLegendElement | null) => void }) {
   return (
     <legend ref={refCb} tabIndex={-1} className="consulta-title">
       <span className="consulta-step-count">Paso {n} de 3</span>
-      {TITLES[n]}
+      {STEP_TITLES[n]}
     </legend>
   )
 }

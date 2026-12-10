@@ -1,0 +1,123 @@
+/* Estructura compartida de las secciones de la Fase B. */
+.wrap {
+  box-sizing: border-box; margin-inline: auto; max-width: 1320px;
+  padding: clamp(56px, 8vw, 104px) clamp(16px, 4vw, 56px);
+}
+
+/* Secciones bajo el pliegue: no se pintan hasta acercarse (cuida el TBT). `auto` recuerda el alto real
+   una vez renderizadas, así que no hay salto al volver. */
+/* Alto estimado por sección y rango de ancho (medido en 320 a 1440 px). Una estimación cercana evita saltos al
+   llegar de golpe a una sección (anclas, scroll rápido); una vez renderizada, `auto` recuerda el alto real. */
+.cv-auto { content-visibility: auto; contain-intrinsic-size: auto var(--cv, 900px); }
+/* Ajuste lineal sobre las medidas: alto ≈ A + B·ancho. A ya descuenta los 32 px de padding superior de .stack. */
+.cv-method { --cv: max(1588px, calc(2648px - 260vw)); } .cv-services { --cv: max(1198px, calc(2004px - 177vw)); } .cv-about { --cv: 1478px; } .cv-faq { --cv: max(768px, calc(1608px - 200vw)); }
+@media (min-width: 768px) { .cv-method { --cv: calc(973px + 47vw); } .cv-services { --cv: 1150px; } .cv-about { --cv: 1290px; } .cv-faq { --cv: 768px; } }
+@media (min-width: 1024px) { .cv-about { --cv: calc(522px + 31vw); } }
+
+/* "Leer más" y desplegables: marcador propio */
+.more summary, .fold summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.more summary::-webkit-details-marker, .fold summary::-webkit-details-marker { display: none; }
+.more summary::after, .fold summary::after { content: '+'; font-size: 20px; line-height: 1; transition: transform .2s ease; }
+.more[open] > summary::after, .fold[open] > summary::after { content: '−'; }
+.more summary:focus-visible, .fold summary:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+
+/* Revelado por palabras: de un tono medio (AA sobre claro) a ciruela. */
+.rw-wrap { --rw-from: #7A4A70; --rw-to: var(--ciruela); view-timeline-name: --rw; }
+@keyframes wordIn { from { color: var(--rw-from); } to { color: var(--rw-to); } }
+
+/* Método: las 4 etapas son tarjetas apiladas. En desktop cada una queda fija (sticky) a una altura levemente
+   mayor que la anterior y la siguiente sube y la cubre. Todas miden lo mismo y no se expanden: "Leer más" abre un
+   pop-up. Sin sticky en mobile ni en pantallas bajas. */
+.steps { --gap: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: var(--gap); }
+.step-card {
+  box-sizing: border-box; display: grid; gap: 18px 40px; padding: clamp(22px, 3vw, 44px); border-radius: 26px;
+  background: var(--ciruela-medio); box-shadow: inset 0 0 0 1px var(--linea), 0 -14px 40px -18px rgb(33 2 9 / .6);
+}
+.step-n { font: italic 400 clamp(44px, 6vw, 80px)/1 var(--display); color: var(--suave); }
+@media (min-width: 768px) { .step-card { grid-template-columns: clamp(96px, 12vw, 160px) minmax(0, 1fr); } }
+/* En pantallas angostas algunas bajadas ocupan dos renglones: se reservan siempre los dos */
+@media (max-width: 479px) { .step-lead { min-height: 3em; } }
+.step-more { gap: 8px; }
+.step-more::after { content: '+'; font-size: 20px; line-height: 1; }
+.step-more:focus-visible { border-radius: 6px; }
+@media (min-width: 768px) and (min-height: 700px) {
+  .step { position: sticky; top: calc(96px + var(--i) * 16px); }
+}
+
+/* Revelado por palabras: con scroll-driven animations; sin soporte, useScrollFallback marca data-in. Sin
+   reduced-motion queda en su color final. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rw { animation: wordIn linear both; animation-timeline: --rw; animation-range: cover calc(2% + var(--w) * var(--s) * 1%) cover calc(14% + var(--w) * var(--s) * 1%); }
+  }
+  html[data-io] .rw { color: var(--rw-from); }
+  html[data-io] [data-in] .rw { color: var(--rw-to); transition: color .5s var(--ease-out) calc(var(--w) * 40ms); }
+}
+
+/* Preguntas frecuentes: <details> nativo, el resumen ocupa todo el renglón (objetivo táctil amplio) */
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; flex: none; font-family: var(--body); font-size: 26px; line-height: 1; }
+.faq[open] > summary::after { content: '−'; }
+.faq summary:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+
+/* ---- Transiciones entre secciones ----
+   Cada sección sube con el borde superior redondeado y se superpone 32 px a la anterior. La anterior, mientras
+   la cubren, se escala suave y se atenúa. Una sentinela de 1 px al pie de la sección (::after) da el avance:
+   0 % cuando el pie asoma por abajo del viewport y 100 % cuando sale por arriba. Solo transform y opacity, y
+   solo con scroll-driven animations. Sin soporte o con reduced-motion queda el solapamiento, sin el movimiento.
+   No se usa sticky: una sección más alta que la pantalla taparía su propio final. */
+:root { --stack-r: 32px; }
+.stack {
+  position: relative; box-sizing: border-box; margin-top: calc(var(--stack-r) * -1); padding-top: var(--stack-r);
+  border-radius: var(--stack-r) var(--stack-r) 0 0; overflow: clip;
+}
+.stack::after { content: ''; position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; pointer-events: none; }
+@keyframes stackBack { from { transform: scale(1); } to { transform: scale(.95); } }
+/* Tope 25 %: la sección tapada todavía se está leyendo y su texto tiene que seguir por encima de 4,5:1 */
+@keyframes stackDim { from { opacity: 0; } to { opacity: .25; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .stack { timeline-scope: --seam; }
+    .stack::after { view-timeline-name: --seam; }
+    .stack > :first-child { transform-origin: 50% 100%; animation: stackBack linear both; animation-timeline: --seam; animation-range: 0% 100%; }
+    .stack-end > :first-child { animation: none; }
+    .stack:not(.stack-end)::before {
+      content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--ciruela-noche); opacity: 0;
+      animation: stackDim linear both; animation-timeline: --seam; animation-range: 0% 100%;
+    }
+  }
+}
+
+/* ---- Servicios: lista editorial numerada ----
+   Cada fila: número, título y enlace "Consultar" a la izquierda; descripción a la derecha. Con puntero fino
+   y en foco por teclado, la fila se desplaza, la flecha avanza y una línea se dibuja bajo ella. Sin tilt. */
+.svc-list { border-top: 1px solid var(--linea-clara); }
+.svc { position: relative; border-bottom: 1px solid var(--linea-clara); }
+.svc::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ciruela);
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+.svc-row { display: grid; gap: 20px 56px; padding: clamp(28px, 4vw, 48px) 0; }
+.svc-head { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 8px 20px; }
+.svc-n { font: italic 400 clamp(20px, 2vw, 26px)/1.5 var(--display); color: var(--suave-ink); min-width: 2ch; }
+.svc-cta { grid-column: 2; justify-self: start; gap: 8px; }
+.svc-arrow { flex: none; }
+.svc-body { max-width: 640px; font-size: 18px; }
+@media (min-width: 900px) {
+  .svc-row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+}
+.svc-head, .svc-arrow { transition: transform .45s var(--ease-out); }
+.svc::after { transition: transform .6s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .svc:hover .svc-head { transform: translateX(14px); }
+  .svc:hover .svc-arrow { transform: translateX(8px); }
+  .svc:hover::after { transform: scaleX(1); }
+}
+.svc:has(:focus-visible) .svc-head { transform: translateX(14px); }
+.svc:has(:focus-visible) .svc-arrow { transform: translateX(8px); }
+.svc:has(:focus-visible)::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .svc-head, .svc-arrow, .svc::after { transition: none; }
+  .svc:hover .svc-head, .svc:has(:focus-visible) .svc-head, .svc:hover .svc-arrow, .svc:has(:focus-visible) .svc-arrow { transform: none; }
+}
