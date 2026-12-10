@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useRef, useState, type ComponentType, type KeyboardEvent, type MouseEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import { track } from '../lib/analytics'
 import { whatsappLink } from '../lib/consulta'
+import { Modal, openModal } from './Modal'
 
-/* Pop-up de contacto con <dialog> nativo (showModal): el navegador atrapa el foco, vuelve inerte el fondo y
-   cierra con Esc. Acá se suma: foco al título al abrir y de vuelta al botón de origen al cerrar, scroll del
-   fondo bloqueado, cierre al tocar el fondo y #contacto en la URL.
+/* Pop-up de contacto (ver Modal). Acá se suma: foco de vuelta al botón de origen al cerrar y #contacto en la URL.
    Cualquier <a data-contact="origen"> lo abre. Esos enlaces apuntan a wa.me, así que sin JS (o con Ctrl/clic
    medio) siguen funcionando como enlaces a WhatsApp.
    El formulario es un chunk aparte: se precarga al pasar el puntero o enfocar un botón y se pide al abrir. */
@@ -15,7 +14,6 @@ export const preloadContactForm = () => (formModule ??= import('./ConsultaForm')
 
 export function ContactDialog() {
   const dialog = useRef<HTMLDialogElement>(null)
-  const title = useRef<HTMLHeadingElement>(null)
   const origin = useRef<HTMLElement | null>(null)
   const sent = useRef(false)
   const [Form, setForm] = useState<FormComponent | null>(null)
@@ -39,11 +37,7 @@ export function ContactDialog() {
     origin.current = from
     sent.current = false
     const show = () => {
-      if (d.open) return
-      d.showModal()
-      document.documentElement.classList.add('dlg-open')
-      title.current?.focus({ preventScroll: true })
-      track('contact_open', { location: where })
+      if (openModal(d)) track('contact_open', { location: where })
     }
     warm()
     // Con el formulario ya cargado (se precarga al pasar el puntero, enfocar o tocar un botón) el pop-up abre al
@@ -81,7 +75,6 @@ export function ContactDialog() {
   }, [open, warm])
 
   const onClose = () => {
-    document.documentElement.classList.remove('dlg-open')
     if (location.hash === '#contacto') history.replaceState(null, '', location.pathname + location.search)
     if (sent.current) setFormKey((k) => k + 1) // consulta enviada: el próximo uso arranca limpio
     // Foco de vuelta al botón de origen; si estaba en el menú mobile (ya cerrado), al botón del menú.
@@ -90,47 +83,16 @@ export function ContactDialog() {
     target?.focus({ preventScroll: true })
   }
 
-  // Un clic en el fondo (el propio <dialog>, fuera del panel) cierra
-  const onBackdrop = (e: MouseEvent<HTMLDialogElement>) => {
-    if (e.target === dialog.current) dialog.current.close()
-  }
-
-  // Foco atrapado: el <dialog> modal deja el resto inerte, pero Tab puede salir hacia la interfaz del navegador.
-  // Acá Tab y Mayús+Tab dan la vuelta entre el primer y el último elemento enfocable del pop-up.
-  const onKeyDown = (e: KeyboardEvent<HTMLDialogElement>) => {
-    if (e.key !== 'Tab') return
-    const d = dialog.current
-    if (!d) return
-    const items = Array.from(
-      d.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]), summary, [tabindex="0"]'),
-    ).filter((el) => !el.closest('[inert]') && el.getClientRects().length > 0)
-    if (!items.length) return
-    const first = items[0], last = items[items.length - 1]
-    const active = document.activeElement
-    if (e.shiftKey && (active === first || active === title.current || active === d)) { e.preventDefault(); last.focus() }
-    else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus() }
-  }
-
   return (
-    <dialog ref={dialog} className="contact-dialog" aria-labelledby="contact-title" onClose={onClose} onClick={onBackdrop} onKeyDown={onKeyDown}>
-      <div className="contact-panel">
-        <div className="contact-head">
-          <h2 id="contact-title" ref={title} tabIndex={-1}>Contame un poco sobre tu proyecto</h2>
-          <button type="button" className="contact-close" aria-label="Cerrar" onClick={() => dialog.current?.close()}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-              <path d="M5 5l14 14M19 5L5 19" />
-            </svg>
-          </button>
-        </div>
-        {Form ? (
-          <Form key={`${formKey}-${preset?.k ?? 0}`} initialNecesidad={preset?.v} onDone={() => { sent.current = true }} />
-        ) : (
-          <p className="contact-loading" role="status">
-            {failed ? 'No se pudo cargar el formulario.' : 'Cargando.'}{' '}
-            <a href={whatsappLink()} target="_blank" rel="noopener">Escribime por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span></a>
-          </p>
-        )}
-      </div>
-    </dialog>
+    <Modal ref={dialog} className="contact-dialog" titleId="contact-title" title="Contame un poco sobre tu proyecto" onClose={onClose}>
+      {Form ? (
+        <Form key={`${formKey}-${preset?.k ?? 0}`} initialNecesidad={preset?.v} onDone={() => { sent.current = true }} />
+      ) : (
+        <p className="contact-loading" role="status">
+          {failed ? 'No se pudo cargar el formulario.' : 'Cargando.'}{' '}
+          <a href={whatsappLink()} target="_blank" rel="noopener">Escribime por WhatsApp<span className="sr-only"> (se abre en una pestaña nueva)</span></a>
+        </p>
+      )}
+    </Modal>
   )
 }
