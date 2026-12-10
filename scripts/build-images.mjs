@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import ffmpeg from 'ffmpeg-static'
 import sharp from 'sharp'
+import { mockupBalance, mockupGrow } from './mockups.mjs'
 
 const SRC = 'src/assets/originals'
 const HERO = { file: 'paz-retrato-color.png', out: 'src/assets/hero', widths: [640, 960, 1280] }
@@ -76,14 +77,15 @@ const WORK_IMAGES = {
     { name: 'feed', file: 'Cruz/Feed.png', region: { left: 0, top: 159, width: 1290, height: 2293 } },
   ],
   'grow-prevencion': [
-    { name: 'mockup', file: 'Grow/Carrusel.PNG' },
+    { name: 'mockup', file: 'Grow/Carrusel.PNG', compose: mockupGrow }, // sin la lámina "08 / 08"
     ...slides('Grow/Carrusel desarmado', 'Historias - Grow - ', 10),
   ],
   'dermoestetica-city-bell': [
     { name: 'feed', file: 'Dermoestetica/Feeddermo.PNG', region: { left: 0, top: 464, width: 1290, height: 2292 } },
   ],
   balance: [
-    { name: 'mockup', file: 'Balance/Carrusel.PNG' },
+    // Sin la lámina de "Escríbinos": en su lugar va la de "01 Biografía"
+    { name: 'mockup', file: 'Balance/Carrusel.PNG', compose: (f) => mockupBalance(f, `${CLIENTS}/Balance/Carrrusel desarmado/Contenido balance - 31.png`) },
     ...slides('Balance/Carrrusel desarmado', 'Contenido balance - ', 30), // "Carrrusel": así se llama la carpeta
   ],
 }
@@ -123,7 +125,7 @@ async function variants(input, dir, name, region, thumb) {
 
 for (const [slug, images] of Object.entries(WORK_IMAGES)) {
   const dir = `${WORKS_OUT}/${slug}`
-  for (const { name, file, region } of images) {
+  for (const { name, file, region, compose } of images) {
     // Una lámina oculta no se genera, y se borra si había quedado de antes: así no puede llegar a dist/
     const slide = Number(name.match(/^lamina-(\d+)$/)?.[1])
     if (slide && !VISIBLE_SLIDES[slug].includes(slide)) {
@@ -132,7 +134,8 @@ for (const [slug, images] of Object.entries(WORK_IMAGES)) {
     }
     if (!has(`${CLIENTS}/${file}`)) continue
     mkdirSync(dir, { recursive: true })
-    await variants(`${CLIENTS}/${file}`, dir, name, region, THUMBS[slug] === name)
+    const input = compose ? await compose(`${CLIENTS}/${file}`) : `${CLIENTS}/${file}`
+    await variants(input, dir, name, region, THUMBS[slug] === name)
   }
 }
 

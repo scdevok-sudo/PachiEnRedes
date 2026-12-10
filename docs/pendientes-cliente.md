@@ -36,7 +36,7 @@ A confirmar con Paz:
 - **Cruz del Sur, grilla de Instagram**: se ven las visualizaciones de cada publicación (el ojo con el número). ¿Se pueden mostrar? Si no, hace falta otra captura.
 - **Grow, última lámina (la 7): oculta.** Dice "08 / 08" y el carrusel tiene 7. ¿Falta una? También muestra el número de WhatsApp del centro.
 - **Balance, lámina de llamados a la acción (la 5): oculta.** Dice "Escríbinos" (va "Escribinos"). Se corrige en el diseño original.
-- **Las portadas (mockups) todavía muestran esas dos láminas**, en chico: la de Balance deja ver "Escríbinos" y la de Grow, la de cierre. Si hace falta, pedirle los mockups corregidos.
+- **Las portadas (mockups) se recompusieron** para no mostrarlas (`scripts/mockups.mjs`): a la de Grow se le sacaron las dos tarjetas de las puntas y en la de Balance la tarjeta de la derecha ahora es "01 Biografía". Si Paz manda portadas corregidas, reemplazar los originales y quitar `compose` en `scripts/build-images.mjs`.
 - Para reactivar una lámina: agregar su número en `src/data/visible-slides.json` y correr `npm run images`. Las ocultas no se generan ni se publican. Si Paz manda el archivo corregido, reemplazar antes el original.
 - **Reels recortados** por peso: el de Mirey (15 s) une el comienzo con el resultado final con un fundido; el de Dermoestética (11 s) termina al final de la primera frase ("…cambios en la calidad de piel."). La frase siguiente, sobre fotorejuvenecimiento, terminaba a los 18 s y no entraba en 1,5 MB. Si prefiere otros tramos, se cambian en `scripts/build-images.mjs` (`cuts`).
 - **Reel de Mirey**: el archivo llegó con el último medio segundo dañado. No afecta (queda fuera del recorte).

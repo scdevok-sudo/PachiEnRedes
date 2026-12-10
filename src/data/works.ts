@@ -56,7 +56,7 @@ export const works: Work[] = [
     whatIDid: 'Desarrollo de estrategias digitales, planificación, conceptualización creativa, producción de contenidos, gestión de redes sociales y análisis de métricas.',
     areas: ['Estrategia digital', 'Marketing de contenidos', 'Storytelling', 'Gestión de redes', 'Análisis de métricas'],
     role: 'Trabajo en el proyecto desde 2021.',
-    media: { thumb: 'mockup', layout: 'stack', slots: [['mockup', '2800 / 1500'], ['laminas', '4 / 5']] },
+    media: { thumb: 'mockup', layout: 'stack', slots: [['mockup', '2220 / 1300'], ['laminas', '4 / 5']] },
   },
   {
     id: 'mirey',

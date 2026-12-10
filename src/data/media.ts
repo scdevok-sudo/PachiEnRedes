@@ -29,8 +29,8 @@ export const media: Record<string, Media> = {
     alt: 'Grilla de Instagram de Cruz del Sur Consultorios: videos de profesionales y placas informativas de salud en tonos azul verdoso.',
   },
   'grow-prevencion/mockup': {
-    kind: 'image', width: 1200, height: 643, sizes: '(min-width: 1024px) 480px, (min-width: 600px) 520px, calc(100vw - 74px)',
-    alt: 'Carrusel de la guía de actividades de Grow Prevención: la lámina de Pilates en un celular y las demás a los costados.',
+    kind: 'image', width: 1200, height: 703, sizes: '(min-width: 1024px) 480px, (min-width: 600px) 520px, calc(100vw - 74px)',
+    alt: 'Carrusel de la guía de actividades de Grow Prevención: la lámina de Pilates en un celular y otras cuatro actividades a los costados.',
   },
   'grow-prevencion/laminas': {
     kind: 'carousel', label: 'Guía de actividades de Grow Prevención', visible: visibleSlides['grow-prevencion'], ...SLIDE,
