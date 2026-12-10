@@ -34,7 +34,7 @@ export function PrivacyPage() {
 
           <h2 className={H2}>Qué datos recopilamos</h2>
           <p className="m-0">
-            Cuando completás el formulario de contacto, guardamos tu nombre, tu correo o WhatsApp, lo que necesitás, la etapa de tu proyecto, tu sitio o redes, el rango de inversión que elijas y tu mensaje. Para enviar la consulta necesitamos tu nombre y apellido, al menos una necesidad y un medio de contacto (correo o WhatsApp). El resto es opcional.
+            Cuando completás el formulario de contacto, guardamos tu nombre, tu correo o WhatsApp, lo que necesitás, la etapa de tu proyecto, tu sitio o redes, el rango de inversión que elijas y tu mensaje. Para enviar la consulta necesitamos tu nombre y apellido y al menos una necesidad. Si no la enviás por WhatsApp, también necesitamos un correo o un número. El resto es opcional.
           </p>
 
           <h2 className={H2}>Para qué los usamos</h2>
