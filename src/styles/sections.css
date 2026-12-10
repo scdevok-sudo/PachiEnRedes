@@ -26,8 +26,8 @@
 @keyframes wordIn { from { color: var(--rw-from); } to { color: var(--rw-to); } }
 
 /* Método: las 4 etapas son tarjetas apiladas. En desktop cada una queda fija (sticky) a una altura levemente
-   mayor que la anterior y la siguiente sube y la cubre. Si la tarjeta tiene "Leer más" abierto vuelve a flujo
-   normal (una tarjeta más alta que la pantalla taparía su propio final). Sin sticky en mobile ni en pantallas bajas. */
+   mayor que la anterior y la siguiente sube y la cubre. Todas miden lo mismo y no se expanden: "Leer más" abre un
+   pop-up. Sin sticky en mobile ni en pantallas bajas. */
 .steps { --gap: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: var(--gap); }
 .step-card {
   box-sizing: border-box; display: grid; gap: 18px 40px; padding: clamp(22px, 3vw, 44px); border-radius: 26px;
@@ -35,9 +35,13 @@
 }
 .step-n { font: italic 400 clamp(44px, 6vw, 80px)/1 var(--display); color: var(--suave); }
 @media (min-width: 768px) { .step-card { grid-template-columns: clamp(96px, 12vw, 160px) minmax(0, 1fr); } }
+/* En pantallas angostas algunas bajadas ocupan dos renglones: se reservan siempre los dos */
+@media (max-width: 479px) { .step-lead { min-height: 3em; } }
+.step-more { gap: 8px; }
+.step-more::after { content: '+'; font-size: 20px; line-height: 1; }
+.step-more:focus-visible { border-radius: 6px; }
 @media (min-width: 768px) and (min-height: 700px) {
   .step { position: sticky; top: calc(96px + var(--i) * 16px); }
-  .step:has(details[open]) { position: static; }
 }
 
 /* Revelado por palabras: con scroll-driven animations; sin soporte, useScrollFallback marca data-in. Sin
