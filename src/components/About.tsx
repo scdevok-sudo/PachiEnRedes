@@ -12,9 +12,9 @@ const srcSet = (a: string, b: string, c: string) => `${a} 480w, ${b} 800w, ${c} 
 /** La columna de la foto mide como máximo 440 px */
 const PHOTO_SIZES = '(min-width: 480px) 440px, calc(100vw - 32px)'
 
-const STATS: { value: string; label: string; small?: boolean; count?: number }[] = [
-  { value: '+6', count: 6, label: 'años de experiencia en comunicación digital' },
-  { value: '+20', count: 20, label: 'redes sociales administradas' },
+const STATS: { value: string; label: string; small?: boolean; count?: boolean }[] = [
+  { value: '6', count: true, label: 'años de experiencia en comunicación digital' },
+  { value: '+20', count: true, label: 'redes sociales administradas' },
   { value: 'Salud, deporte, bienestar, gastronomía, comercio y servicios', label: 'Experiencia en', small: true },
 ]
 
@@ -35,7 +35,7 @@ export function About() {
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col gap-2">
                 <dt className={`text-[15px] text-suave-ink ${s.small ? 'order-1' : 'order-2'}`}>{s.label}</dt>
-                <dd data-count={s.count} className={`stat m-0 font-display leading-[1.1] ${s.small ? 'order-2 ' : 'order-1 '}${s.small ? 'text-[clamp(22px,2.2vw,28px)]' : 'text-[clamp(44px,5vw,64px)]'}`}>{s.value}</dd>
+                <dd data-count={s.count ? s.value : undefined} className={`stat m-0 font-display leading-[1.1] ${s.small ? 'order-2 ' : 'order-1 '}${s.small ? 'text-[clamp(22px,2.2vw,28px)]' : 'text-[clamp(44px,5vw,64px)]'}`}>{s.value}</dd>
               </div>
             ))}
           </dl>

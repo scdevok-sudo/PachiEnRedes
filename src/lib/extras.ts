@@ -39,7 +39,7 @@ function marquee() {
   window.addEventListener('scroll', kick, { passive: true })
 }
 
-/** Conteo de +6 años y +20 redes desde 0 al entrar en pantalla. El valor final ya está en el HTML: si este código
+/** Conteo de 6 años y +20 redes desde 0 al entrar en pantalla. El valor final ya está en el HTML: si este código
     no corre (sin JS, reduced-motion, Save-Data) se ve el número final desde el primer cuadro. El final sale de
     `data-count`, nunca del texto en pantalla (que puede estar a mitad de la cuenta). Se fija el ancho antes de
     contar para no mover el layout. */
@@ -52,8 +52,9 @@ function counters() {
       if (!e.isIntersecting) continue
       io.unobserve(e.target)
       const el = e.target as HTMLElement
-      const to = Number(el.dataset.count)
-      const show = (n: number) => { el.textContent = `+${n}` }
+      const final = el.dataset.count! // "6" o "+20": el "+" solo aparece si el dato lo trae
+      const to = Number(final)
+      const show = (n: number) => { el.textContent = final.startsWith('+') ? `+${n}` : `${n}` }
       el.style.display = 'inline-block'
       el.style.minWidth = `${el.getBoundingClientRect().width}px`
       const t0 = performance.now()

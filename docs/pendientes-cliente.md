@@ -76,3 +76,7 @@ A confirmar con Paz:
 2. Cuando Paz confirme algo, pasar a `true` lo que corresponda en `scripts/confirmaciones-paz.json`.
 3. `npm run build:prod` con las variables reales de producción (`VITE_SITE_URL`, `VITE_WHATSAPP_NUMBER`, `VITE_FORM_ENDPOINT`). Corre el build y `check:placeholders`; tiene que terminar en **"sin pendientes"**. Si lista algo, es que falta, y el comando sale con error.
 4. Si cambia el logo o el ícono: `npm run brand` regenera favicon, apple-touch-icon e `og-image.png` desde `src/assets/brand/`.
+
+## Años de experiencia
+
+- El texto de Paz dice "+6 años" y su CV, "6 años" (la primera experiencia fechada es de 2021). El sitio muestra **"6"** hasta que Paz confirme. Se cambia en `STATS` (`src/components/About.tsx`).
