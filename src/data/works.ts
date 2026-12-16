@@ -55,7 +55,7 @@ export const works: Work[] = [
     challenge: 'Comunicar una propuesta integral vinculada con el entrenamiento, la prevención y el acompañamiento profesional, desarrollando contenidos que permitan expresar el valor de sus servicios.',
     whatIDid: 'Desarrollo de estrategias digitales, planificación, conceptualización creativa, producción de contenidos, gestión de redes sociales y análisis de métricas.',
     areas: ['Estrategia digital', 'Marketing de contenidos', 'Storytelling', 'Gestión de redes', 'Análisis de métricas'],
-    role: 'Trabajo en el proyecto desde 2021.',
+    role: 'Trabajo en el proyecto desde 2023.',
     media: { thumb: 'mockup', layout: 'stack', slots: [['mockup', '2220 / 1300'], ['laminas', '4 / 5']] },
   },
   {
