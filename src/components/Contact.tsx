@@ -1,7 +1,7 @@
 import { track } from '../lib/analytics'
 import { whatsappLink } from '../lib/consulta'
 import { NECESIDADES, STEP_TITLES } from '../data/form'
-import { balanceHref, email, linkedinHref, site } from '../data/site'
+import { balanceHref, email, instagramHandle, instagramHref, linkedinHref, site } from '../data/site'
 import { Eyebrow } from './Eyebrow'
 import { KTitle } from './KTitle'
 
@@ -84,6 +84,11 @@ export function Contact() {
             <li>
               <a className={LINK} href={linkedinHref} target="_blank" rel="noopener">
                 LinkedIn<span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+            </li>
+            <li>
+              <a className={LINK} href={instagramHref} target="_blank" rel="noopener">
+                Instagram {instagramHandle}<span className="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
             </li>
             <li>

@@ -1,6 +1,6 @@
 import { faq } from '../data/faq'
 import { services } from '../data/services'
-import { email, fullName, linkedinHref, privacy, site } from '../data/site'
+import { email, fullName, instagramHref, linkedinHref, privacy, site } from '../data/site'
 
 const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -74,7 +74,7 @@ export function buildNotFoundDocument(opts: { body: string; assetLinks: string[]
 
 /** Datos estructurados (schema.org) en un solo @graph: Person, ProfessionalService con los 4 servicios y
     FAQPage con las 8 preguntas. Todo sale de los mismos módulos de datos que la página, así que el texto
-    coincide con lo visible. Sin Instagram: no figura en el documento de Paz. */
+    coincide con lo visible. Instagram: el personal de Paz (@pazfrisenberg). */
 export function buildJsonLd(siteUrl?: string): string {
   const base = siteUrl ?? ''
   const personId = `${base}/#paz`
@@ -88,7 +88,7 @@ export function buildJsonLd(siteUrl?: string): string {
     jobTitle: site.role,
     email,
     ...(siteUrl ? { url: siteUrl } : {}),
-    sameAs: [linkedinHref],
+    sameAs: [linkedinHref, instagramHref],
     alumniOf: { '@type': 'EducationalOrganization', name: 'Universidad Nacional de La Plata' },
   }
   const service = {

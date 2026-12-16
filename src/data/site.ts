@@ -25,6 +25,8 @@ export const site = {
 export const cv = { href: '/cv-paz-frisenberg.pdf', filename: 'CV-Paz-Frisenberg.pdf', available: typeof __HAS_CV__ !== 'undefined' && __HAS_CV__ } as const
 export const balanceHref = 'https://www.somosbalance.com.ar'
 export const linkedinHref = 'https://linkedin.com/in/mpazfrisenberg'
+export const instagramHref = 'https://www.instagram.com/pazfrisenberg/'
+export const instagramHandle = '@pazfrisenberg'
 export const email = 'frisenbergpaz@gmail.com'
 
 /** Política de privacidad: página estática propia (components/PrivacyPage.tsx). Cambiar la fecha si cambia el texto. */
