@@ -26,12 +26,19 @@ var NECESIDADES = [
   'Diagnosticar y ordenar mi comunicación',
   'Definir una estrategia de comunicación',
   'Desarrollar un manual de comunicación',
-  'Trabajar la comunicación interna de mi organización',
+  'Trabajar la comunicación interna',
   'Gestión de redes',
   'Consultoría o asesoramiento',
   'Propuesta laboral o colaboración profesional',
   'Otro',
 ];
+
+// Textos anteriores que se siguen aceptando y se guardan con el texto nuevo. Sirve mientras el sitio viejo siga en
+// circulación (páginas abiertas o en caché que todavía mandan el texto anterior). Se puede quitar cuando el sitio
+// nuevo y esta versión del script estén publicados.
+var NECESIDADES_ALIAS = {
+  'Trabajar la comunicación interna de mi organización': 'Trabajar la comunicación interna',
+};
 
 /** Recibe la consulta. Siempre responde JSON: {ok: true} o {ok: false, error}. */
 function doPost(e) {
@@ -119,12 +126,13 @@ function text_(v, max) {
   return s.length > max ? s.substring(0, max) : s;
 }
 
-/** Solo se aceptan las necesidades conocidas (sin duplicados). */
+/** Solo se aceptan las necesidades conocidas (sin duplicados). Los textos anteriores se pasan al nuevo. */
 function necesidades_(v) {
   if (!Array.isArray(v)) return [];
   var out = [];
   for (var i = 0; i < v.length && i < NECESIDADES.length; i++) {
     var s = String(v[i]);
+    if (Object.prototype.hasOwnProperty.call(NECESIDADES_ALIAS, s)) s = NECESIDADES_ALIAS[s];
     if (NECESIDADES.indexOf(s) !== -1 && out.indexOf(s) === -1) out.push(s);
   }
   return out;

@@ -8,7 +8,7 @@ export const NECESIDADES = [
   { value: 'Diagnosticar y ordenar mi comunicación', msg: 'diagnosticar y ordenar mi comunicación' },
   { value: 'Definir una estrategia de comunicación', msg: 'definir una estrategia de comunicación' },
   { value: 'Desarrollar un manual de comunicación', msg: 'desarrollar un manual de comunicación' },
-  { value: 'Trabajar la comunicación interna de mi organización', msg: 'trabajar la comunicación interna de mi organización' },
+  { value: 'Trabajar la comunicación interna', msg: 'trabajar la comunicación interna' },
   { value: 'Gestión de redes', msg: 'gestión de redes' },
   { value: 'Consultoría o asesoramiento', msg: 'consultoría o asesoramiento' },
   { value: 'Propuesta laboral o colaboración profesional', msg: 'plantearte una propuesta laboral o de colaboración profesional' },
