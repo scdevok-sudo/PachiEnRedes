@@ -10,7 +10,7 @@ Regla del proyecto: **no se inventan datos ni métricas**. Todo lo que aparece e
 - ~~Número de WhatsApp~~: **confirmado.** Va en `VITE_WHATSAPP_NUMBER` (variable de build, no se versiona). Los mensajes arrancan con "Hola Paz, te escribo desde tu web." para distinguir estas consultas.
 - ~~Correo~~: **confirmado, frisenbergpaz@gmail.com** (público y de recepción). Falta cargarlo en la propiedad `NOTIFY_EMAIL` del Apps Script (ver `docs/formulario-setup.md`).
 - ~~PDF del currículum~~: **recibido** (`public/cv-paz-frisenberg.pdf`, versionado: el repo es privado). A corregir en el original: dice "Estratega de comunicación" y "Eduación", se ve un recuadro de selección sobre el nombre. La licenciatura desde 2022 está bien: Paz lo confirmó y el sitio ya lo dice.
-- **Instagram @pachionline**: no figura en su documento y se sacó del sitio. Confirmar si va o no.
+- ~~Instagram~~: **confirmado, el personal @pazfrisenberg** (reemplaza a @pachionline). Va en contacto y en `sameAs` del JSON-LD.
 - **Rangos de inversión del formulario**: ¿son por mes o por proyecto?, y si los quiere visibles así. Hasta que lo confirme el sitio solo dice "inversión aproximada".
 - ~~Foto para Sobre mí~~: **recibida y publicada.** Hay tres fotos más ya procesadas y sin usar en `src/assets/fotos/` (retrato beige, perfil y serio).
 - ~~Material de los proyectos~~: **recibido y publicado** en las cinco ventanas (ver "Proyectos").

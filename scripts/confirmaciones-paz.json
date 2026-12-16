@@ -30,6 +30,16 @@
     "detectadoPorBuild": true,
     "pendiente": "Logos originales en SVG (color, reversa y símbolo)"
   },
+  "instagram": {
+    "confirmado": true,
+    "valor": "@pazfrisenberg",
+    "nota": "Confirmado por Paz (registrado el 2026-12-16). Es el Instagram personal (https://www.instagram.com/pazfrisenberg/) y reemplaza a @pachionline. Va en Contacto y en sameAs del JSON-LD."
+  },
+  "inicioGrow": {
+    "confirmado": true,
+    "valor": 2023,
+    "nota": "Confirmado por Paz (registrado el 2026-12-16). Grow Prevención arrancó en 2023, no en 2021. INICIO_EXPERIENCIA sigue en 2020."
+  },
   "politicaPrivacidad": {
     "confirmado": true,
     "nota": "Texto aprobado, publicado en /privacidad/ (src/components/PrivacyPage.tsx)."
