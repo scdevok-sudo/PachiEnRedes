@@ -55,7 +55,7 @@ export function Header() {
               {LINKS.map((l) => (
                 <a key={l.href} className="menu-link flex min-h-12 items-center px-3" href={l.href} onClick={close}>{l.label}</a>
               ))}
-              <div className="mt-2 grid grid-cols-2 gap-2">
+              <div className="mt-2 grid grid-cols-2 gap-2 max-[359px]:grid-cols-1">
                 <a className={`${CTA} flex min-h-12`} href={whatsappLink()} target="_blank" rel="noopener" data-contact="menu" onClick={close}>Contactar</a>
                 <a className="btn btn-sec flex min-h-12 items-center justify-center gap-2 rounded-full font-semibold" {...wa('header')} onClick={() => { track('whatsapp_click', { location: 'header' }); close() }}>
                   <WhatsAppIcon />WhatsApp
