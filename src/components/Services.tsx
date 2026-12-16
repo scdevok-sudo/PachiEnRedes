@@ -45,35 +45,35 @@ export function Services() {
               <article className="svc-row">
                 <div className="svc-head">
                   <span className="svc-n" aria-hidden="true">{s.n}</span>
-                  <h3 className="m-0 font-display text-[clamp(28px,3.2vw,40px)] leading-[1.1] font-normal text-balance">{s.title}</h3>
-                  <a
-                    className="svc-cta navlink font-semibold"
-                    href={whatsappLink()}
-                    target="_blank"
-                    rel="noopener"
-                    data-contact={`servicio-${s.id}`}
-                  >
-                    Consultar<span className="sr-only"> por {s.title}</span>
-                    <svg className="svc-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </a>
-                </div>
-                <div className="svc-body">
-                  <details className="fold">
-                    <summary className="navlink cursor-pointer text-[15px] font-semibold">Ver detalle<span className="sr-only"> de {s.title}</span></summary>
-                    <div className="mt-4 flex flex-col gap-5 text-[17px]">
-                      <p className="svc-for m-0 font-semibold">{s.forWho}</p>
-                      {s.description.map((p) => <p key={p} className="m-0">{p}</p>)}
-                      <p className="svc-res m-0">
-                        <strong className="font-semibold">El resultado:</strong> {s.result}
-                      </p>
-                      <p className="m-0 font-semibold">{s.includesLabel}</p>
-                      {s.groupsIntro && <p className="m-0">{s.groupsIntro}</p>}
-                      {s.groups.map((g, k) => <Group key={k} g={g} />)}
-                      {s.resultMore?.map((p) => <p key={p} className="m-0">{p}</p>)}
-                    </div>
-                  </details>
+                  <div className="svc-main">
+                    <h3 className="m-0 font-display text-[clamp(28px,3.2vw,40px)] leading-[1.1] font-normal text-balance">{s.title}</h3>
+                    <details className="fold">
+                      <summary className="navlink cursor-pointer text-[15px] font-semibold">Ver detalle<span className="sr-only"> de {s.title}</span></summary>
+                      <div className="mt-2 mb-3 flex flex-col gap-5 text-[17px]">
+                        <p className="svc-for m-0 font-semibold">{s.forWho}</p>
+                        {s.description.map((p) => <p key={p} className="m-0">{p}</p>)}
+                        <p className="svc-res m-0">
+                          <strong className="font-semibold">El resultado:</strong> {s.result}
+                        </p>
+                        <p className="m-0 font-semibold">{s.includesLabel}</p>
+                        {s.groupsIntro && <p className="m-0">{s.groupsIntro}</p>}
+                        {s.groups.map((g, k) => <Group key={k} g={g} />)}
+                        {s.resultMore?.map((p) => <p key={p} className="m-0">{p}</p>)}
+                      </div>
+                    </details>
+                    <a
+                      className="svc-cta navlink font-semibold"
+                      href={whatsappLink()}
+                      target="_blank"
+                      rel="noopener"
+                      data-contact={`servicio-${s.id}`}
+                    >
+                      Consultar<span className="sr-only"> por {s.title}</span>
+                      <svg className="svc-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </a>
+                  </div>
                 </div>
               </article>
             </li>

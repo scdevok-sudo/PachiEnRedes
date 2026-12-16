@@ -42,6 +42,10 @@
     "valor": 2023,
     "nota": "Confirmado por Paz (registrado el 2026-12-16). Grow Prevención arrancó en 2023, no en 2021. INICIO_EXPERIENCIA sigue en 2020."
   },
+  "serviciosOrdenAcciones": {
+    "confirmado": true,
+    "nota": "Pedido por Paz (registrado el 2026-12-16). En cada servicio, \"Ver detalle +\" va justo debajo del título y \"Consultar →\" debajo; el detalle abierto queda entre los dos."
+  },
   "politicaPrivacidad": {
     "confirmado": true,
     "nota": "Texto aprobado, publicado en /privacidad/ (src/components/PrivacyPage.tsx)."

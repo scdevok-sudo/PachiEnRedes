@@ -90,7 +90,7 @@
 }
 
 /* ---- Servicios: lista editorial numerada ----
-   Cada fila: número, título y enlace "Consultar" a la izquierda; descripción a la derecha. Con puntero fino
+   Cada fila: número y, a su lado, título, "Ver detalle +" (el detalle se abre entre los dos) y "Consultar" al final. Con puntero fino
    y en foco por teclado, la fila se desplaza, la flecha avanza y una línea se dibuja bajo ella. Sin tilt. */
 .svc-list { border-top: 1px solid var(--linea-clara); }
 .svc { position: relative; border-bottom: 1px solid var(--linea-clara); }
@@ -98,15 +98,13 @@
   content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ciruela);
   transform: scaleX(0); transform-origin: 0 50%;
 }
-.svc-row { display: grid; gap: 20px 56px; padding: clamp(28px, 4vw, 48px) 0; }
+.svc-row { padding: clamp(28px, 4vw, 48px) 0; }
 .svc-head { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 8px 20px; }
 .svc-n { font: italic 400 clamp(20px, 2vw, 26px)/1.5 var(--display); color: var(--suave-ink); min-width: 2ch; }
-.svc-cta { grid-column: 2; justify-self: start; gap: 8px; }
+.svc-main { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 640px; min-width: 0; }
+.svc-main > details { align-self: stretch; }
+.svc-cta { gap: 8px; }
 .svc-arrow { flex: none; }
-.svc-body { max-width: 640px; font-size: 18px; }
-@media (min-width: 900px) {
-  .svc-row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
-}
 .svc-head, .svc-arrow { transition: transform .45s var(--ease-out); }
 .svc::after { transition: transform .6s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
