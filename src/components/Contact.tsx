@@ -33,7 +33,7 @@ export function Contact() {
               {/* Respuestas rápidas: abren el pop-up con la necesidad ya elegida. Sin JS son enlaces a WhatsApp con ese mensaje. */}
               <div role="group" aria-label={STEP_TITLES[1]} className="flex flex-col items-end gap-2">
                 <p className="m-0 text-[13px] font-semibold tracking-[0.18em] text-suave uppercase">{STEP_TITLES[1]}</p>
-                <ul className="m-0 flex list-none flex-wrap justify-end gap-2 p-0">
+                <ul className="m-0 flex list-none flex-col items-end gap-2 p-0">
                   {NECESIDADES.slice(0, 6).map((n) => (
                     <li key={n.value}>
                       <a

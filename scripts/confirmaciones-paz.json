@@ -46,6 +46,10 @@
     "confirmado": true,
     "nota": "Pedido por Paz (registrado el 2026-12-16). En cada servicio, \"Ver detalle +\" va justo debajo del título y \"Consultar →\" debajo; el detalle abierto queda entre los dos."
   },
+  "contactoBurbujasEnColumna": {
+    "confirmado": true,
+    "nota": "Pedido por Paz (registrado el 2026-12-16). En Contacto las respuestas rápidas van una por fila en todos los anchos, alineadas a la derecha y en el mismo orden."
+  },
   "politicaPrivacidad": {
     "confirmado": true,
     "nota": "Texto aprobado, publicado en /privacidad/ (src/components/PrivacyPage.tsx)."
