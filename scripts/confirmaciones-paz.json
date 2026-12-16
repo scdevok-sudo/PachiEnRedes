@@ -28,7 +28,9 @@
   "logosSvg": {
     "confirmado": false,
     "detectadoPorBuild": true,
-    "pendiente": "Logos originales en SVG (color, reversa y símbolo)"
+    "provisorio": true,
+    "pendiente": "Logos originales en SVG (color, reversa y símbolo)",
+    "nota": "El sitio ya usa SVG provisorios en src/assets/brand/svg/: trazado del manual, no el original (coincidencia ~99 % horizontal, ~98,5 % símbolo). Siguen pendientes los de Paz; al recibirlos, reemplazar esa carpeta y recién ahí poner confirmado en true."
   },
   "instagram": {
     "confirmado": true,

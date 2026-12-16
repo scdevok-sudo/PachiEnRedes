@@ -60,7 +60,7 @@ for (const file of walk(root)) {
 // Logos en SVG: hoy son PNG extraídos del manual (baja resolución). Se piden los tres originales de Paz.
 {
   const brand = existsSync('src/assets/brand') ? readdirSync('src/assets/brand') : []
-  if (!brand.some((f) => /^paz-.*\.svg$/i.test(f))) found.push({ file: 'src/assets/brand/', kind: 'logos', value: 'faltan los logos en SVG de Paz (color, reversa y símbolo); hoy se usan PNG de baja resolución' })
+  if (!brand.some((f) => /^paz-.*\.svg$/i.test(f))) found.push({ file: 'src/assets/brand/', kind: 'logos', value: 'faltan los logos originales en SVG de Paz (color, reversa y símbolo); hoy se usan SVG provisorios trazados del manual (src/assets/brand/svg/)' })
 }
 
 // Decisiones de Paz que no se ven en el build (scripts/confirmaciones-paz.json)
