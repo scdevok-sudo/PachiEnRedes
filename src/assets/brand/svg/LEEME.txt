@@ -1,0 +1,11 @@
+Logos de Paz Frisenberg en SVG (provisorios)
+
+Origen: imagenes del Manual de identidad (1200 px de ancho), vectorizadas por trazado.
+Coincidencia con el original: 99 % en el logo horizontal, aprox. 98,5 % en el simbolo.
+No son los archivos de diseno originales. Si Paz entrega el SVG original, reemplazarlos.
+
+Variantes:
+- *-color: ciruela #640838 (tomado del manual) y punto lima #DCE082. Para fondo claro.
+- *-reversa: blanco rosado #F6F5F5 y punto lima. Para fondo ciruela.
+- *-mono-ciruela: todo #3D0031 (paleta). Para fondo lima o claro.
+- *-mono-rosado: todo #F6F5F5. Para fondo oscuro sin lima.
