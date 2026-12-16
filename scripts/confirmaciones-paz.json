@@ -50,6 +50,11 @@
     "confirmado": true,
     "nota": "Pedido por Paz (registrado el 2026-12-16). En Contacto las respuestas rápidas van una por fila en todos los anchos, alineadas a la derecha y en el mismo orden."
   },
+  "burbujaComunicacionInterna": {
+    "confirmado": true,
+    "valor": "Trabajar la comunicación interna",
+    "nota": "Pedido por Paz (registrado el 2026-12-16). Reemplaza a \"Trabajar la comunicación interna de mi organización\" para que no ocupe dos líneas. Cambia en src/data/form.ts y en apps-script/Code.gs (el texto viejo queda como alias). Hay que publicar el Apps Script con esta versión: ver docs/formulario-setup.md."
+  },
   "politicaPrivacidad": {
     "confirmado": true,
     "nota": "Texto aprobado, publicado en /privacidad/ (src/components/PrivacyPage.tsx)."

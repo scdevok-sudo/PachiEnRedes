@@ -84,6 +84,8 @@ Después, una prueba de punta a punta desde el sitio publicado (o `npm run previ
 
 ## Publicar una nueva versión del Apps Script (sin cambiar la URL)
 
+> **Pendiente ahora:** hay que publicar el `Code.gs` con esta versión final **antes o a la vez** que el sitio. Cambió el texto de una necesidad: "Trabajar la comunicación interna de mi organización" pasó a "Trabajar la comunicación interna". El script nuevo acepta los dos (el viejo queda como alias, `NECESIDADES_ALIAS`, y se guarda con el texto nuevo). Si el sitio sale antes que el script, quien elija solo esa opción recibe "Falta elegir qué necesita resolver". Cuando el sitio y el script estén publicados se puede borrar `NECESIDADES_ALIAS`.
+
 Hay que hacerlo cada vez que cambia `apps-script/Code.gs` (por ejemplo, al pasar del formulario anterior a este). Si solo se guarda el código en el editor, la URL `/exec` sigue sirviendo la versión vieja.
 
 1. Abrí el proyecto en script.google.com (o desde la planilla: **Extensiones > Apps Script**) con la cuenta dueña.
@@ -91,7 +93,7 @@ Hay que hacerlo cada vez que cambia `apps-script/Code.gs` (por ejemplo, al pasar
 3. Si la hoja `Consultas` ya existe con las columnas de la versión anterior (`Fecha, Nombre, WhatsApp, Correo, Servicios, Marca…`), **renombrala** (por ejemplo `Consultas v1`) y ejecutá `setup()` de nuevo: crea una hoja nueva con las columnas actuales. El script no mezcla ordenes: con encabezados distintos rechaza el guardado y el sitio ofrece seguir por WhatsApp.
 4. **Implementar > Administrar implementaciones**.
 5. Elegí la implementación existente (tipo "Aplicación web") y tocá el **lápiz (editar)**.
-6. En **Versión** elegí **Nueva versión** (agrega una descripción, por ejemplo `Formulario nuevo`) y tocá **Implementar**.
+6. En **Versión** elegí **Nueva versión** (agrega una descripción, por ejemplo `Formulario nuevo` o `Texto nuevo de comunicación interna`) y tocá **Implementar**.
 7. La URL `/exec` **no cambia**: no hace falta tocar `VITE_FORM_ENDPOINT` ni volver a compilar el sitio. No uses "Nueva implementación": esa sí genera una URL distinta.
 8. Probá con el `curl` de arriba y borrá la fila de prueba.
 
@@ -99,7 +101,7 @@ Si el cambio agrega permisos (por ejemplo un servicio de Google nuevo), Google p
 
 ## Si se cambian las opciones del formulario
 
-- La lista de necesidades vive en `src/data/form.ts` y se repite en `apps-script/Code.gs` (`NECESIDADES`): mantenerlas iguales, o el script descarta las que no conoce.
+- La lista de necesidades vive en `src/data/form.ts` y se repite en `apps-script/Code.gs` (`NECESIDADES`): mantenerlas iguales, o el script descarta las que no conoce. Si se renombra una opción, dejar el texto anterior en `NECESIDADES_ALIAS` hasta que el sitio y el script estén publicados, y publicar el script primero.
 - Los rangos de inversión viven solo en `src/data/form.ts`.
 - El formulario reserva su alto en el HTML (`.consulta-stage` en `src/styles/consulta.css`) para que la página no se mueva al activarse. Si cambian textos u opciones, hay que medir el paso más alto a varios anchos y actualizar esos mínimos; si no, aparece un salto de layout (CLS).
 
