@@ -25,12 +25,17 @@
 .mq-play { width: 0; height: 0; margin-left: 3px; border-block: 7px solid transparent; border-left: 12px solid currentColor; }
 
 @keyframes mqMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Velocidad en px/s parecida en todos los anchos: con la tipografía chica de mobile la fila mide la mitad,
+   así que la vuelta dura la mitad (70 s → 35 s) y no parece quieta. */
+.mq { --mq-dur: 35s; }
+@media (min-width: 768px) { .mq { --mq-dur: 70s; } }
 @media (prefers-reduced-motion: no-preference) {
-  .mq-track { animation: mqMove 70s linear infinite; }
+  .mq-track { animation: mqMove var(--mq-dur) linear infinite; }
   .mq-row[data-dir='rev'] .mq-track { animation-direction: reverse; }
   .mq[data-paused] .mq-track { animation-play-state: paused; }
   @media (hover: hover) and (pointer: fine) { .mq:hover .mq-track { animation-play-state: paused; } }
-  .mq:focus-within .mq-track { animation-play-state: paused; }
+  /* Sin pausa por :focus-within: en Android/Chrome tocar el botón lo deja con foco y, al volver a "reproducir",
+     la franja seguía congelada. La pausa es el botón (WCAG 2.2.2), no el foco. */
 }
 
 /* Reduced motion: estática, dos filas, sin la copia ni el botón de pausa */

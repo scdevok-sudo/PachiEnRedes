@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 /* Franja de palabras clave entre el hero y Situaciones. Son dos filas que corren en sentidos opuestos con
    CSS puro (translateX en bucle). El JS de extras.ts (chunk lazy) solo cambia la velocidad con el scroll y
-   el sentido al subir. Pausa con hover, con foco y con el botón (WCAG 2.2.2). Con reduced-motion no se
+   el sentido al subir. Pausa con hover (puntero fino) y con el botón (WCAG 2.2.2). Con reduced-motion no se
    mueve: queda estática en dos filas. La copia de cada fila es aria-hidden. */
 const ROWS = [
   ['Diagnóstico', 'Estrategia de comunicación', 'Identidad de marca', 'Manual de comunicación', 'Creatividad'],
