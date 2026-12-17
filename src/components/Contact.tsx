@@ -100,7 +100,7 @@ export function Contact() {
         </div>
 
         <p className="m-0 border-t border-linea pt-8 font-display text-[clamp(20px,2.2vw,26px)] leading-[1.3]">
-          {site.name} · {site.role} · No todo está <em>dicho</em>.
+          {site.name} · {site.role} · <span className="whitespace-nowrap">No todo está <em>dicho</em>.</span>
         </p>
       </div>
     </section>
