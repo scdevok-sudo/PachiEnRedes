@@ -89,6 +89,22 @@
   }
 }
 
+/* ---- Violeta que se difumina al llegar Situaciones ----
+   La sección clara sube y cubre el bloque violeta (hero + franja). Mientras entra, el contenido violeta (.hero-in y
+   .mq-in, nunca el fondo ni la sección) pasa de blur 0 / opacidad 1 a blur 8 px / opacidad .55.
+   Timeline: view() de #situaciones, nombrado en <main> (timeline-scope) para que lo lean el hero y la franja, que
+   son hermanos de la sección y no descendientes. Rango: 0 cuando su borde superior asoma por abajo del viewport,
+   100 % cuando llega al borde superior (= 100vh de scroll). La sección es más alta que la pantalla, así que
+   `entry 100%` no sirve: se usa `cover 0 cover 100vh`. Sin soporte o con reduced-motion no hay efecto. Sin will-change. */
+@keyframes violetBlur { from { filter: blur(0); opacity: 1; } to { filter: blur(8px); opacity: .55; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main { timeline-scope: --entra; }
+    #situaciones { view-timeline: --entra block; }
+    .hero-in, .mq-in { animation: violetBlur linear both; animation-timeline: --entra; animation-range: cover 0% cover 100vh; }
+  }
+}
+
 /* ---- Servicios: lista editorial numerada ----
    Cada fila: número y, a su lado, título, "Ver detalle +" (el detalle se abre entre los dos) y "Consultar" al final. Con puntero fino
    y en foco por teclado, la fila se desplaza, la flecha avanza y una línea se dibuja bajo ella. Sin tilt. */

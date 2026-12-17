@@ -13,6 +13,7 @@ export function Marquee() {
   const [paused, setPaused] = useState(false)
   return (
     <div className="mq" data-paused={paused || undefined} role="group" aria-label="Áreas de trabajo">
+      <div className="mq-in">
       {ROWS.map((row, r) => (
         <div key={r} className="mq-row" data-dir={r % 2 ? 'rev' : 'fwd'}>
           <div className="mq-track">
@@ -30,6 +31,7 @@ export function Marquee() {
       >
         <span aria-hidden="true" className={paused ? 'mq-play' : 'mq-pause'} />
       </button>
+      </div>
     </div>
   )
 }

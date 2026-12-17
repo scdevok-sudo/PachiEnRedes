@@ -141,11 +141,8 @@ function WorkWindow({ work, open, anim, exclusive, onToggle, onClose, onHover }:
         onPointerEnter={(e) => { if (!open && e.pointerType === 'mouse') onHover(work.id) }}
         onPointerLeave={() => onHover(null)}
       >
-        <div aria-hidden="true" className="flex gap-1.5 self-start pt-2">
-          <span className="h-[11px] w-[11px] rounded-full bg-rosado" />
-          <span className="h-[11px] w-[11px] rounded-full bg-linea-fuerte" />
-          <span className="h-[11px] w-[11px] rounded-full bg-linea-fuerte" />
-        </div>
+        {/* Un solo punto, quieto y en blanco rosado: tres puntos parecían los botones de una ventana o un pager. */}
+        <span aria-hidden="true" className="mt-2 h-[11px] w-[11px] flex-none self-start rounded-full bg-rosado" />
         <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-1.5 py-1">
           <span className="text-[12px] font-semibold tracking-[0.18em] text-suave" aria-hidden="true">{work.n} / {String(works.length).padStart(2, '0')}</span>
           <h3 id={titleId} className="m-0 font-display text-[clamp(22px,2.4vw,28px)] leading-[1.15] font-normal">{work.name}</h3>

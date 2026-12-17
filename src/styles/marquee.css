@@ -1,8 +1,9 @@
 /* Franja de palabras clave (Marquee.tsx). Solo translateX. Con reduced-motion queda estática en dos filas. */
-.mq {
-  position: relative; background: var(--ciruela-noche); color: var(--blanco-rosado);
+.mq { position: relative; background: var(--ciruela-noche); color: var(--blanco-rosado); overflow: clip; }
+/* .mq-in lleva el contenido (filas y botón): es lo que se difumina al llegar Situaciones. El fondo queda en .mq. */
+.mq-in {
+  position: relative; display: flex; flex-direction: column; gap: clamp(8px, 1.4vw, 16px);
   padding: clamp(28px, 4vw, 48px) 0 calc(clamp(28px, 4vw, 48px) + 32px); /* +32: la sección siguiente se superpone */
-  display: flex; flex-direction: column; gap: clamp(8px, 1.4vw, 16px); overflow: clip;
 }
 .mq-row { overflow: clip; }
 .mq-track { display: flex; width: max-content; will-change: transform; }
