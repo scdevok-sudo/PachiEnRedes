@@ -76,17 +76,28 @@
 @keyframes stackBack { from { transform: scale(1); } to { transform: scale(.95); } }
 /* Tope 25 %: la sección tapada todavía se está leyendo y su texto tiene que seguir por encima de 4,5:1 */
 @keyframes stackDim { from { opacity: 0; } to { opacity: .25; } }
+/* Cada costura lleva un nombre de timeline propio (--seam-2, --seam-3...): con el mismo nombre repetido en siete
+   hermanos, las versiones de WebKit anteriores a Safari 27.3 podían resolver la animación contra otra sección. */
+.stack:nth-child(2) { --sn: --seam-2; } .stack:nth-child(3) { --sn: --seam-3; } .stack:nth-child(4) { --sn: --seam-4; }
+.stack:nth-child(5) { --sn: --seam-5; } .stack:nth-child(6) { --sn: --seam-6; } .stack:nth-child(7) { --sn: --seam-7; }
+.stack:nth-child(8) { --sn: --seam-8; } .stack:nth-child(9) { --sn: --seam-9; }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .stack { timeline-scope: --seam; }
-    .stack::after { view-timeline-name: --seam; }
-    .stack > :first-child { transform-origin: 50% 100%; animation: stackBack linear both; animation-timeline: --seam; animation-range: 0% 100%; }
-    .stack-end > :first-child { animation: none; }
-    .stack:not(.stack-end)::before {
-      content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--ciruela-noche); opacity: 0;
-      animation: stackDim linear both; animation-timeline: --seam; animation-range: 0% 100%;
-    }
+  .stack > :first-child { transform-origin: 50% 100%; }
+  .stack:not(.stack-end)::before {
+    content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--ciruela-noche); opacity: 0;
   }
+  @supports (animation-timeline: view()) {
+    .stack { timeline-scope: var(--sn); }
+    .stack::after { view-timeline-name: var(--sn); }
+    .stack > :first-child { animation: stackBack linear both; animation-timeline: var(--sn); animation-range: 0% 100%; }
+    .stack:not(.stack-end)::before { animation: stackDim linear both; animation-timeline: var(--sn); animation-range: 0% 100%; }
+    .stack-end > :first-child { animation: none; }
+  }
+  /* Respaldo en JS (useScrollFallback): sin soporte, o con soporte que no anima de verdad (se comprueba al primer
+     scroll), un solo listener escribe --blur-p (0 a 1) en cada sección. Mismos valores que los keyframes de arriba. */
+  html[data-stack-js] .stack > :first-child, html[data-stack-js] .stack:not(.stack-end)::before { animation: none; }
+  html[data-stack-js] .stack:not(.stack-end) > :first-child { transform: scale(calc(1 - .05 * var(--blur-p, 0))); }
+  html[data-stack-js] .stack:not(.stack-end)::before { opacity: calc(.25 * var(--blur-p, 0)); }
 }
 
 /* ---- Violeta que se difumina al llegar Situaciones ----
