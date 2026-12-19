@@ -72,48 +72,49 @@
   position: relative; box-sizing: border-box; margin-top: calc(var(--stack-r) * -1); padding-top: var(--stack-r);
   border-radius: var(--stack-r) var(--stack-r) 0 0; overflow: clip;
 }
-.stack::after { content: ''; position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; pointer-events: none; }
+.stack::after, .mq::after { content: ''; position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; pointer-events: none; }
+/* inherits: false: el respaldo en JS escribe --blur-p cada frame; sin herencia no se recalcula el estilo de todo el subárbol. */
+@property --blur-p { syntax: '<number>'; inherits: false; initial-value: 0; }
 @keyframes stackBack { from { transform: scale(1); } to { transform: scale(.95); } }
 /* Tope 25 %: la sección tapada todavía se está leyendo y su texto tiene que seguir por encima de 4,5:1 */
 @keyframes stackDim { from { opacity: 0; } to { opacity: .25; } }
+/* Blur del CONTENIDO interno de la sección tapada (nunca el fondo ni la sección). Arranca tarde: nada hasta que la
+   siguiente cubre ~un tercio de pantalla (--blur-p = .33) y llega a 5 px (8 px en hero y franja) al final. El
+   respaldo en JS usa los mismos números en calc(). */
+@keyframes stackBlur { 0%, 33% { filter: none; } 100% { filter: blur(5px); } }
+@keyframes heroBlur { 0%, 33% { filter: none; opacity: 1; } 100% { filter: blur(8px); opacity: .55; } }
 /* Cada costura lleva un nombre de timeline propio (--seam-2, --seam-3...): con el mismo nombre repetido en siete
    hermanos, las versiones de WebKit anteriores a Safari 27.3 podían resolver la animación contra otra sección. */
 .stack:nth-child(2) { --sn: --seam-2; } .stack:nth-child(3) { --sn: --seam-3; } .stack:nth-child(4) { --sn: --seam-4; }
 .stack:nth-child(5) { --sn: --seam-5; } .stack:nth-child(6) { --sn: --seam-6; } .stack:nth-child(7) { --sn: --seam-7; }
 .stack:nth-child(8) { --sn: --seam-8; } .stack:nth-child(9) { --sn: --seam-9; }
+.mq { --sn: --seam-2; } /* la franja también tiene costura: con ella se difuminan la franja y el hero (hermano) */
 @media (prefers-reduced-motion: no-preference) {
   .stack > :first-child { transform-origin: 50% 100%; }
   .stack:not(.stack-end)::before {
     content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--ciruela-noche); opacity: 0;
   }
   @supports (animation-timeline: view()) {
+    main { timeline-scope: --seam-2; } /* el hero es hermano de la franja, no descendiente: necesita verla desde <main> */
     .stack { timeline-scope: var(--sn); }
-    .stack::after { view-timeline-name: var(--sn); }
-    .stack > :first-child { animation: stackBack linear both; animation-timeline: var(--sn); animation-range: 0% 100%; }
+    .stack::after, .mq::after { view-timeline-name: var(--sn); }
+    .stack > :first-child { animation: stackBack linear both, stackBlur linear both; animation-timeline: var(--sn), var(--sn); animation-range: 0% 100%, 0% 100%; }
+    .hero-in, .mq-in { animation: heroBlur linear both; animation-timeline: --seam-2; animation-range: 0% 100%; }
     .stack:not(.stack-end)::before { animation: stackDim linear both; animation-timeline: var(--sn); animation-range: 0% 100%; }
     .stack-end > :first-child { animation: none; }
   }
   /* Respaldo en JS (useScrollFallback): sin soporte, o con soporte que no anima de verdad (se comprueba al primer
      scroll), un solo listener escribe --blur-p (0 a 1) en cada sección. Mismos valores que los keyframes de arriba. */
-  html[data-stack-js] .stack > :first-child, html[data-stack-js] .stack:not(.stack-end)::before { animation: none; }
-  html[data-stack-js] .stack:not(.stack-end) > :first-child { transform: scale(calc(1 - .05 * var(--blur-p, 0))); }
-  html[data-stack-js] .stack:not(.stack-end)::before { opacity: calc(.25 * var(--blur-p, 0)); }
-}
-
-/* ---- Violeta que se difumina al llegar Situaciones ----
-   La sección clara sube y cubre el bloque violeta (hero + franja). Mientras entra, el contenido violeta (.hero-in y
-   .mq-in, nunca el fondo ni la sección) pasa de blur 0 / opacidad 1 a blur 8 px / opacidad .55.
-   Timeline: view() de #situaciones, nombrado en <main> (timeline-scope) para que lo lean el hero y la franja, que
-   son hermanos de la sección y no descendientes. Rango: 0 cuando su borde superior asoma por abajo del viewport,
-   100 % cuando llega al borde superior (= 100vh de scroll). La sección es más alta que la pantalla, así que
-   `entry 100%` no sirve: se usa `cover 0 cover 100vh`. Sin soporte o con reduced-motion no hay efecto. Sin will-change. */
-@keyframes violetBlur { from { filter: blur(0); opacity: 1; } to { filter: blur(8px); opacity: .55; } }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    main { timeline-scope: --entra; }
-    #situaciones { view-timeline: --entra block; }
-    .hero-in, .mq-in { animation: violetBlur linear both; animation-timeline: --entra; animation-range: cover 0% cover 100vh; }
+  html[data-stack-js] .stack > :first-child, html[data-stack-js] .stack:not(.stack-end)::before, html[data-stack-js] :is(.hero-in, .mq-in) { animation: none; }
+  html[data-stack-js] .stack:not(.stack-end) > :first-child {
+    transform: scale(calc(1 - .05 * var(--blur-p, 0)));
+    filter: blur(calc(max(0, (var(--blur-p, 0) - .33) / .67) * 5px));
   }
+  html[data-stack-js] :is(.hero-in, .mq-in) {
+    filter: blur(calc(max(0, (var(--blur-p, 0) - .33) / .67) * 8px));
+    opacity: calc(1 - .45 * max(0, (var(--blur-p, 0) - .33) / .67));
+  }
+  html[data-stack-js] .stack:not(.stack-end)::before { opacity: calc(.25 * var(--blur-p, 0)); }
 }
 
 /* ---- Servicios: lista editorial numerada ----

@@ -58,17 +58,25 @@ function useSeamFallback() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const root = document.documentElement
     const seams = [...document.querySelectorAll<HTMLElement>('.stack:not(.stack-end)')]
+    // La franja (.mq) también es una costura; su valor se copia al hero (hermano), que se difumina con ella.
+    const mq = document.querySelector<HTMLElement>('.mq')
+    const hero = document.querySelector<HTMLElement>('.hero-in')
+    const all = mq ? [mq, ...seams] : seams
     const last = new Map<HTMLElement, number>()
     let raf = 0
     const sweep = () => {
       raf = 0
       const vh = window.innerHeight
-      const bottoms = seams.map((s) => s.getBoundingClientRect().bottom)
-      seams.forEach((s, i) => {
+      const bottoms = all.map((s) => s.getBoundingClientRect().bottom)
+      all.forEach((s, i) => {
         const p = Math.round(Math.min(1, Math.max(0, (vh - bottoms[i]) / vh)) * 1000) / 1000
         if (last.get(s) === p) return
         last.set(s, p)
-        s.style.setProperty('--blur-p', String(p))
+        // --blur-p no hereda (@property): se escribe en la sección, en su contenido interno y, para la franja, en el hero
+        const v = String(p)
+        s.style.setProperty('--blur-p', v)
+        ;(s.firstElementChild as HTMLElement | null)?.style.setProperty('--blur-p', v)
+        if (s === mq) hero?.style.setProperty('--blur-p', v)
       })
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(sweep) }
@@ -100,7 +108,8 @@ function useSeamFallback() {
       window.removeEventListener('resize', onScroll)
       cancelAnimationFrame(raf)
       delete root.dataset.stackJs
-      seams.forEach((s) => s.style.removeProperty('--blur-p'))
+      all.forEach((s) => { s.style.removeProperty('--blur-p'); (s.firstElementChild as HTMLElement | null)?.style.removeProperty('--blur-p') })
+      hero?.style.removeProperty('--blur-p')
     }
   }, [])
 }
